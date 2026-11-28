@@ -9,20 +9,19 @@
 	import ThemedPicture from '#lib/components/ThemedPicture.svelte';
 	import ShareThemes from '#lib/components/how-it-works/ShareThemes.svelte';
 	import SignalDiagram from '#lib/components/how-it-works/SignalDiagram.svelte';
-	import StripDrawing from '#lib/components/how-it-works/StripDrawing.svelte';
 	import { DOWNLOADS, LINKS } from '#lib/site.ts';
 
 	const SECTIONS = [
 		{ id: 'two-pieces', label: 'Two pieces' },
 		{ id: 'only-listens', label: 'Walka only listens' },
-		{ id: 'signal', label: 'How the signal travels' },
-		{ id: 'what-walka-looks-at', label: 'What Walka looks at' },
+		{ id: 'signal', label: 'How a walk finds its character' },
+		{ id: 'what-walka-looks-at', label: 'What Walka reads' },
 		{ id: 'get-started', label: 'Get started' },
 		{ id: 'using-it', label: 'Using it' },
 		{ id: 'numbers', label: 'The numbers' },
 		{ id: 'share', label: 'A picture to share' },
 		{ id: 'road-map', label: 'The road map' },
-		{ id: 'extras', label: 'Heart rate, other apps, your account, other games' },
+		{ id: 'extras', label: 'Heart rate, other apps, updates, your account' },
 		{ id: 'read-more', label: 'Where to read more' }
 	];
 
@@ -30,30 +29,22 @@
 	const COLUMN = '(min-width: 60rem) 54.5rem, calc(100vw - 2.5rem)';
 </script>
 
-<!-- The play button of the HUD, drawn: Walka's README shows it as a symbol. -->
-{#snippet play()}
-	<svg class="play" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-		<circle cx="8" cy="8" r="7.25" />
-		<path d="M6.4 4.9v6.2L11.3 8z" />
-	</svg>
-{/snippet}
-
 <Seo
 	title="How Walka works"
-	description="What Walka is, what it looks at, and how to get from download to first walk. It only listens to your treadmill. Experimental, and at your own risk."
+	description="What Walka is, what it reads, and how to get from download to first walk. It only listens to your treadmill. An early version, and at your own risk."
 />
 
 <PageHero label="The long version" title="How Walka works">
 	<p>
 		An addon in the game knows which character you are playing, and a small program on your computer listens to your
-		walking pad. This page says what each one does, what Walka looks at, and how to get from download to your first
-		walk.
+		walking pad. This page says what each one does, what Walka reads, and how to get from download to your first walk.
 	</p>
 	<p class="risk">
 		<span class="risk-icon"><Icon name="warning" size={20} /></span>
 		<span>
-			<strong>Experimental.</strong> Walka has not yet been tried on a real walking pad. Walking while you play is at
-			your own risk: read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.
+			<strong>Early version.</strong> Checked on one walking pad so far - a UREVO Strol 2E with Windows 11. Every other
+			treadmill, and the Mac version, are still untried. Walking while you play is at your own risk: read the
+			<a href={LINKS.disclaimer}>disclaimer</a> before you download.
 		</span>
 	</p>
 </PageHero>
@@ -64,18 +55,18 @@
 		<p>
 			Walka is a walking log for people who walk on an under-desk pad while they play
 			<strong>World of Warcraft: Forever</strong>. You walk at the speed you set on the pad; Walka counts your time,
-			steps, distance and calories - for this walk and every one before it - shows them in an in-game HUD, and keeps
-			them per character.
+			steps, distance and calories - for this walk and every one before it - shows them on its dashboard and, if you
+			like, in a small floating window on top of the game, and keeps them per character.
 		</p>
-		<p>It is two pieces, and you need both:</p>
+		<p>It is two pieces:</p>
 		<ul class="pieces">
 			<li>
 				<span class="piece-icon"><Icon name="addon" size={26} /></span>
 				<p class="label">In the game</p>
 				<h3>The addon</h3>
 				<p>
-					Marks your walking sessions, knows which character they belong to, and shows the HUD, history, journey and
-					road map in game.
+					Marks your walking sessions and knows which character they belong to, and keeps your character's journey and
+					road. It draws nothing on the screen: it is the game's end of the connection, and the app shows everything.
 				</p>
 			</li>
 			<li>
@@ -83,9 +74,8 @@
 				<p class="label">On your computer</p>
 				<h3>The companion</h3>
 				<p>
-					<code>Walka.exe</code>, or <code>Walka</code> on a Mac - a small app that reads the addon's signal off the
-					screen, listens to the treadmill over Bluetooth, records your walks, and shows a live dashboard in a
-					window of its own.
+					<code>Walka.exe</code>, or <code>Walka</code> on a Mac - a small app that listens to the treadmill over
+					Bluetooth, records your walks, reads what the addon has saved, and shows a dashboard in a window of its own.
 				</p>
 			</li>
 		</ul>
@@ -94,11 +84,11 @@
 			<a href="#only-listens">Walka only listens</a>.
 		</p>
 		<p>
-			Walka is built around the <strong>UREVO Strol 2E (URTM030)</strong>, and made to read any treadmill that reports
-			its data over standard Bluetooth FTMS. The treadmill does not have to be one that apps can control: Walka controls
-			nothing. None of them has been tried by Walka's author on the real machine yet. See
-			<a href="{resolve('downloads/')}#which-treadmills-work">which treadmills work</a>; the
-			<a href={LINKS.hardware}>hardware notes</a> say what is known, and where it comes from.
+			Walka is built around the <strong>UREVO Strol 2E (URTM030)</strong> - the one pad it has been checked on so far,
+			with Windows 11 - and made to read any treadmill that reports its data over standard Bluetooth FTMS. It also reads
+			older KingSmith WalkingPads, PitPat and FitShow pads in their makers' own protocols, and foot pods; those are
+			untried on real hardware. See <a href="{resolve('downloads/')}#which-treadmills-work">which treadmills work</a>;
+			the <a href={LINKS.hardware}>hardware notes</a> say what is known, and where it comes from.
 		</p>
 		<p>
 			The companion also works without any game: a walk is recorded whenever the belt moves. See
@@ -130,10 +120,12 @@
 		</ul>
 		<p>
 			What Walka does to a treadmill is this, and no more: it connects, reads the speed range the treadmill says it has,
-			and switches on the notifications through which the treadmill reports its speed, distance and status. The channel
-			through which an app could control the belt (the <em>Fitness Machine Control Point</em>) is never written to, and
-			the code that once did has been deleted - there is no setting that brings it back. How that is checked:
-			<a href={LINKS.safety}>docs/SAFETY.md</a>.
+			and switches on the notifications through which the treadmill reports its speed, distance and status. Older
+			WalkingPads and FitShow pads report only when asked: to those, and only those, Walka also sends one fixed "report
+			your numbers" question once a second (<a href="{resolve('safety/')}#only-when-asked">the bytes, all of them</a>).
+			The channel through which an app could control the belt (the <em>Fitness Machine Control Point</em>) is never
+			written to, and the code that once did has been deleted - there is no setting that brings it back. How that is
+			checked: <a href={LINKS.safety}>docs/SAFETY.md</a>.
 		</p>
 		<p>
 			So the belt is entirely yours - and so is stopping it. Walka is not a safety device and cannot stop a belt: the
@@ -154,30 +146,28 @@
 			settings are kept (the settings that were about steering the belt are simply no longer read), and the addon is
 			updated with <em>Install</em> on the dashboard.
 		</p>
-		<p>
-			The current one is experimental: it has not yet been tried on a real walking pad, and walking while you play is at
-			your own risk. Read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.
-		</p>
 	</section>
 
 	<section id="signal" class="prose">
-		<h2>How the signal travels</h2>
+		<h2>How a walk finds its character</h2>
 		<p>
-			An addon cannot use Bluetooth, files or the network. The one thing it can do that the outside world can see is
-			draw. So the signal goes like this:
+			An addon cannot use Bluetooth, files or the network. What it can do is keep data in its <em>saved variables</em>,
+			which the game writes to a file of its own when you log out, type <code>/reload</code>, or are disconnected. So
+			it goes like this:
 		</p>
 		<div class="wide">
 			<SignalDiagram />
 		</div>
 		<ol class="round">
 			<li>
-				<strong>The addon draws, the companion reads.</strong> The addon draws its state as a thin strip of black and
-				white squares in the top-left corner of the game window, ten times a second. The companion takes a tiny
-				screenshot of that corner and decodes it.
+				<strong>The addon keeps a note, the game saves it.</strong> The addon keeps its walking sessions - when each
+				began and ended, and for which character - and the game writes them to the addon's saved file at a logout or
+				<code>/reload</code>. The companion reads that file.
 			</li>
 			<li>
 				<strong>The pad reports, the companion listens.</strong> Over Bluetooth the walking pad reports its speed, its
-				distance and, on some pads, its steps. That goes one way only: the companion sends the pad no commands.
+				distance and, on some pads, its steps. The companion records the walk while the belt moves, game or no game,
+				and ends it when the belt has stood still for a minute.
 			</li>
 			<li>
 				<strong>A file back to the game.</strong> An addon cannot receive live data either. So the companion writes its
@@ -185,25 +175,28 @@
 			</li>
 		</ol>
 		<p class="pledge">
-			<strong>Walka never sends input to the game</strong> - no key presses, no mouse input, no memory reading.
+			<strong>Walka never sends input to the game</strong> - no key presses, no mouse input, no memory reading - and it
+			does not look at the screen.
 		</p>
 		<p>
-			The strip is small: 86 squares in a row, 4 pixels each unless you change the size. That is 344 pixels wide and 4
-			high.
+			Once the game has saved its file, a walk that overlaps one of the addon's sessions (by at least half of the
+			shorter of the two) is filed under that session and the character's name. So a walk shows which character it was
+			for only after a logout or <code>/reload</code>; until then it is listed under <em>No game session</em>. If the
+			game crashes, the sessions since its last save are lost - the walk itself is still recorded.
 		</p>
 		<p>
-			Nothing on the strip reaches the treadmill. The one thing on it that the companion acts on is which walking
-			session a walk belongs to, and so which character. The rest is for display.
+			Nothing in the game's file reaches the treadmill. The one thing in it that the companion uses for a walk is which
+			walking session of which character it is filed under - after the walk, never while it runs.
 		</p>
 		<p>
-			Because nothing live comes back into the game, the HUD shows the addon's own estimate, counted from the pace you
-			tell it. The dashboard always shows the measured numbers live. More under <a href="#your-pace">Your pace</a> and
-			<a href="#numbers">The numbers</a>.
+			The dashboard - and the floating window on top of the game - always show the measured numbers live. What they do
+			not show is the game's state from moment to moment (whether a session is running or paused, how your character is
+			moving): the dashboard says when the game last saved its file.
 		</p>
 		<p>
-			If the companion cannot see the strip - a loading screen, the game minimised, another window on top of that corner
-			- that is expected, and nothing depends on it but the filing: the walk is recorded all the same. In the middle of
-			a session the walk stays with that session; when the game is closed, the session is over.
+			Up to version 0.10 it worked another way: the addon drew a strip of squares in the corner of the game window, and
+			the companion read it off the screen. That is gone, and so is everything that came with it - the game no longer has
+			to run in a window, and on a Mac no screen recording permission is asked for.
 		</p>
 		<p>
 			None of this is the same as permission. Walka is not approved by Blizzard, and you use it at your own risk. The
@@ -212,64 +205,51 @@
 	</section>
 
 	<section id="what-walka-looks-at" class="prose">
-		<h2>What Walka looks at, exactly</h2>
-		<p>Walka looks at the corner of the game window, the way a screenshot tool does.</p>
-		<StripDrawing />
-		<p>This is what it looks at, when, and what becomes of it:</p>
+		<h2>What Walka reads, exactly</h2>
 		<ul>
 			<li>
-				<strong>The top-left corner of the game window</strong> - a picture about 700 pixels wide and 12 high, some
-				fifteen times a second. On Windows and on a Mac Walka asks the system where the game window is, and once it has
-				found the game it looks nowhere else. If the game is then minimised or closed, nothing is read.
+				<strong>Not the screen.</strong> The companion takes no screenshots and does not capture the game window or
+				anything else on screen.
 			</li>
 			<li>
-				<strong>From when Walka is started until it first finds the game window</strong> - that is, while the game is
-				not running yet - it also looks at the top-left corner of each monitor and, every five seconds, takes one
-				picture of the whole screen to search it for the strip. (So does a system that cannot say where a window is, all
-				the time.) <code>Walka.exe beacon</code>, the command that checks whether the strip can be read, does the same
-				once.
+				<strong>Two files the game writes for the addon,</strong> and only these: the addon's saved file,
+				<code class="long">WTF\<wbr />Account\<wbr />&lt;account&gt;\<wbr />SavedVariables\<wbr />Walka.lua</code>, which
+				it looks at every few seconds and reads again only when the game has rewritten it; and the per-character
+				<code>Walka.lua</code> files a few folders further down, read when the Share page asks for your character's
+				road. It never writes to them.
 			</li>
 			<li>
-				<strong>What happens to a picture:</strong> it is searched for the strip, in the computer's memory, and then
-				dropped. No picture is saved or sent anywhere, and of what is on it nothing is kept but the strip's ten bytes.
+				<strong>What it takes from them:</strong> the walking sessions the addon marked (when each began and ended, the
+				character's name and realm), and each character's <a href="#share">journey</a>: level, time played, how far it
+				has travelled, the real-world walking done while playing it, and its road.
 			</li>
 			<li>
-				<strong>What the strip says:</strong> whether a walking session is running or paused, how fast the character is
-				going and how (on foot, mounted, swimming, flying, on a flight path), whether you are AFK, and the numbers of
-				your character's <a href="#share">journey</a>.
-			</li>
-			<li>
-				<strong>What the strip does not say:</strong> whether your character is fighting, dead or resting. The
-				companion does not need to know, so the addon does not say.
+				<strong>What it does not:</strong> whether your character fought, died or rested - the addon does not keep
+				that for the companion. The realm is used only to tell characters apart, and is never shown, sent or logged.
 			</li>
 		</ul>
 		<p>
-			<a href={LINKS.protocol}>The protocol</a> lists every field of the strip. One is worth knowing about here: among
-			the journey numbers is your character's name, without the realm. The realm is never drawn on screen: the companion
-			is only sent a number that tells your characters apart.
-		</p>
-		<p>
 			Of the game's files the companion touches only Walka's own: the addon folder (it installs the addon and writes
-			<code>CompanionData.lua</code> there) and the addon's saved file
-			<code class="long">WTF\<wbr />Account\<wbr />...\<wbr />SavedVariables\<wbr />Walka.lua</code>, which it only reads.
+			<code>CompanionData.lua</code> there) and the files the game saves for the addon, which it only reads.
+			<code>Walka.exe game</code> (<code>Walka game</code> on a Mac) prints what the game has saved for Walka.
 		</p>
 		<p>
 			Your settings and walks are kept on your own computer, in <code>%APPDATA%\Walka</code> on Windows and
 			<code class="long">~/Library/<wbr />Application Support/<wbr />Walka</code> on a Mac. Nothing is uploaded unless you
 			sign in to <a href="#walka-account">your Walka account</a> in Walka and switch sending on yourself. A sign-in is
-			kept in Windows' Credential Manager or your Mac's keychain, never in a file; <code>walka-account.json</code>, beside
-			your walks, keeps that account's e-mail address and what became of each walk. The dashboard
-			is only reachable from the computer itself: it shows your walks, weight and height and has no password, so it is
-			not offered to other devices on your network.
+			kept in Windows' Credential Manager or your Mac's keychain, never in a file. The dashboard is only reachable from
+			the computer itself: it shows your walks, weight and height and has no password, so it is not offered to other
+			devices on your network.
 		</p>
 	</section>
 
 	<section id="get-started" class="prose">
 		<h2>Get started</h2>
-		<Callout kind="warning" title="Early version - not yet tried on a real walking pad">
+		<Callout kind="warning" title="Early version - checked on one walking pad so far">
 			<p>
-				The pad and the game have not been tested against this code. Nothing in Walka can move the belt, so what there
-				is to check is whether your walk is <em>counted right</em>: see
+				A UREVO Strol 2E (URTM030), with Windows 11, in November 2026: the speed, distance and steps on the dashboard
+				matched the pad's own display. Every other treadmill, and the Mac version, have not been tried yet. Nothing in
+				Walka can move the belt, so what there is to check is whether your walk is <em>counted right</em>: see
 				<a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>. And for you, not for Walka:
 				start slow, and know where the remote is.
 			</p>
@@ -283,9 +263,9 @@
 		</Callout>
 		<p>
 			<strong>You need:</strong> a Windows 10 or 11 PC or a Mac (Apple silicon or Intel), with Bluetooth; a walking pad
-			or treadmill that shows its numbers to apps over Bluetooth (a UREVO Strol 2E, a WELLFIT TM029 Pro, or another
-			Bluetooth FTMS treadmill - see <a href="{resolve('downloads/')}#which-treadmills-work">which treadmills work</a>);
-			and World of Warcraft: Forever.
+			or treadmill that shows its numbers to apps over Bluetooth (see
+			<a href="{resolve('downloads/')}#which-treadmills-work">which treadmills work</a>); and World of Warcraft:
+			Forever, in any display mode.
 		</p>
 		<p>
 			<em>
@@ -310,11 +290,6 @@
 					window closes Walka: the walk is saved and the recording ends (the belt is not touched).
 				</p>
 				<p>
-					A black window instead, and the dashboard in your browser? That is version 0.7.0, the one before the window.
-					It works the same: see
-					<a href="{resolve('downloads/')}#before-the-window">the version before the window</a>.
-				</p>
-				<p>
 					The first time, Windows may say <em>"Windows protected your PC"</em>. Click <strong>More info</strong>, then
 					<strong>Run anyway</strong>. Walka is not signed by a company, so Windows does not recognise it yet. It does
 					not mean that anything was found: see
@@ -322,8 +297,12 @@
 				</p>
 			</li>
 			<li>
-				<h3>Follow <em>Getting started</em> on the dashboard</h3>
-				<p>It is a list that ticks each step off as you do it:</p>
+				<h3>Follow the setup guide</h3>
+				<p>
+					The first time Walka opens, it takes you through setting up one step at a time: units, the treadmill, your
+					weight and height, the game addon, and - optional - a heart-rate sensor. You can skip it, and bring it back
+					from <em>Settings</em>. Afterwards <em>Getting started</em> on the dashboard ticks off what is left:
+				</p>
 				<ul>
 					<li>
 						<strong>Connect the treadmill.</strong> Switch it on and close its own phone app (UREVO, WELLFIT Fitness,
@@ -337,9 +316,8 @@
 						<code class="long">World of Warcraft\<wbr />_forever_\<wbr />Interface\<wbr />AddOns</code>.)
 					</li>
 					<li>
-						<strong>Let Walka see the game.</strong> Start World of Warcraft in <em>Windowed</em> or
-						<em>Windowed (Fullscreen)</em> mode and keep the top-left corner of the game uncovered. This step ticks
-						itself when the first signal arrives.
+						<strong>Let the game save once.</strong> Play with the addon on, then log out or type
+						<code>/reload</code>: the game saves Walka's file. This ticks itself once the file is found.
 					</li>
 					<li>
 						<strong>Enter your weight and height.</strong> Calories depend on your weight; the step estimate on your
@@ -350,9 +328,10 @@
 			<li>
 				<h3>Walk</h3>
 				<p>
-					In the game, click the play button {@render play()} on the small Walka box, the HUD (or type
-					<code>/walka start</code>): that says "this walk is for this character". Then step onto the pad and start the
-					belt <strong>with the treadmill's own remote</strong>, at the speed you like.
+					Log in to the game: the addon starts a walking session for your character by itself - there is nothing to type
+					or press. Step onto the pad and start the belt <strong>with the treadmill's own remote</strong>, at the speed
+					you like. When you log out (or type <code>/reload</code>), the game saves the session, and Walka files the walk
+					under your character.
 				</p>
 			</li>
 		</ol>
@@ -381,14 +360,15 @@
 			touched). From there it is step 3 above.
 		</p>
 		<p>
-			macOS asks before a program may use Bluetooth or look at the screen, and it asks about <strong>Walka</strong> by
-			name: <em>Bluetooth</em>, to listen to the walking pad, and <em>Screen Recording</em>, to see the strip the addon
-			draws. After you replace Walka with a newer version, macOS may ask both again: Walka is not signed with an Apple
-			developer account, and to macOS a program like that which has changed is a new program.
+			macOS asks before a program may use Bluetooth, and it asks about <strong>Walka</strong> by name: click
+			<strong>Allow</strong>, so that it can listen to the walking pad. After you replace Walka with a newer version,
+			macOS may ask again: Walka is not signed with an Apple developer account, and to macOS a program like that which
+			has changed is a new program.
 		</p>
 		<p>
-			A Terminal window instead? That is version 0.7.0, and there macOS asks about <strong>Terminal</strong>: see
-			<a href="{resolve('downloads/')}#before-the-window">the version before the window</a>.
+			Walka does not need <em>Screen Recording</em>: it does not look at the screen. Versions up to 0.10 did ask for it.
+			If you allowed it then, you can switch Walka off under <em>System Settings → Privacy &amp; Security → Screen &amp;
+			System Audio Recording</em>.
 		</p>
 		<p>What is different from Windows:</p>
 		<ul>
@@ -398,11 +378,11 @@
 			</li>
 			<li><strong>Your settings and walks</strong> are in <code class="long">~/Library/<wbr />Application Support/<wbr />Walka</code>.</li>
 			<li>
-				<strong>Commands</strong> like <code>probe</code> and <code>beacon</code> are typed in Terminal: drag the
+				<strong>Commands</strong> like <code>probe</code> and <code>game</code> are typed in Terminal: drag the
 				<code>Walka</code> application into a Terminal window (that types where it is), then - with no space in
 				between - type <code class="long">/Contents/<wbr />MacOS/<wbr />Walka probe</code> and press Return. Started
 				this way Walka belongs to Terminal as far as macOS is concerned: it is <strong>Terminal</strong> that is asked
-				about, and allowed, Bluetooth and the screen.
+				about, and allowed, Bluetooth.
 			</li>
 		</ul>
 
@@ -425,7 +405,12 @@
 			</li>
 			<li>
 				<strong>In the browser on purpose:</strong> start Walka with <code>--browser</code>.
-				<code>--no-window</code> shows the dashboard nowhere; it is still at its address.
+				<code>--no-window</code> shows the dashboard nowhere; it is still at its address. Either way there is no
+				floating window.
+			</li>
+			<li>
+				<strong>One at a time.</strong> A second Walka started on the same folder says that one is running already, and
+				does not start.
 			</li>
 			<li>
 				<strong>Saving files.</strong> <em>Download TCX</em> and <em>Download PNG</em> ask where to save the file. (In
@@ -437,7 +422,7 @@
 				unless you send it to somebody.
 			</li>
 			<li>
-				<strong>Typing a command</strong> (<code>Walka.exe probe</code>, <code>Walka.exe beacon</code>) on Windows:
+				<strong>Typing a command</strong> (<code>Walka.exe probe</code>, <code>Walka.exe game</code>) on Windows:
 				open the folder <code>Walka.exe</code> is in, click the address bar at the top of that window, type
 				<code>cmd</code> and press Enter. A command prompt opens in that folder: type the command there. The prompt
 				comes back at once, before the command is done - what the command prints follows below it.
@@ -448,24 +433,39 @@
 	<section id="using-it" class="prose">
 		<h2>Using it</h2>
 		<p>
-			Walking while you look at a game is at your own risk, and Walka has not yet been tried on a real walking pad. Read
-			the <a href={LINKS.disclaimer}>disclaimer</a> first, and do the checks under
-			<a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.
+			Walking while you look at a game is at your own risk. Read the <a href={LINKS.disclaimer}>disclaimer</a> first,
+			and do the checks under <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.
 		</p>
 		<p>
-			In game, press the play button {@render play()} on the HUD (or type <code>/walka start</code>): a walking session
-			starts for the character you are playing. Step onto the pad and start the belt with the treadmill's remote, at
-			whatever speed you like. <code>/walka</code> shows or hides the HUD.
+			Log in to the game with the addon: a walking session starts by itself for the character you are playing (a chat
+			line says so). Step onto the pad and start the belt with the treadmill's remote, at whatever speed you like. The
+			addon draws nothing on the screen: the walk is on the dashboard, and in the
+			<a href="#floating-window">floating window</a> if you switch it on.
+		</p>
+		<p>
+			The session that starts by itself counts nothing on its own: Walka cannot see the pad from inside the game. It
+			only says whose walks are walked now; what counts is what the treadmill measured while it ran. A login without a
+			walk is no walk.
 		</p>
 		<p>The companion records the walk from what the treadmill reports. A walk is whatever the belt does:</p>
 		<ul>
-			<li>it is counted while the belt moves, and not while it stands still;</li>
-			<li>with a session running in the game it is filed under that session, and so under your character;</li>
 			<li>
-				with no session - another game, no game at all - it is recorded all the same, as a walk of its own
-				(<em>No game session</em> in the dashboard's history).
+				it is counted while the belt moves, and not while it stands still; when the belt has stood still for a minute,
+				the walk is over and saved;
+			</li>
+			<li>
+				once the game has saved its file - at a logout or <code>/reload</code> - a walk that overlaps a session there is
+				filed under that session, and so under your character. Until then it is listed under <em>No game session</em>;
+			</li>
+			<li>
+				with no session at all - another game, no game - it is recorded all the same, as a walk of its own, and stays
+				under <em>No game session</em>.
 			</li>
 		</ul>
+		<p>
+			If you switch the treadmill off and on again, Walka connects to it again by itself. While the pad is off or asleep
+			Walka only listens for it, and never tries to connect - which is what could wake a pad.
+		</p>
 		<figure class="figure wide">
 			<ThemedPicture
 				name="dashboard"
@@ -477,31 +477,39 @@
 			<figcaption>The dashboard's Live view, with the demo character.</figcaption>
 		</figure>
 
-		<h3 id="your-pace">Your pace</h3>
+		<h3 id="floating-window">The floating window</h3>
 		<p>
-			<strong>Tell the addon your pace.</strong> An addon cannot be told what the treadmill is doing while the game
-			runs, so the HUD counts with the speed you say the belt is set to: <code>/walka pace 1.5</code>, the
-			<strong>-</strong> and <strong>+</strong> buttons on the HUD, or <em>Your pace</em> in <code>/walka options</code>.
+			<em>Settings → Floating window → Show the floating window</em> opens a small Walka panel that stays on top of
+			every other window - the game's included: the belt's speed, and this walk's steps, calories, distance and time as
+			the treadmill measures them (today's, with no walk), with your day's steps against a goal along the bottom.
 		</p>
-		<p>
-			It starts at 1.5 mph - people settle at 1-2 mph on a treadmill desk. The speed on the HUD is that pace: it is
-			yours, not your character's, and it is not read from the belt.
-		</p>
-		<p>
-			Your pace only feeds the HUD's estimate; it changes nothing at the treadmill, and the measured numbers replace the
-			estimate later: see <a href="#estimated">Estimated now, measured later</a>.
-		</p>
+		<ul>
+			<li><strong>Drag it</strong> anywhere; it opens there next time. Its <strong>×</strong> closes it.</li>
+			<li><strong>Clicking it</strong> does not take the keyboard from the game.</li>
+			<li>
+				It shows over the game when the game runs in <em>Windowed</em> or <em>Windowed (Fullscreen)</em> mode. Nothing
+				can be drawn over a game in exclusive fullscreen - Walka works all the same, but the panel is hidden behind the
+				game.
+			</li>
+		</ul>
 
 		<h3 id="pause">Pause, stop and going AFK</h3>
 		<p>
-			<strong>Pause</strong> and <strong>Stop</strong> are on the HUD too. They pause and end the <em>session</em> - the
-			addon's count - and nothing else: stop the belt yourself, at the treadmill, when you step off. The companion
-			records for as long as the belt moves, paused in the game or not.
+			<strong>Pause</strong> the session by clicking <em>Walka</em> in the game's AddOns menu (by the minimap) - click
+			again to carry on - and right-click it to stop it until the next login. (<code>/walka pause</code>,
+			<code>/walka resume</code> and <code>/walka stop</code> do the same.) They pause and end the <em>session</em> -
+			the addon's count - and nothing else: stop the belt yourself, at the treadmill, when you step off. The companion
+			records for as long as the belt moves.
 		</p>
+		<p>Going AFK pauses the session automatically; it carries on when your character next moves.</p>
+
+		<h3 id="your-pace">Your pace</h3>
 		<p>
-			Going AFK pauses the session automatically (you can turn that off); it carries on when your character next moves.
-			A pause you asked for yourself lasts until you press the play button {@render play()} (or type
-			<code>/walka resume</code>).
+			<code>/walka pace 1.5</code> is the speed you say the belt is set to, for a session you start yourself with
+			<code>/walka start</code> after switching the automatic one off (<code>/walka auto off</code>). The addon counts
+			its own estimate of such a walk with it - for your character's journey numbers, until the companion's measured
+			numbers arrive at the next login or <code>/reload</code>. It changes nothing at the treadmill, and nothing on the
+			dashboard, which always shows what the treadmill measured.
 		</p>
 
 		<h3 id="commands">Commands</h3>
@@ -511,35 +519,39 @@
 					<tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row"><code>/walka</code></th><td>show or hide the HUD</td></tr>
+					<tr><th scope="row"><code>/walka</code></th><td>what the addon is for, and its commands</td></tr>
 					<tr>
 						<th scope="row"><code>/walka start</code>, <code>pause</code>, <code>resume</code>, <code>stop</code></th>
-						<td>mark the walking session</td>
+						<td>mark the walking session yourself (it starts by itself at login)</td>
 					</tr>
+					<tr>
+						<th scope="row"><code>/walka auto on</code> or <code>off</code></th>
+						<td>start the session by itself at login (on), or not</td>
+					</tr>
+					<tr><th scope="row"><code>/walka status</code></th><td>what the addon is doing right now</td></tr>
 					<tr>
 						<th scope="row"><code>/walka pace 1.5</code></th>
-						<td>the speed your treadmill is set to, for the HUD's estimate</td>
+						<td>the speed your treadmill is set to, for the addon's estimate</td>
 					</tr>
-					<tr><th scope="row"><code>/walka history</code></th><td>past sessions, totals, 7-day chart</td></tr>
-					<tr><th scope="row"><code>/walka journey</code></th><td>your character's journey so far</td></tr>
 					<tr>
-						<th scope="row"><code>/walka map</code></th>
-						<td>open the world map with your character's road on it</td>
+						<th scope="row"><code>/walka road on</code> or <code>off</code></th>
+						<td>record your character's road for the Share picture, or stop</td>
 					</tr>
-					<tr><th scope="row"><code>/walka options</code></th><td>settings</td></tr>
-					<tr><th scope="row"><code>/walka status</code></th><td>what the addon is doing right now</td></tr>
 					<tr>
 						<th scope="row"><code>/walka weight 180lb</code>, <code>/walka height 5'11</code></th>
 						<td>your body, if you do not run the companion</td>
 					</tr>
-					<tr><th scope="row"><code>/walka units mph</code> or <code>kmh</code></th><td>display units</td></tr>
 					<tr>
-						<th scope="row"><code>/walka beacon on</code>, <code>off</code> or <code>size 2-8</code></th>
-						<td>the signal strip</td>
+						<th scope="row"><code>/walka units mph</code> or <code>kmh</code></th>
+						<td>units of the addon's chat messages</td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
+		<p>
+			The addon has no windows of its own any more: the HUD, history, journey, road and options windows went in
+			version 0.9, and what they showed is on the dashboard and in the floating window.
+		</p>
 	</section>
 
 	<section id="numbers" class="prose">
@@ -550,21 +562,18 @@
 			training.
 		</p>
 
-		<h3 id="estimated">Estimated now, measured later</h3>
+		<h3 id="estimated">Measured on the dashboard, estimated in the game</h3>
 		<p>
-			The HUD's live numbers are marked <code>~</code>: they are the addon's estimate, counted from
-			<a href="#your-pace">your pace</a>. After a walk, press <strong>Sync</strong> in the history window (it reloads
-			the interface; a session in progress carries on) or just log in next time. The history then switches that session
-			to what the treadmill measured.
+			The dashboard and the floating window show what the treadmill measured, live. The addon cannot be told that while
+			the game runs, so the journey numbers it keeps in the game are estimates until the companion's measured numbers
+			reach it: the game loads them at a login or <code>/reload</code> after the walk was filed under your character.
 		</p>
-		<p>The dashboard shows measured values the whole time - put it on a second monitor.</p>
 
 		<h3 id="in-combat">In combat</h3>
 		<p>
 			WoW: Forever hides your character's exact speed from addons during combat, and Walka does not work around that.
 			While it is hidden the addon estimates: moving or not, at your last known run speed. That only matters for the
 			road and the journey's "character steps" - your own walk is counted from the treadmill, not from the character.
-			The HUD tooltip tells you when this is happening.
 		</p>
 
 		<h3 id="calories-and-steps">Calories and steps</h3>
@@ -590,18 +599,17 @@
 		<h2>Your journey, and a picture to share</h2>
 		<p>
 			Walka keeps a record for every character you play: the level it has reached, its time played and how far it has
-			travelled on foot - and next to that the real walking <em>you</em> did while playing it.
-			<code>/walka journey</code> shows it in game, and the dashboard's <strong>Share</strong> page turns it into a
-			picture you can post.
+			travelled on foot - and next to that the real walking <em>you</em> did while playing it. The dashboard's
+			<strong>Share</strong> page shows it, and turns it into a picture you can post.
 		</p>
 		<div class="wide">
 			<ShareThemes />
 		</div>
 		<ol>
 			<li>
-				Log in with the companion running. The character's numbers reach the companion within about ten seconds (over
-				the same strip as everything else) and are remembered there, so the picture can also be made later, with the
-				game closed.
+				Play with the addon, then log out or type <code>/reload</code>: the game saves the character's numbers in the
+				addon's file, and the companion reads them within a few seconds. It remembers them, so the picture can also be
+				made later, with the game closed.
 			</li>
 			<li>
 				Dashboard → <em>Share</em>. Pick the character if you have several, change the words, tick what should be on the
@@ -665,7 +673,7 @@
 					</tr>
 					<tr>
 						<th scope="row"><em>Totals through ...</em></th>
-						<td>The day the numbers were last received from the game.</td>
+						<td>The day the game last saved the numbers (at a logout or <code>/reload</code>).</td>
 					</tr>
 				</tbody>
 			</table>
@@ -681,8 +689,9 @@
 			</li>
 			<li><strong>Calories</strong> are always an estimate.</li>
 			<li>
-				<strong>Your own steps</strong> carry a <code>~</code> only while part of them is still the addon's estimate,
-				until the game has loaded what the treadmill measured (<em>Sync</em>, or the next login).
+				<strong>Your own steps</strong> carry a <code>~</code> only while part of them is still the addon's estimate:
+				until the addon has had what the treadmill measured (the game loads it at a login or <code>/reload</code> after
+				the walk was filed under your character) and the game has saved the numbers again.
 			</li>
 		</ul>
 
@@ -694,14 +703,18 @@
 		<div class="wide road">
 			<ul>
 				<li>
-					The stretches you walked <strong>on the treadmill</strong> - a walking session was running in the game - are a
-					bright line; what the character travelled without one is the same line in a quieter colour; flight paths are
-					fine dashes. A key under the map shows a piece of each kind of line with what it means - and how much of the
-					road you walked for real.
+					The stretches you walked <strong>on the treadmill</strong> - the app measured the belt moving while the
+					character travelled them - are a bright line; the rest of the road is the same line in a quieter colour; flight
+					paths are fine dashes. A key under the map shows a piece of each kind of line with what it means - and how much
+					of the road you walked for real.
 				</li>
 				<li>
 					<em>START</em> marks where the road begins, a gem marked <em>NOW</em> with the character's level where it is,
 					and a small numbered stud every tenth level reached on the way.
+				</li>
+				<li>
+					A character that has only been on one continent and has not gone far yet gets a close-up of the stretch it has
+					walked; Kalimdor and the Eastern Kingdoms are otherwise shown whole, side by side.
 				</li>
 				<li>Under the map: the length of the road in in-game miles (flights not counted).</li>
 			</ul>
@@ -718,10 +731,10 @@
 			</figure>
 		</div>
 		<p>
-			The road is far too much for the strip on the screen, so it takes the slow way: the game saves it when you log out
-			or type <code>/reload</code>, and the companion reads it from the game's own file. So the road on the picture is
-			as of your last logout or <code>/reload</code> - the Share page says when that was - while the numbers next to it
-			are live. Type <code>/reload</code> before you make the picture and both are current.
+			The road reaches the companion the way everything from the game does: the game saves it when you log out or type
+			<code>/reload</code>, and the companion reads it from the game's own file. So the road on the picture, like the
+			numbers next to it, is as of your last logout or <code>/reload</code> - the Share page says when that was. Type
+			<code>/reload</code> before you make the picture and it is current.
 		</p>
 		<p>
 			The file is only ever read, never changed. Untick <em>My road</em> and the picture is as it was without it.
@@ -740,8 +753,8 @@
 			</li>
 			<li>
 				Your character's name, and the small line with your weight and average pace, are <strong>off</strong> until you
-				tick them. The realm never leaves the game: the companion is only sent a number that tells your characters
-				apart.
+				tick them. The realm is in the game's file, but the companion only uses it to tell your characters apart: it is
+				never shown, kept or sent.
 			</li>
 			<li>The downloaded file is named after the date, never after the character.</li>
 			<li>
@@ -756,23 +769,10 @@
 		<h2>The road map</h2>
 		<p>
 			From the moment the addon is installed it keeps the road your character travels - install it before you start a
-			character and the road begins at level 1. It is drawn <strong>on the game's own world map</strong>: open the map
-			as you always do (or type <code>/walka map</code>, or pick <em>Road map</em> in the HUD's right-click menu) and the
-			road is on it, on every map of the world - all of Azeroth, a continent, or a zone in the game's full detail.
+			character and the road begins at level 1. It is drawn on the <a href="#road-on-the-picture">Share picture</a>, on
+			Walka's own map of the world: coloured by level, brightest where you walked on the treadmill (the times the app
+			measured the belt moving; with no treadmill, none of it), with flight paths thin and pale.
 		</p>
-		<p>What the colours and the brightness mean:</p>
-		<ul>
-			<li>the road is coloured by level, a colour for every ten levels;</li>
-			<li>
-				the stretches you walked <strong>on the treadmill</strong> - a walking session was running - are bright, with a
-				soft glow; what your character travelled without one is dimmer;
-			</li>
-			<li>flight paths are thin and pale;</li>
-			<li>
-				it lies over the map's picture and under what the map marks (quest icons, your arrow), and it takes no clicks:
-				the map works as it did.
-			</li>
-		</ul>
 		<p>
 			<strong>What is recorded:</strong> a point every twenty yards (fewer on flight paths, more where the road bends).
 			Nothing while you stand still, and nothing inside dungeons, raids and battlegrounds - the game does not say where
@@ -784,39 +784,44 @@
 		</p>
 		<p>
 			<strong>Switching it off:</strong> <code>/walka road off</code> stops the recording (<code>on</code> starts it
-			again); what is recorded so far is kept. To hide the road and keep recording, use the small
-			<em>Walka road</em> button in the top-left corner of the map, or <code>/walka map off</code> and
-			<code>/walka map on</code>. The options page (<em>Your road</em>) has these as tick boxes.
+			again); what is recorded so far is kept.
 		</p>
-		<Callout kind="note">
-			<p>
-				The addon has been tested under a mock of the game client, not in the game itself. The road recorder and the
-				maps use game calls that could only be checked against Blizzard's documentation and other addons' source. If the
-				road does not show, <code>/walka mapcheck</code> prints what the game answered when Walka asked for its maps.
-			</p>
-		</Callout>
+		<p>
+			Up to version 0.8 the addon also drew the road on the game's own world map. The addon has no windows any more;
+			the road is in the app.
+		</p>
 		<p>
 			The way the road is recorded and drawn follows
 			<a href="https://github.com/Jordanburch101/road-to-sixty">Road to Sixty</a> by Jordan Burch (MIT licence, see the
 			<a href={LINKS.thirdParty}>third-party notices</a>) - an addon made for exactly this, with a replay of the whole
 			journey, a journal of quests and kills, and much more. It runs fine next to Walka.
 		</p>
-		<p>
-			With <a href="https://github.com/openmap-world/openmap">OpenMap</a> installed the road is drawn on OpenMap's map
-			in the same way. Nothing has to be set up, and nothing of OpenMap is in Walka: it only calls OpenMap when OpenMap
-			is there.
-		</p>
 	</section>
 
 	<section id="extras" class="prose">
-		<h2>Heart rate, other apps, your account, other games</h2>
+		<h2>Heart rate, other apps, updates, your account</h2>
 
 		<h3 id="heart-rate">Heart rate (optional)</h3>
 		<p>
-			Any Bluetooth heart-rate sensor works: a chest strap, an arm band, or a watch that can broadcast. Dashboard →
-			<em>Settings → Heart-rate sensor → Scan</em>. Watch-to-Windows Bluetooth is known to be hit-and-miss, so a cheap
-			Bluetooth chest strap or arm band is the dependable option.
+			Any device that sends heart rate as a standard Bluetooth heart-rate sensor works: a chest strap, an arm band, or a
+			watch with broadcasting switched on. Dashboard → <em>Settings → Heart-rate sensor → Scan for sensors</em>: each
+			sensor found shows its heart rate right now, so you can tell which is yours, and Walka remembers it.
 		</p>
+		<ul>
+			<li>Readings the sensor marks as taken without skin contact are not used.</li>
+			<li>The sensor's battery level is shown when it reports one.</li>
+			<li>
+				<strong>Switching broadcasting on</strong> differs from maker to maker: the dashboard has the steps for Garmin,
+				Polar, Pixel Watch, Fitbit, COROS, Suunto, Amazfit and Wahoo, from each maker's own help pages. An Apple Watch
+				or a Galaxy Watch needs a watch app that adds broadcasting: see <a href={LINKS.heartRate}>docs/HEART-RATE.md</a>.
+			</li>
+			<li>
+				<strong>Heart rate over the local network</strong>, for a watch app that sends the heart rate to a web address
+				instead, is off until you switch it on. Then Walka listens on a port of its own (8788), on your home network,
+				for a heart rate and nothing else, behind a pairing code. The dashboard itself stays reachable from this
+				computer only. More: <a href={LINKS.heartRateNetwork}>Heart rate over the local network</a>.
+			</li>
+		</ul>
 		<p>
 			Heart rate is shown live and stored with each walk. It only drives the calorie figure when you have entered age
 			and sex <em>and</em> your heart rate is in real exercise territory (above 60% of the maximum for your age, for a
@@ -839,10 +844,27 @@
 			<figcaption>The dashboard's History view, with the demo character.</figcaption>
 		</figure>
 
+		<h3 id="updates">Updates</h3>
+		<p>
+			When a new version of Walka is out, a note at the top of the dashboard says so, with an
+			<strong>Update now</strong> button. One click and Walka downloads the new version from the release on GitHub, with
+			the release's <code>SHA256SUMS.txt</code>, checks the download against its checksum (one that does not match is
+			thrown away, and nothing is changed), puts it in place of the old one, saves the walk being recorded, and opens
+			again as the new version. If the game addon is installed, it is brought up to date too: type
+			<code>/reload</code> in the game to load it.
+		</p>
+		<p>
+			Walka only offers this while the belt is standing still, and if you start the belt while the new version is
+			downloading, it waits until that walk is over before it restarts. To find out about new versions, Walka asks
+			GitHub, at every start and then once a day while it runs, which release is the newest - the request names the
+			program and its version, and nothing about you. Nothing is downloaded until you press <strong>Update now</strong>.
+			<em>Settings → Updates</em> switches the question off; then Walka asks nothing.
+		</p>
+
 		<h3 id="walka-account">Your Walka account (on walka.dev)</h3>
 		<p>
-			Optional. Walka works in full without it, and if you never sign in it sends nothing and asks nobody. If you want
-			your walks in <a href={resolve('account/')}>your Walka account</a> on this website:
+			Optional. Walka works in full without it, and if you never sign in, Walka's account part sends nothing and asks
+			nobody. If you want your walks in <a href={resolve('account/')}>your Walka account</a> on this website:
 		</p>
 		<ol>
 			<li>
@@ -857,14 +879,15 @@
 		<p>
 			From then on every walk recorded on that computer goes to that account, whoever walked: when Walka starts, and
 			after each walk is saved. Of each walk go its times and day, how long the belt moved, distance, steps and calories
-			(estimates), whether a game session was running, and how each number was come by. The samples, the heart rate,
-			the top speed, the treadmill's name, your character and your body numbers stay on your computer.
+			(estimates), whether it had been filed under a session in the game, and how each number was come by. The samples,
+			the heart rate, the top speed, the treadmill's name, your character and your body numbers stay on your computer.
+			A made-up walk - from the demo, the simulated treadmill or a recording played back - is never sent.
 		</p>
 		<p>
-			<em>Stop sending</em> or <em>Sign out</em>, in Walka, ends it at once and deletes nothing. Walka never changes
-			or deletes anything in your account, and nothing in the account changes a file on your computer. <em>Sign out</em>
-			on this website does not sign Walka out. The whole of it: <a href="{resolve('privacy/')}#sending">Privacy</a>, and
-			<a href={LINKS.walkaAccount}>Walka's README</a>.
+			<em>Stop sending</em> or <em>Sign out</em>, in Walka, sends no walk from then on and deletes nothing. Walka never
+			changes or deletes anything in your account, and nothing in the account changes a file on your computer.
+			<em>Sign out</em> on this website does not sign Walka out. The whole of it:
+			<a href="{resolve('privacy/')}#sending">Privacy</a>, and <a href={LINKS.walkaAccount}>Walka's own page about it</a>.
 		</p>
 
 		<h3 id="no-game">Other games, or no game</h3>
@@ -873,10 +896,7 @@
 			remote and play anything, or nothing. Such a walk is in the dashboard's history as <em>No game session</em>, and
 			in your totals.
 		</p>
-		<p>
-			Such a walk is at your own risk like any other, and Walka has not yet been tried on a real walking pad: see the
-			<a href={LINKS.disclaimer}>disclaimer</a>.
-		</p>
+		<p>Such a walk is at your own risk like any other: see the <a href={LINKS.disclaimer}>disclaimer</a>.</p>
 	</section>
 
 	<section id="read-more" class="prose">
@@ -884,7 +904,11 @@
 		<ul class="reading">
 			<li>
 				<a href={LINKS.readme}>The README</a>
-				<span>Everything on this page and more, with troubleshooting.</span>
+				<span>What Walka is, the downloads and the first three steps - and links to all the rest.</span>
+			</li>
+			<li>
+				<a href={LINKS.using}>docs/USING.md</a>
+				<span>The dashboard, the floating window, your journey and the Share picture, updates.</span>
 			</li>
 			<li>
 				<a href={LINKS.safety}>docs/SAFETY.md</a>
@@ -892,13 +916,17 @@
 			</li>
 			<li>
 				<a href={LINKS.protocol}>docs/PROTOCOL.md</a>
-				<span>The strip, bit by bit, and when the companion believes what it reads.</span>
+				<span>What the addon saves for the companion, and what the companion writes back.</span>
 			</li>
 			<li>
 				<a href={LINKS.hardware}>docs/HARDWARE.md</a>
 				<span>
 					What is known about reading the Strol 2E and other treadmills, and what still needs confirming on a real unit.
 				</span>
+			</li>
+			<li>
+				<a href={LINKS.troubleshooting}>docs/TROUBLESHOOTING.md</a>
+				<span>When a treadmill is not found, or a walk is not filed under your character.</span>
 			</li>
 			<li>
 				<a href={resolve('safety/')}>Safety</a>
@@ -1062,24 +1090,6 @@
 
 	code.long {
 		white-space: normal;
-	}
-
-	.play {
-		display: inline-block;
-		width: 1.05em;
-		height: 1.05em;
-		vertical-align: -0.17em;
-		color: var(--ink);
-	}
-
-	.play circle {
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.25;
-	}
-
-	.play path {
-		fill: currentColor;
 	}
 
 	/* ---- tables ---------------------------------------------------------------- */

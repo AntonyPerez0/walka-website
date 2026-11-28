@@ -1,6 +1,7 @@
 <script lang="ts">
-	// What Walka's README says under "Walka only listens", in brief. The
-	// heading and the sentence under it are the line the dashboard shows.
+	// What Walka's docs say under "Walka only listens", in brief, with the one
+	// exception (docs/SAFETY.md). The heading and the sentence under it are
+	// the line the dashboard shows.
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/components/Icon.svelte';
 	import SectionHead from '#lib/components/SectionHead.svelte';
@@ -14,6 +15,11 @@
 			<SectionHead label="The belt is yours" title="Walka only listens to your treadmill.">
 				<p>It cannot start, stop or change the speed of the belt: you set the speed on the treadmill itself.</p>
 			</SectionHead>
+			<p class="exception">
+				One exception, said plainly: older WalkingPads and FitShow pads report their numbers only when asked. To those,
+				and only those, Walka sends one fixed "report your numbers" question once a second, and nothing else. It starts,
+				stops and changes nothing.
+			</p>
 
 			<p class="note">
 				<span class="note-icon"><Icon name="warning" size={22} /></span>
@@ -63,8 +69,8 @@
 				<div>
 					<h3>When you step off, stop the belt.</h3>
 					<p>
-						Nothing else will. <em>Pause</em> and <em>Stop</em> in the game pause and end the session - the addon's count
-						- and nothing else.
+						Nothing else will. Pausing or stopping the session in the game pauses and ends the addon's count, and nothing
+						else.
 					</p>
 				</div>
 			</li>
@@ -103,6 +109,13 @@
 
 	.note-icon {
 		color: var(--warn);
+	}
+
+	.exception {
+		max-width: 30rem;
+		margin-top: 1.25rem;
+		color: var(--ink-2);
+		font-size: var(--text-small);
 	}
 
 	.before {
@@ -147,8 +160,7 @@
 		letter-spacing: -0.005em;
 	}
 
-	h3 em,
-	li p em {
+	h3 em {
 		font-style: italic;
 	}
 

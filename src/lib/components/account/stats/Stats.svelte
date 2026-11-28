@@ -417,7 +417,7 @@
 				<div class="panel">
 					<header>
 						<h3>With a game, or without</h3>
-						<p>Whether a walking session was running in the game while you walked, as Walka says of each walk.</p>
+						<p>Whether a walk had been filed under a walking session in the game when Walka sent it, as Walka says of each walk. (The game says so only when it saves, at a logout or /reload.)</p>
 					</header>
 					{#if gameShare}
 						<div class="split" role="img" aria-label="{percent(gameShare.game)} of your walks were in a game session, {percent(1 - gameShare.game)} without one.">

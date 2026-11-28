@@ -45,19 +45,19 @@
 
 <Seo
 	title="Questions and answers"
-	description="Short, honest answers about Walka - which treadmills work, why it cannot move the belt, what it looks at on your screen and what stays on your computer."
+	description="Short, honest answers about Walka - which treadmills work, why it cannot move the belt, what it reads of the game and what stays on your computer."
 />
 
 <PageHero label="Short answers first" title="Questions and answers">
 	<p>
-		A few sentences each, with a link to the long version. Walka is experimental, and walking while you play is at your own risk.
+		A few sentences each, with a link to the long version. Walka is an early version, and walking while you play is at your own risk.
 	</p>
 </PageHero>
 
 <Article sections={SECTIONS}>
 	<div class="caution">
-		<Callout kind="caution" title="Experimental, and at your own risk">
-			<p>Walka has not yet been tried on a real walking pad. Walking while you play is at your own risk: your eyes are on a game, not on your feet. Walka comes with no warranty, and it is not a safety device or a medical device. Read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.</p>
+		<Callout kind="caution" title="An early version, and at your own risk">
+			<p>Walka has been checked on one walking pad so far, a UREVO Strol 2E with Windows 11. Walking while you play is at your own risk: your eyes are on a game, not on your feet. Walka comes with no warranty, and it is not a safety device or a medical device. Read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.</p>
 		</Callout>
 	</div>
 
@@ -66,8 +66,8 @@
 			<h2>The basics</h2>
 			<div class="questions">
 				<Question id="what-is-walka" q="What is Walka?">
-					<p>Walka is a walking log for people who walk on an under-desk pad while they play World of Warcraft: Forever. You walk at the speed you set on the pad; Walka counts your time, steps, distance and calories, shows them in the game, keeps them per character, and draws your character&#39;s road on the map.</p>
-					<p>It is two pieces, and you need both - an addon in the game that marks your walking sessions and knows which character they belong to, and a small program on your computer (<code>Walka.exe</code>, or <code>Walka</code> on a Mac) that listens to the walking pad over Bluetooth and records your walks. Neither of them moves the belt. It is a fan-made hobby project, and an early version.</p>
+					<p>Walka is a walking log for people who walk on an under-desk pad while they play World of Warcraft: Forever. You walk at the speed you set on the pad; Walka counts your time, steps, distance and calories, shows them on its dashboard and in a small window on top of the game, keeps them per character, and draws your character&#39;s road on a map to share.</p>
+					<p>It is two pieces - an addon in the game that marks your walking sessions and knows which character they belong to, and a small program on your computer (<code>Walka.exe</code>, or <code>Walka</code> on a Mac) that listens to the walking pad over Bluetooth, records your walks, and reads what the addon saved. Neither of them moves the belt. It is a fan-made hobby project, and an early version.</p>
 					<p class="further">The long version: <a href="{resolve('how-it-works/')}">How Walka works</a>.</p>
 				</Question>
 				<Question id="free" q="Is it free?">
@@ -76,7 +76,7 @@
 				</Question>
 				<Question id="what-you-need" q="What do I need?">
 					<p>A Windows 11 PC (Windows 10 generally works) or a Mac, with Bluetooth; a walking pad or treadmill that shows its numbers to apps over Bluetooth; and World of Warcraft: Forever.</p>
-					<p>The treadmill is switched on, not paired in the computer&#39;s Bluetooth settings, and its own phone app is closed - most treadmills accept one connection at a time. The game runs in <em>Windowed</em> or <em>Windowed (Fullscreen)</em> mode, with its top-left corner visible.</p>
+					<p>The treadmill is switched on, not paired in the computer&#39;s Bluetooth settings, and its own phone app is closed - most treadmills accept one connection at a time. The game can run in any display mode, fullscreen included; only the floating window, which you do not need, wants <em>Windowed</em> or <em>Windowed (Fullscreen)</em> to be shown on top of it.</p>
 					<p class="further">The list in full: <a href="{resolve('downloads/')}#what-you-need">What you need</a>.</p>
 				</Question>
 				<Question id="mac" q="Does it work on a Mac?">
@@ -115,7 +115,12 @@
 				<Question id="install-addon" q="How do I install the addon?">
 					<p>Walka can put it in the game for you: with the game closed, click <em>Install</em> under <em>Getting started</em> on the dashboard (or <em>Settings → Game addon → Install automatically</em>). Then start the game and tick <em>Walka</em> in the AddOns list.</p>
 					<p>By hand instead: unzip the <a href={DOWNLOADS.addon}>addon download</a> into <code>World of Warcraft\<wbr />_forever_\<wbr />Interface\<wbr />AddOns</code> (on a Mac: <code>/Applications/<wbr />World of Warcraft/<wbr />_forever_/<wbr />Interface/<wbr />AddOns/</code>), so that there is a <code>Walka</code> folder in it. If your game is somewhere Walka does not look, choose the addon folder yourself under <em>Settings → Game addon</em>.</p>
-					<p class="further">More: <a href="{resolve('downloads/')}#addon">The game addon</a>. Walka is experimental, and you use it at your own risk: read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.</p>
+					<p class="further">More: <a href="{resolve('downloads/')}#addon">The game addon</a>. Walka is an early version, and you use it at your own risk: read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.</p>
+				</Question>
+				<Question id="updates" q="How do I update Walka?">
+					<p>When a new version is out, a note at the top of the dashboard says so, with an <strong>Update now</strong> button. One click and Walka downloads the new version from GitHub, checks it against the release&#39;s checksums, puts it in place, saves the walk and opens again as the new version - and brings the game addon up to date too (type <code class="cmd">/reload</code> in the game to load it). It is offered only while the belt stands still.</p>
+					<p>To know about new versions, Walka asks GitHub at every start and then once a day; nothing about you goes with the question. <em>Settings → Updates</em> switches it off.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#updates">Updates</a>.</p>
 				</Question>
 			</div>
 		</section>
@@ -124,8 +129,8 @@
 			<h2>Treadmills</h2>
 			<div class="questions">
 				<Question id="which-treadmills" q="Which treadmills work?">
-					<p>Walka reads Bluetooth FTMS, the standard that fitness apps use to show a treadmill&#39;s speed and distance. It is built around the UREVO Strol 2E, and made to read any treadmill that reports its data over standard Bluetooth FTMS.</p>
-					<p>It finds UREVO pads and WELLFIT treadmills (the TM029 Pro among them) by name, and any other FTMS treadmill by what it advertises, after a 15-second scan - or you pick it yourself on the dashboard, under <em>Treadmill → Scan</em>. None of these has been tried by Walka&#39;s author on the real machine yet.</p>
+					<p>Walka reads Bluetooth FTMS, the standard that fitness apps use to show a treadmill&#39;s speed and distance. It is built around the UREVO Strol 2E - verified by a Walka user on a real pad, with Windows 11 - and made to read any treadmill that reports its data over standard Bluetooth FTMS. It also reads older KingSmith WalkingPads, PitPat (SupeRun, DeerRun) and FitShow pads in their makers&#39; own protocols, and Running Speed and Cadence foot pods.</p>
+					<p>It finds UREVO pads, WELLFIT treadmills and those makers&#39; pads by name, and any other FTMS treadmill by what it advertises, after a 15-second scan - or you pick it yourself on the dashboard, under <em>Treadmill → Scan</em>, where <em>Show all Bluetooth devices</em> lists everything in range. Apart from the Strol 2E, none of these has been tried with Walka on the real machine yet.</p>
 					<p class="further">The table: <a href="{resolve('downloads/')}#which-treadmills-work">Which treadmills work</a>; what is known and where it comes from: <a href={LINKS.hardware}>the hardware notes</a>.</p>
 				</Question>
 				<Question id="apps-can-control" q="Does my treadmill have to be one that apps can control?">
@@ -134,11 +139,12 @@
 				</Question>
 				<Question id="not-listed" q="Mine is not listed: will it work?">
 					<p>It depends on the treadmill. If an app other than the maker&#39;s own can <em>show the speed</em> of your treadmill, Walka very likely can too.</p>
-					<p>To see what yours offers, run <code class="cmd">Walka.exe probe</code> (on a Mac it is typed in Terminal: see <a href="{resolve('how-it-works/')}#on-a-mac">On a Mac</a>) with the treadmill on. Like Walka itself it only listens - it sends the treadmill no commands - and saves a small text report. <a href={LINKS.issues}>Open an issue</a> with that report and the treadmill&#39;s make and model, and it can be added. The report is made to be posted in public; post the file, not a screenshot of the window.</p>
+					<p>To see what yours offers, press <strong>Check my treadmill</strong> on the dashboard (<em>Live → Treadmill</em>) with the treadmill on, and work it with its remote while it listens. The check sends the treadmill nothing at all, and saves a small report and a recording of what the treadmill sent. Fill in <a href={LINKS.myTreadmill}>&quot;My treadmill&quot;</a> on GitHub with both files and the treadmill&#39;s make and model, and it can be added. The report is made to be posted in public.</p>
+					<p>Not in the list when you scan? <em>Treadmill → Scan → Show all Bluetooth devices</em> lists everything in range; <em>Check</em> next to a device looks at what it offers, writes nothing to it, and connects to it as your treadmill if it sends something Walka can read.</p>
 					<p class="further">More: <a href="{resolve('downloads/')}#probe">Is yours not listed, or not behaving?</a></p>
 				</Question>
 				<Question id="will-not-work" q="What will not work?">
-					<p>Treadmills that only talk to their maker&#39;s app in a private language (many NordicTrack / iFIT machines, the older KingSmith WalkingPads), and bikes or rowers - Walka only reads treadmills.</p>
+					<p>Treadmills that only talk to their maker&#39;s app in a private language Walka does not read (many NordicTrack / iFIT machines), and bikes or rowers - Walka only reads treadmills. The older KingSmith WalkingPads have a private language too, but Walka reads that one (untried on a real pad).</p>
 					<p class="further">More: <a href="{resolve('downloads/')}#what-will-not-work">What will not work</a>.</p>
 				</Question>
 				<Question id="phone-app" q="Can I use the treadmill's own phone app at the same time?">
@@ -162,36 +168,46 @@
 			<h2>In the game</h2>
 			<div class="questions">
 				<Question id="is-this-allowed" q="Is this allowed by Blizzard?">
-					<p>Honestly: it is not approved by Blizzard, and you use it at your own risk. The addon uses only the public addon API, and the companion never sends input to the game, never automates anything in the game and never reads the game&#39;s memory. Blizzard&#39;s enforcement statements target automation, input broadcasting, client modification and tools that get around addon restrictions for an advantage; Walka is none of those.</p>
-					<p>But Blizzard&#39;s EULA is written broadly (it prohibits unauthorised software that &quot;reads&quot; information from the game), Blizzard does not pre-approve third-party tools, and no statement says a passive screen reader like this is fine. Similar addon-plus-reader projects exist publicly for this client; that is not the same as permission. The long version is the README&#39;s <a href={LINKS.isThisAllowed}>Is this allowed?</a>, and the <a href={LINKS.disclaimer}>disclaimer</a> names action taken against a game account among the things its authors are not liable for.</p>
+					<p>Honestly: it is not approved by Blizzard, and you use it at your own risk. The addon uses only the public addon API, and the companion never sends input to the game, never automates anything in the game, never reads the game&#39;s memory and does not look at the screen. Blizzard&#39;s enforcement statements target automation, input broadcasting, client modification and tools that get around addon restrictions for an advantage; Walka is none of those.</p>
+					<p>But Blizzard&#39;s EULA is written broadly (it prohibits unauthorised software that &quot;reads&quot; information from the game), Blizzard does not pre-approve third-party tools, and no statement says that an app reading its own addon&#39;s saved file, as Walka&#39;s does, is fine. Many addons have companion apps that read their saved files; that is not the same as permission. The long version is Walka&#39;s own <a href={LINKS.isThisAllowed}>Is this allowed?</a>, and the <a href={LINKS.disclaimer}>disclaimer</a> names action taken against a game account among the things its authors are not liable for.</p>
 				</Question>
 				<Question id="input" q="Does Walka press keys, move the mouse or read the game's memory?">
-					<p>No. Walka never sends input to the game - no key presses, no mouse input, no memory reading. An addon cannot use Bluetooth, files or the network, so it draws its state as a thin strip of black and white squares in the top-left corner of the game window, and the companion reads that strip off the screen.</p>
-					<p class="further">More: <a href="{resolve('how-it-works/')}#signal">How the signal travels</a>.</p>
+					<p>No. Walka never sends input to the game - no key presses, no mouse input, no memory reading - and it does not look at the screen. An addon cannot use Bluetooth, files or the network, so it keeps its walking sessions in its saved variables, which the game writes to a file when you log out or type <code class="cmd">/reload</code>, and the companion reads that file.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#signal">How a walk finds its character</a>.</p>
 				</Question>
-				<Question id="what-it-looks-at" q="What exactly does it look at?">
-					<p>The top-left corner of the game window: a picture about 700 pixels wide and 12 high, some fifteen times a second. Once Walka has found the game it looks nowhere else. From when it is started until it first finds the game window, it also looks at the top-left corner of each monitor and, every five seconds, takes one picture of the whole screen to search it for the strip; <code class="cmd">Walka.exe beacon</code>, the command that checks whether the strip can be read, does the same once.</p>
-					<p>Each picture is searched in the computer&#39;s memory and then dropped: no picture is saved or sent anywhere, and nothing of it is kept but the strip&#39;s ten bytes. Of the game&#39;s files it touches only Walka&#39;s own - the addon folder, and the addon&#39;s saved file, which it only reads.</p>
-					<p class="further">More: <a href="{resolve('how-it-works/')}#what-walka-looks-at">What Walka looks at, exactly</a>.</p>
+				<Question id="what-it-looks-at" q="What exactly does it read of the game?">
+					<p>Not the screen: Walka takes no screenshots. It reads two files the game writes for the addon, and only these - the addon&#39;s saved file, <code class="cmd">WTF\<wbr />Account\<wbr />...\<wbr />SavedVariables\<wbr />Walka.lua</code>, and each character&#39;s own <code>Walka.lua</code> further down, for the road on the Share picture. It never writes to them.</p>
+					<p>What it takes from them: the walking sessions the addon marked (when each began and ended, the character&#39;s name and realm), and each character&#39;s journey and road. Not whether your character fought, died or rested. The realm is used only to tell characters apart, and is never shown, sent or logged. In the game&#39;s folder Walka writes only into its own addon folder.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#what-walka-looks-at">What Walka reads, exactly</a>.</p>
+				</Question>
+				<Question id="start-session" q="Do I have to start anything in the game?">
+					<p>No. Log in with the addon on, and a walking session starts by itself for the character you are playing - a chat line says so. It counts nothing on its own: it only says whose walks are walked now. What counts is what the treadmill measured while it ran.</p>
+					<p>When you log out or type <code class="cmd">/reload</code>, the game saves the session, and Walka files the walk under your character. <code class="cmd">/walka auto off</code> switches the automatic session off, if you would rather start one yourself with <code class="cmd">/walka start</code>.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#using-it">Using it</a>.</p>
+				</Question>
+				<Question id="in-game-window" q="Where are Walka's numbers while I play?">
+					<p>On the dashboard, and - if you switch it on under <em>Settings → Floating window</em> - in a small Walka panel that stays on top of the game: the belt&#39;s speed, this walk&#39;s steps, calories, distance and time as the treadmill measures them, and your day&#39;s steps against a goal. Clicking it does not take the keyboard from the game. It shows over the game in <em>Windowed</em> or <em>Windowed (Fullscreen)</em> mode.</p>
+					<p>The addon itself has no windows any more (since version 0.9), and since 0.11 it draws nothing on the screen at all.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#floating-window">The floating window</a>.</p>
 				</Question>
 				<Question id="your-pace" q={'What is "Your pace"?'}>
-					<p>The speed you tell the addon your treadmill is set to. An addon cannot be told what the treadmill is doing while the game runs, so the HUD counts with the speed you say the belt is set to: <code class="cmd">/walka pace 1.5</code>, the <strong>-</strong> and <strong>+</strong> buttons on the HUD, or <em>Your pace</em> in <code class="cmd">/walka options</code>. It starts at 1.5 mph.</p>
-					<p>It only feeds the HUD&#39;s estimate; it changes nothing at the treadmill. The measured numbers replace the estimate later: press <strong>Sync</strong> in the history window after a walk, or just log in next time.</p>
+					<p>The speed you tell the addon your treadmill is set to (<code class="cmd">/walka pace 1.5</code>), for a session you start yourself after switching the automatic one off. The addon counts its own estimate of such a walk with it, for your character&#39;s journey numbers, until the measured numbers arrive at the next login or <code class="cmd">/reload</code>.</p>
+					<p>It changes nothing at the treadmill, and nothing on the dashboard, which always shows what the treadmill measured.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#your-pace">Your pace</a>.</p>
 				</Question>
-				<Question id="pause-stop" q="What do Pause and Stop in the game do?">
-					<p>They pause and end the <em>session</em> - the addon&#39;s count - and nothing else. The commands <code class="cmd">/walka pause</code>, <code class="cmd">/walka resume</code> and <code class="cmd">/walka stop</code> mark the session in the same way. The belt does not react to any of them: it runs at the speed you set until you stop it at the treadmill.</p>
+				<Question id="pause-stop" q="How do I pause or stop the session, and what does that do?">
+					<p>Click <em>Walka</em> in the game&#39;s AddOns menu, by the minimap, to pause the session, and again to carry on; right-click it to stop it until the next login. The commands <code class="cmd">/walka pause</code>, <code class="cmd">/walka resume</code> and <code class="cmd">/walka stop</code> do the same. They pause and end the <em>session</em> - the addon&#39;s count - and nothing else. The belt does not react to any of them: it runs at the speed you set until you stop it at the treadmill.</p>
 					<p>The companion goes by the belt, not by those buttons. A walk is counted while the belt moves, and not while it stands still - with the session paused in the game, it is recorded all the same.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#pause">Pause, stop and going AFK</a>.</p>
 				</Question>
 				<Question id="afk" q="What happens when I go AFK?">
 					<p>Going AFK pauses the session automatically, and it carries on when your character next moves. That is the addon&#39;s count, and nothing else: the belt is not touched by it.</p>
-					<p>You can turn the automatic pause off in <code class="cmd">/walka options</code>. Either way, do not leave the belt running when you walk away: stop it yourself, at the treadmill.</p>
+					<p>Either way, do not leave the belt running when you walk away: stop it yourself, at the treadmill.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#pause">Pause, stop and going AFK</a>.</p>
 				</Question>
 				<Question id="combat" q="What happens in combat?">
-					<p>The game hides your character&#39;s exact speed from addons during combat, and Walka does not work around that. While the speed is hidden the addon estimates: moving or not, at your last known run speed. The HUD tooltip tells you when this is happening.</p>
-					<p>That only matters for the road and the journey&#39;s &quot;character steps&quot; - your own walk is counted from the treadmill, not from the character. The strip does not say whether your character is fighting: the companion does not need to know, so the addon does not say.</p>
+					<p>The game hides your character&#39;s exact speed from addons during combat, and Walka does not work around that. While the speed is hidden the addon estimates: moving or not, at your last known run speed. <code class="cmd">/walka status</code> says when this is happening.</p>
+					<p>That only matters for the road and the journey&#39;s &quot;character steps&quot; - your own walk is counted from the treadmill, not from the character. The addon does not tell the companion whether your character is fighting: it does not need to know.</p>
 					<p>For you, not for Walka: do the first sessions out of combat, somewhere quiet. Mouse work suffers most on a treadmill desk, so expect your aim to be worse than seated.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#in-combat">In combat</a>.</p>
 				</Question>
@@ -209,7 +225,7 @@
 						Can Walka start or stop my belt?
 					</h3>
 					<div class="prose">
-						<p><strong>No.</strong> Walka only listens to your treadmill. It cannot start, stop or change the speed of the belt: you set the speed on the treadmill itself. Not from the game, not from the dashboard, not when something goes wrong.</p>
+						<p><strong>No.</strong> Walka only listens to your treadmill. It cannot start, stop or change the speed of the belt: you set the speed on the treadmill itself. Not from the game, not from the dashboard, not when something goes wrong. (Older WalkingPads and FitShow pads report only when asked: Walka sends them one fixed &quot;report your numbers&quot; question once a second, and nothing else.)</p>
 						<ul>
 							<li><strong>You start the belt</strong> with the treadmill&#39;s remote or buttons, and <strong>you stop it</strong> the same way - or with its safety key. Keep the remote where your hand finds it without looking.</li>
 							<li><strong>Closing Walka, or pressing <em>Disconnect</em>,</strong> ends the recording and lets go of the treadmill. The belt goes on doing what it was doing.</li>
@@ -229,17 +245,17 @@
 				<Question id="older-version" q="I have an older version: what should I do?">
 					<p>Replace it. A version older than 0.7.0 could move the belt, and those downloads have been removed. <a href={resolve('downloads/')}>Download the current one</a> and delete the old <code>Walka.exe</code>. The addon is updated with <em>Install</em> on the dashboard.</p>
 					<p>Your walks and settings are kept. The settings that were about moving the belt are simply no longer read.</p>
-					<p class="further">The current one is experimental too, and you use it at your own risk: read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.</p>
+					<p class="further">The current one is an early version too, and you use it at your own risk: read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.</p>
 				</Question>
 				<Question id="at-your-own-risk" q="Is it safe to walk while I play?">
 					<p>That is for you to decide, and you do it at your own risk. You are walking on a motorised belt while you look at a game: your eyes are on the game, not on your feet. Walka is not a safety device. It cannot move the belt, and it cannot stop one either.</p>
 					<p>Start slow, keep the treadmill&#39;s remote within reach, stop the belt when you step off, and keep children and pets away from it. Walking at a desk while you play is for adults. Do not do it when you are tired or have been drinking.</p>
 					<p class="further">More: <a href="{resolve('safety/')}#at-your-own-risk">At your own risk</a>; the whole of it is the <a href={LINKS.disclaimer}>disclaimer</a>.</p>
 				</Question>
-				<Question id="lost-signal" q="What if the game freezes, or Walka loses sight of it?">
-					<p>Nothing happens to the belt. Nothing the game shows reaches the treadmill: the belt runs at the speed you set until you stop it at the treadmill.</p>
-					<p>Walka loses sight of the game whenever the companion cannot see the strip in the corner of the game window: a loading screen, the game minimised, another window on top of that corner, the game frozen. That is expected, and nothing depends on it but the filing - your walk is recorded all the same. In the middle of a session the walk stays with that session; when the game is closed, the session is over.</p>
-					<p class="further">More: <a href="{resolve('how-it-works/')}#signal">How the signal travels</a>.</p>
+				<Question id="lost-signal" q="What if the game freezes or crashes?">
+					<p>Nothing happens to the belt. Nothing the game saves reaches the treadmill: the belt runs at the speed you set until you stop it at the treadmill.</p>
+					<p>Your walk is recorded all the same, from the treadmill. The game saves the addon&#39;s file at a logout, a <code class="cmd">/reload</code> or a disconnect - not when it crashes - so the session since its last save is lost, and the walk stays under <em>No game session</em>.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#signal">How a walk finds its character</a>.</p>
 				</Question>
 				<Question id="crash" q="What happens to the belt if Walka is closed, or crashes?">
 					<p>Nothing. Closing Walka, or pressing <em>Disconnect</em>, ends the recording and lets go of the treadmill. The belt goes on doing what it was doing. A crash changes nothing about that: Walka does not stop the belt when something goes wrong, because it cannot. Stop it yourself, at the treadmill.</p>
@@ -262,19 +278,19 @@
 			<h2>Your data</h2>
 			<div class="questions">
 				<Question id="uploads" q="Does Walka upload anything?">
-					<p>Not unless you switch it on. Since version 0.8.0, Walka can send your walks to your Walka account on walka.dev - but only if you sign in to that account in Walka and switch sending on yourself, after one question. If you never sign in, Walka sends nothing and asks nobody.</p>
-					<p>With sending on, sixteen things of each walk go: a random number for the walk, that it came from Walka, its name on your computer (its local start time), when it started and ended, the day, how far your clock was from world time, how long the belt moved, distance, steps and calories (estimates), the calories on top of sitting, whether a walking session was running in the game, and how the steps, distance and calories were come by. Never the speed and heart-rate samples, the heart rate, the top speed, the treadmill&#39;s name, your character, or your weight, height, age and sex.</p>
-					<p>Everything else stays on your computer: no picture of your screen is saved or sent anywhere, the Share picture is drawn on your computer, and the road your character travels never leaves your PC. Posting a picture or importing a walk somewhere else is something you do yourself, by hand.</p>
+					<p>None of your data, unless you switch it on. Since version 0.8.0, Walka can send your walks to your Walka account on walka.dev - but only if you sign in to that account in Walka and switch sending on yourself, after one question. If you never sign in, Walka sends nothing of yours. (It does ask GitHub, at every start and once a day, whether a new version is out - naming only itself and its version. <em>Settings → Updates</em> switches that off.)</p>
+					<p>With sending on, sixteen things of each walk go: a random number for the walk, that it came from Walka, its name on your computer (its local start time), when it started and ended, the day, how far your clock was from world time, how long the belt moved, distance, steps and calories (estimates), the calories on top of sitting, whether it had been filed under a walking session in the game, and how the steps, distance and calories were come by. Never the speed and heart-rate samples, the heart rate, the top speed, the treadmill&#39;s name, your character, or your weight, height, age and sex. A made-up walk, from the demo, is never sent.</p>
+					<p>Everything else stays on your computer: Walka takes no pictures of your screen, the Share picture is drawn on your computer, and the road your character travels never leaves your PC. Posting a picture or importing a walk somewhere else is something you do yourself, by hand.</p>
 					<p class="further">More: <a href="{resolve('privacy/')}#sending">Sending your walks</a> and <a href="{resolve('privacy/')}#what-leaves">what leaves your computer</a>.</p>
 				</Question>
 				<Question id="what-it-keeps" q="What does it keep, and where?">
-					<p>Walka keeps your settings (with the weight and height you entered), your walks (with heart rate, if you use a sensor) and the journey numbers of your characters (with each character&#39;s name, without the realm), in a folder of its own: <code class="cmd">%APPDATA%\Walka</code> on Windows, <code>~/Library/<wbr />Application Support/<wbr />Walka</code> on a Mac. Versions after 0.7.0 also keep <code>walka.log</code> there: what Walka connected to and what went wrong. It can hold your treadmill&#39;s name and Bluetooth address, and it stays on your computer unless you send it to somebody. Once you have signed in to your Walka account in Walka, <code>walka-account.json</code> is there too - which account is signed in, with its e-mail address, whether sending is on, and what became of each walk - and the sign-in itself is kept in Windows&#39; Credential Manager or your Mac&#39;s keychain, never in a file.</p>
+					<p>Walka keeps your settings (with the weight and height you entered), your walks (with heart rate, if you use a sensor) and the journey numbers of your characters (with each character&#39;s name, without the realm), in a folder of its own: <code class="cmd">%APPDATA%\Walka</code> on Windows, <code>~/Library/<wbr />Application Support/<wbr />Walka</code> on a Mac. It also keeps <code>walka.log</code> there: what Walka connected to and what went wrong. It can hold your treadmill&#39;s name and Bluetooth address, and it stays on your computer unless you send it to somebody. Once you have signed in to your Walka account in Walka, <code>walka-account.json</code> is there too - which account is signed in, with its e-mail address (until you sign out), whether sending is on, and what became of each walk - and the sign-in itself is kept in Windows&#39; Credential Manager or your Mac&#39;s keychain, never in a file.</p>
 					<p>In the game&#39;s folder it writes only into Walka&#39;s own addon folder - the addon, and <code>CompanionData.lua</code>, the file from which the game loads what the treadmill measured (your walks, with your body profile and the treadmill&#39;s name). What the addon itself records, the road included, is saved by the game with your other addon settings.</p>
 					<p>Walks shorter than 20 seconds are not kept, and a walk can be deleted on the dashboard&#39;s <em>History</em> page.</p>
 					<p class="further">More: <a href="{resolve('privacy/')}#what-it-keeps">Privacy</a>.</p>
 				</Question>
 				<Question id="dashboard-network" q="Can other devices on my network open the dashboard?">
-					<p>No. The dashboard is only reachable from the computer Walka runs on, at <code>127.0.0.1:8787</code>. It shows your walks, weight and height and has no password, so it is not offered to other devices on your network. A way round that would be a security problem: see <a href={LINKS.security}>Reporting a security or safety problem</a>.</p>
+					<p>No. The dashboard is only reachable from the computer Walka runs on, at <code>127.0.0.1:8787</code>. It shows your walks, weight and height and has no password, so it is not offered to other devices on your network. (Heart rate over the local network, if you switch it on, is a listener of its own, on another port, that takes a heart rate behind a pairing code and nothing else.) A way round that would be a security problem: see <a href={LINKS.security}>Reporting a security or safety problem</a>.</p>
 				</Question>
 				<Question id="website" q="Does this website track me?">
 					{#if ACCOUNTS.on}
@@ -359,7 +375,7 @@
 			<h2>The numbers</h2>
 			<div class="questions">
 				<Question id="no-game-session" q={'What is "No game session" in the history?'}>
-					<p>A walk that was recorded while no session was running in the game. A walk is recorded whenever the belt moves, with a game or without. If a session is running in the game - <code class="cmd">/walka start</code>, or the play button on the HUD - the walk is filed under that session, and so under your character.</p>
+					<p>A walk that is not filed under a session in the game - or not yet. A walk is recorded whenever the belt moves, with a game or without. Once the game has saved its file, at a logout or <code class="cmd">/reload</code>, a walk that overlaps a session in it is filed under that session, and so under your character.</p>
 					<p>With no session - another game, no game at all - it is recorded all the same, as a walk of its own: <em>No game session</em> in the dashboard&#39;s history, and in your totals.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#no-game">Other games, or no game</a>.</p>
 				</Question>
@@ -369,7 +385,7 @@
 				</Question>
 				<Question id="steps" q="How are steps counted?">
 					<p>Steps are the treadmill&#39;s own count if it reports one; otherwise they are estimated from belt speed and your height. People differ by 6-20% at slow speeds, so there is a <em>step calibration</em> setting: count your steps for a minute, divide by what Walka counted.</p>
-					<p>In the game, live numbers marked <code>~</code> are the addon&#39;s estimate; after a walk, press <strong>Sync</strong> in the history window or just log in next time, and the history switches to what the treadmill measured.</p>
+					<p>The dashboard and the floating window always show what the treadmill measured. Numbers marked <code>~</code> on the Share picture are partly the addon&#39;s estimate, until the game has loaded what the treadmill measured at a login or <code class="cmd">/reload</code>.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#calories-and-steps">Calories and steps</a>.</p>
 				</Question>
 				<Question id="watch" q="Why does my watch not count these steps?">
@@ -377,13 +393,13 @@
 					<p class="further">More: <a href="{resolve('how-it-works/')}#calories-and-steps">Calories and steps</a>.</p>
 				</Question>
 				<Question id="heart-rate" q="Can I use a heart-rate sensor?">
-					<p>Yes, if you want to. Any Bluetooth heart-rate sensor works: a chest strap, an arm band, or a watch that can broadcast - dashboard → <em>Settings → Heart-rate sensor → Scan</em>. Watch-to-Windows Bluetooth is known to be hit-and-miss, so a cheap Bluetooth chest strap or arm band is the dependable option.</p>
+					<p>Yes, if you want to. Any standard Bluetooth heart-rate sensor works: a chest strap, an arm band, or a watch with broadcasting switched on - dashboard → <em>Settings → Heart-rate sensor → Scan for sensors</em>, which shows each sensor&#39;s heart rate right now so you can tell which is yours. The dashboard says how to switch broadcasting on for Garmin, Polar, Pixel Watch, Fitbit, COROS, Suunto, Amazfit and Wahoo; an Apple Watch or Galaxy Watch needs a watch app that adds it. A watch app that sends heart rate to a web address can use <em>heart rate over the local network</em>, off until you switch it on.</p>
 					<p>Heart rate is shown live and stored with each walk; it only drives the calorie figure when you have entered age and sex <em>and</em> your heart rate is in real exercise territory (above 60% of the maximum for your age, for a minute). Like the other numbers it is an estimate, for interest only.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#heart-rate">Heart rate</a>.</p>
 				</Question>
 				<Question id="garmin-strava" q="Can I send walks to Garmin Connect or Strava?">
 					<p>Not automatically: Walka sends walks only to your Walka account on walka.dev, and only if you switch that on. Each walk can be downloaded as a <strong>TCX</strong> file (dashboard → <em>History</em> → a walk → <em>TCX</em>) and imported by hand: on connect.garmin.com, <em>Activities</em> → <em>Import</em>.</p>
-					<p>Imported walks show time, distance, calories and heart rate; Garmin does not add their steps to your daily step total. The dashboard&#39;s <em>Download TCX</em> button says the file imports into Garmin Connect, Strava and most fitness sites; the README spells out the steps for Garmin only.</p>
+					<p>Imported walks show time, distance, calories and heart rate; Garmin does not add their steps to your daily step total. The dashboard&#39;s <em>Download TCX</em> button says the file imports into Garmin Connect, Strava and most fitness sites; Walka&#39;s docs spell out the steps for Garmin only.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#tcx">Garmin Connect, Strava and others</a>.</p>
 				</Question>
 			</div>
@@ -399,7 +415,7 @@
 						<p class="further">More: <a href="{resolve('how-it-works/')}#share">Your journey, and a picture to share</a>.</p>
 					</Question>
 					<Question id="on-the-picture" q="What is on it, and what is left off unless I tick it?">
-						<p>You tick what should be on it: your real-world steps with the distance you walked, the road your character has travelled, the character&#39;s level, its time played, its steps and the calories. Your character&#39;s name, and the small line with your weight and average pace, are <strong>off</strong> until you tick them. The realm never leaves the game.</p>
+						<p>You tick what should be on it: your real-world steps with the distance you walked, the road your character has travelled, the character&#39;s level, its time played, its steps and the calories. Your character&#39;s name, and the small line with your weight and average pace, are <strong>off</strong> until you tick them. The realm is never shown, kept or sent.</p>
 						<p>The road is a line on a simplified map with the names of the continents (or of another land your road is on, such as Zephras Isle) - no zones, no place names, no coordinates - and the downloaded file is named after the date, never after the character.</p>
 						<p class="further">More: <a href="{resolve('how-it-works/')}#on-the-picture">What is on it</a>.</p>
 					</Question>
@@ -442,38 +458,34 @@
 					<p class="further">More: <a href="#walka-only-listens">Can Walka start or stop my belt?</a></p>
 				</Question>
 				<Question id="treadmill-not-found" q="Why does Walka not find my treadmill?">
-					<p>Is it on? Close the treadmill&#39;s own phone app (force-quit it), and remove the treadmill from Windows <em>Bluetooth &amp; devices</em> if you paired it there. On a Mac, check that <strong>Walka</strong> is switched on under <em>System Settings → Privacy &amp; Security → Bluetooth</em> (<strong>Terminal</strong>, if your Walka runs in a Terminal window), then close Walka and open it again.</p>
-					<p>If it is not a UREVO or a WELLFIT, give it the whole scan (15 seconds), or press <em>Scan</em> on the dashboard and pick it - if it is not in the list either, it does not speak Bluetooth FTMS. A USB Bluetooth 5 adapter helps with weak built-in radios.</p>
+					<p>Is it on? Close the treadmill&#39;s own phone app (force-quit it), and remove the treadmill from Windows <em>Bluetooth &amp; devices</em> if you paired it there. On a Mac, check that <strong>Walka</strong> is switched on under <em>System Settings → Privacy &amp; Security → Bluetooth</em>, then close Walka and open it again.</p>
+					<p>Give it the whole scan (15 seconds), or press <em>Scan</em> on the dashboard and pick it - <em>Show all Bluetooth devices</em> lists everything in range, and <em>Check</em> says what a device offers. A USB Bluetooth 5 adapter helps with weak built-in radios.</p>
 				</Question>
 				<Question id="no-speed-shown" q="It connects, but shows no speed while the belt moves. Why?">
-					<p>If Walka connects but the dashboard shows no speed while the belt moves, the treadmill may not send standard treadmill data. Run <code class="cmd">Walka.exe probe</code> (on a Mac it is typed in Terminal: see <a href="{resolve('how-it-works/')}#on-a-mac">On a Mac</a>) and <a href={LINKS.issues}>open an issue</a> with the report it saves.</p>
+					<p>The treadmill may not send standard treadmill data. Press <strong>Check my treadmill</strong> on the dashboard and fill in <a href={LINKS.myTreadmill}>&quot;My treadmill&quot;</a> with the report and the recording it saves.</p>
 					<p class="further">More: <a href="#not-listed">Mine is not listed: will it work?</a></p>
 				</Question>
-				<Question id="no-game-signal" q={'Why does the dashboard say "no game signal"?'}>
-					<p>Run the game windowed or borderless, and keep the top-left corner uncovered. In the game, type <code class="cmd">/walka beacon on</code> and try <code class="cmd">/walka beacon size 6</code>; then run <code class="cmd">Walka.exe beacon</code> (<code class="cmd">Walka beacon</code> on a Mac), which checks that the strip can be read from your screen. Your walk is recorded all the same - it is only not filed under a character.</p>
-					<p>On a Mac, if the dashboard says macOS has not allowed recording the screen - or says <em>no game signal</em> although the game is there - open <em>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</em>, switch on <strong>Walka</strong> (<strong>Terminal</strong>, if your Walka runs in a Terminal window), then close Walka and open it again.</p>
+				<Question id="not-my-character" q={'Why does a walk say "No game session" instead of my character?'}>
+					<p>Walka hears from the game only when the game saves its file: log out or type <code class="cmd">/reload</code>, and give it a few seconds. Then run <code class="cmd">Walka.exe game</code> (<code class="cmd">Walka game</code> on a Mac): it says whether the game&#39;s file was found, when the game last wrote it, and the newest walking session in it. Your walk is recorded all the same - it is only not filed under a character yet.</p>
+					<p>A walk is filed under a session when they overlap for at least half of the shorter of the two, so a walk done mostly before the session began, or after it was stopped, is not. If the game crashed, the session since its last save is lost.</p>
+					<p class="further">More: <a href="#no-game-session">What is &quot;No game session&quot; in the history?</a></p>
 				</Question>
-								<Question id="black-window" q="Why does a black window open, and the dashboard in my browser?">
-					<p>That is version 0.7.0, the one before Walka had a window of its own. It works the same. The black window is Walka (on a Mac it is a Terminal window): leave it open while you walk - closing it ends the recording, and the belt is not touched.</p>
-					<p class="further">More: <a href="{resolve('downloads/')}#before-the-window">The version before the window</a>.</p>
+				<Question id="pad-off-and-on" q="Walks stopped being recorded after I switched the pad off and on.">
+					<p>Walka connects again by itself when it hears the pad come back on after at least 20 seconds of silence, or when you press <em>Connect</em> on the dashboard. While the pad is off or asleep, Walka only listens for it and never tries to connect, which is what could wake a pad. If none of that happens, run <strong>Check my treadmill</strong> and post the report.</p>
+				</Question>
+				<Question id="floating-not-on-top" q="The floating window is not on top of the game.">
+					<p>Run the game in <em>Windowed</em> or <em>Windowed (Fullscreen)</em> mode: nothing can be drawn over a game in exclusive fullscreen. The floating window also needs Walka&#39;s own window: started with <code class="cmd">--browser</code> or <code class="cmd">--no-window</code>, Walka has none.</p>
+					<p class="further">More: <a href="{resolve('how-it-works/')}#floating-window">The floating window</a>.</p>
 				</Question>
 				<Question id="opens-in-browser" q={'Why does Walka open in my web browser, with a small box that says "Walka is running"?'}>
 					<p>That Windows has no <em>Microsoft Edge WebView2</em>, which Walka&#39;s own window is drawn with. Walka works the same in the browser; the box is how you close it. To get the window, install the <em>WebView2 Runtime</em> from Microsoft.</p>
 					<p class="further">More: <a href="{resolve('how-it-works/')}#walkas-window">Walka&#39;s window</a>.</p>
 				</Question>
 				<Question id="nothing-happens" q="I open Walka and nothing happens. What now?">
-					<p>Is it open already? Look on the taskbar (or in the Dock). Otherwise <code>walka.log</code>, in the folder with your settings and walks, says how far it got: please <a href={LINKS.issues}>open an issue</a> with it. The log can hold your treadmill&#39;s name and Bluetooth address.</p>
-				</Question>
-				<Question id="not-my-character" q="Why is a walk not counted for my character?">
-					<p>Was a session running in the game while you walked? <code class="cmd">/walka status</code> says what the addon is doing right now. Without a session the walk is recorded as <em>No game session</em>.</p>
-					<p class="further">More: <a href="#no-game-session">What is &quot;No game session&quot; in the history?</a></p>
-				</Question>
-				<Question id="hud-numbers" q="Why are the HUD's numbers off?">
-					<p>They are an estimate from the pace you told the addon: set it with <code class="cmd">/walka pace</code> to what the treadmill shows. The measured numbers arrive with <em>Sync</em>.</p>
-					<p class="further">More: <a href="#your-pace">What is &quot;Your pace&quot;?</a></p>
+					<p>Is it open already? Look on the taskbar (or in the Dock): a second Walka on the same folder says that one is running already, and does not start. Otherwise <code>walka.log</code>, in the folder with your settings and walks, says how far it got: please <a href={LINKS.issues}>open an issue</a> with it. The log can hold your treadmill&#39;s name and Bluetooth address.</p>
 				</Question>
 				<Question id="full-list" q="Where is the full list?">
-					<p>In the README, under <a href={LINKS.troubleshooting}>Troubleshooting</a>: the rows above and the rest, such as walks that are no longer recorded after the pad was switched off and on, <code>~</code> numbers in the history, or an addon marked out of date after a game patch. If nothing there helps, <a href={LINKS.issues}>open an issue</a>.</p>
+					<p>In Walka&#39;s <a href={LINKS.troubleshooting}>troubleshooting page</a>: the rows above and the rest, such as an addon marked out of date after a game patch, or a pad that keeps waking up. If nothing there helps, <a href={LINKS.issues}>open an issue</a>.</p>
 				</Question>
 			</div>
 		</section>
@@ -495,9 +507,9 @@
 					<p class="further">What counts and what does not: <a href={LINKS.security}>Reporting a security or safety problem</a>.</p>
 				</Question>
 				<Question id="help-test" q="Can I help test it on a real treadmill?">
-					<p>Yes - the README asks for exactly this, because the pad and the game have not been tested against this code. Nothing in Walka can move the belt, so what there is to check is whether your walk is <em>counted right</em>.</p>
-					<p>Start with <code class="cmd">Walka.exe probe</code>, which only listens, and keep the report: it settles open questions in the <a href={LINKS.hardware}>hardware notes</a>. Then walk for a few minutes with the dashboard open and compare it with the treadmill&#39;s own display: the speed, and after the walk the distance and the steps. The rest is under <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</p>
-					<p><a href={LINKS.issues}>Open an issue</a> with the report and the treadmill&#39;s make and model, and say how it went - on a Mac too. You do this at your own risk, like everything with Walka - read the <a href={LINKS.disclaimer}>disclaimer</a> first. Start slow, and know where the remote is.</p>
+					<p>Yes, please: Walka has been checked on one pad so far, a UREVO Strol 2E with Windows 11. Every other treadmill, and the Mac version, are untried. Nothing in Walka can move the belt, so what there is to check is whether your walk is <em>counted right</em>.</p>
+					<p>Start with <strong>Check my treadmill</strong> on the dashboard, which sends the treadmill nothing, and keep the report and the recording: they settle open questions in the <a href={LINKS.hardware}>hardware notes</a>. Then walk for a few minutes with the dashboard open and compare it with the treadmill&#39;s own display: the speed, and after the walk the distance and the steps. The rest is under <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</p>
+					<p>Fill in <a href={LINKS.myTreadmill}>&quot;My treadmill&quot;</a> (or <a href={LINKS.myHeartRateSensor}>&quot;My heart-rate sensor&quot;</a>) on GitHub with the report and the treadmill&#39;s make and model, and say how it went - on a Mac too. You do this at your own risk, like everything with Walka - read the <a href={LINKS.disclaimer}>disclaimer</a> first. Start slow, and know where the remote is.</p>
 				</Question>
 			</div>
 		</section>

@@ -2,7 +2,7 @@
 
 The website for [Walka](https://github.com/AntonyPerez0/walka-addon), which
 counts your steps, miles and calories while you walk on your walking pad
-and play World of Warcraft, and draws your character's road on the map.
+and play World of Warcraft, and draws your character's road on a map to share.
 This repository holds only the website. Walka itself - the game
 addon and the companion program - lives in
 [walka-addon](https://github.com/AntonyPerez0/walka-addon).
@@ -22,7 +22,7 @@ without them has neither, and says so. See
 | Page | Address | What it is for |
 |---|---|---|
 | Home | `/` | What Walka is, what you get, the downloads |
-| How it works | `/how-it-works/` | The two pieces, what Walka looks at, getting started, the numbers, the Share picture |
+| How it works | `/how-it-works/` | The two pieces, how a walk finds its character, what Walka reads, getting started, the floating window, the numbers, the Share picture, updates |
 | Safety | `/safety/` | Walka only listens to the treadmill; walking while you play is at your own risk; what Walka is and is not |
 | FAQ | `/faq/` | Short answers, with links to the long ones |
 | Downloads | `/downloads/` | The files, which treadmills work, is the download safe |
@@ -33,8 +33,12 @@ without them has neither, and says so. See
 Everything the site says about Walka is taken from Walka's own
 `README.md`, `DISCLAIMER.md` and `docs/`. When those change, the site
 follows them - not the other way round. (It was written for Walka 0.7,
-which only listens to a treadmill and cannot move its belt. The site must
-never say that Walka starts, stops or steers a belt.)
+which only listens to a treadmill and cannot move its belt, and brought up
+to date for Walka 0.13: the addon has no windows and draws nothing on the
+screen, Walka reads the game's saved file instead of a strip on the screen,
+the session starts by itself at login, older WalkingPads and FitShow pads
+get one fixed status question, and updates come with *Update now*. The
+site must never say that Walka starts, stops or steers a belt.)
 
 ## Run it on your computer
 

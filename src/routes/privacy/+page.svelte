@@ -24,7 +24,7 @@
 
 	// The date of the last change to the words of this page. It stands at the
 	// top and again under "Changes": change it whenever the text changes.
-	const UPDATED = { iso: '2026-11-25', text: '25 November 2026' };
+	const UPDATED = { iso: '2026-11-28', text: '28 November 2026' };
 
 	const GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 
@@ -72,10 +72,12 @@
 	const IN_WALKA = [
 		{ id: 'what-it-keeps', label: 'What it keeps, and where' },
 		{ id: 'dashboard', label: 'The dashboard' },
-		{ id: 'screen', label: 'What it looks at on your screen' },
+		{ id: 'screen', label: 'What it reads of the game' },
 		{ id: 'share-picture', label: 'The Share picture' },
 		{ id: 'probe-report', label: 'The probe report' },
 		{ id: 'sending', label: 'Sending your walks to your Walka account' },
+		{ id: 'updates', label: 'The update check' },
+		{ id: 'heart-rate-network', label: 'Heart rate over the local network' },
 		{ id: 'what-leaves', label: 'What leaves your computer' }
 	];
 
@@ -133,7 +135,8 @@
 						<strong>Walka sends nothing unless you switch it on.</strong> What it records stays on your computer -
 						unless you sign in to your Walka account in Walka and switch sending on, after one question. Then sixteen
 						things of each walk go to your account; the samples, the heart rate, the treadmill and your character
-						never do. You can also add walks on this website yourself.
+						never do. You can also add walks on this website yourself. Apart from that, Walka only asks GitHub whether a
+						new version is out, and that can be switched off.
 					</li>
 					<li>
 						<strong>An account is opt-in.</strong> Walka needs none, and neither do these pages. Without one, the site
@@ -157,7 +160,8 @@
 				<ul class="points">
 					<li>
 						<strong>Walka sends nothing unless you switch it on.</strong> What it records stays on your computer, unless
-						you sign in to a Walka account (on walka.dev) in Walka and switch sending on yourself.
+						you sign in to a Walka account (on walka.dev) in Walka and switch sending on yourself. Apart from that, Walka
+						only asks GitHub whether a new version is out, and that can be switched off.
 					</li>
 					<li><strong>This website has no accounts, no cookies, no analytics and no advertising.</strong></li>
 					<li>
@@ -205,10 +209,12 @@
 			Walka runs on your computer, in two pieces: the program you download and open, and the addon in the game. The
 			program listens to your walking pad over Bluetooth, and to a heart-rate sensor if you add one. Nothing is
 			uploaded unless you sign in to your Walka account in Walka and switch sending on yourself: then your walks go to
-			that account and nowhere else (<a href="#sending">what goes, and when</a>). Never signed in, Walka asks nobody.
+			that account and nowhere else (<a href="#sending">what goes, and when</a>). Never signed in, Walka sends nothing of
+			yours. What it does ask over the internet is GitHub, whether a new version is out (<a href="#updates">the update
+			check</a>), and you can switch that off.
 		</p>
 		<p>
-			Walka is experimental, and you use it at your own risk. It is not a safety device or a medical device. That is the
+			Walka is an early version, and you use it at your own risk. It is not a safety device or a medical device. That is the
 			subject of the <a href={LINKS.disclaimer}>disclaimer</a>, not of this page.
 		</p>
 
@@ -230,10 +236,15 @@
 					<p>
 						<strong>Your walks:</strong> when and how long, distance, steps, calories, speed, and heart rate if you use a
 						sensor. A walk is recorded whenever the belt moves, with a game or without. Closing Walka ends the recording.
+						Walks made with the demo, the simulated treadmill or a recording played back are kept too, marked as made
+						up: they count for nothing with a real treadmill, and are never sent.
 					</p>
-					<p><strong>Your characters' journey numbers,</strong> with each character's name but not its realm.</p>
 					<p>
-						<strong><code>walka.log</code>,</strong> if your Walka has a window of its own: what it connected to, and
+						<strong>Your characters' journey numbers,</strong> as the game last saved them, with each character's name.
+						The realm is read from the game's file only to tell your characters apart.
+					</p>
+					<p>
+						<strong><code>walka.log</code>:</strong> what it connected to, and
 						what went wrong. It can hold your treadmill's name and Bluetooth address, and it stays on your computer
 						unless you send it to somebody.
 					</p>
@@ -242,8 +253,9 @@
 						which Walka account is signed in (the address of its database, its e-mail address, its id there, and whether
 						you signed in with Discord, GitHub or Google), whether sending is on and what you chose when you switched it
 						on, and what became of each walk - sent, there already, or not taken, and why. While sending is on it also
-						holds a mark: a random text that is a key to nothing. The file stays when you sign out, with the e-mail
-						address in it.
+						holds a mark: a random text that is a key to nothing. When you sign out it keeps only the account's id and
+						what became of each walk (so that signing in again sends none of them twice): the e-mail address, how you
+						signed in and what you chose are taken out.
 					</p>
 					<p>And a few small working files.</p>
 				</dd>
@@ -271,8 +283,8 @@
 						and height, the treadmill's name.
 					</p>
 					<p>
-						And what the addon itself records: its settings and history, each character's journey and its road. The game
-						saves those with your other addon settings.
+						And what the addon itself records: its walking sessions, each character's journey and its road. The game
+						saves those with your other addon settings, at a logout or <code>/reload</code>, and Walka only reads them.
 					</p>
 				</dd>
 			</div>
@@ -286,8 +298,13 @@
 				</dd>
 			</div>
 			<div>
-				<dt><strong>Where you ran <code>probe</code></strong></dt>
-				<dd><p>The probe report, a small text file. The window says where it was saved.</p></dd>
+				<dt><strong>Walka's reports folder</strong></dt>
+				<dd>
+					<p>
+						The report and the recording of <em>Check my treadmill</em>, if you run it: small files you can download from
+						the dashboard. (Run as <code>probe</code> from a command prompt, the window says where they were saved.)
+					</p>
+				</dd>
 			</div>
 		</dl>
 		<p>
@@ -312,7 +329,7 @@
 		<h3 id="dashboard">The dashboard</h3>
 		<p>
 			The dashboard is a page that Walka itself serves on your computer, at <code>127.0.0.1:8787</code>, and shows in a
-			window of its own (version 0.7.0: in your browser). It is only reachable from the computer itself: it shows your walks, weight and height and has no password, so it is not
+			window of its own. It is only reachable from the computer itself: it shows your walks, weight and height and has no password, so it is not
 			offered to other devices on your network.
 		</p>
 		<p>
@@ -325,36 +342,32 @@
 			Edge WebView2</em> on Windows, WebKit on a Mac. Nothing is downloaded for it.
 		</p>
 
-		<h3 id="screen">What it looks at on your screen</h3>
+		<h3 id="screen">What it reads of the game</h3>
 		<p>
-			To count a walk for your character, Walka reads a thin strip of black and white squares that the addon draws in
-			the top-left corner of the game window. The long version is under
-			<a href="{resolve('how-it-works/')}#what-walka-looks-at">What Walka looks at, exactly</a>.
+			Not your screen: Walka takes no screenshots, and does not capture the game window or anything else on screen. To
+			count a walk for your character it reads the file the game saves for the Walka addon, when you log out or type
+			<code>/reload</code>. The long version is under
+			<a href="{resolve('how-it-works/')}#what-walka-looks-at">What Walka reads, exactly</a>.
 		</p>
 		<ul>
 			<li>
-				<strong>Normally it looks at that corner only:</strong> a picture about 700 pixels wide and 12 high, some fifteen
-				times a second.
+				<strong>Two files, and only these:</strong> the addon's saved file
+				(<code class="long">WTF\<wbr />Account\<wbr />...\<wbr />SavedVariables\<wbr />Walka.lua</code>), and each
+				character's own <code>Walka.lua</code> further down, for its road. It only reads them.
 			</li>
 			<li>
-				<strong>From when Walka is started until it first finds the game window,</strong> it also looks at the top-left
-				corner of each monitor and, every five seconds, takes one picture of the whole screen to search it for the
-				strip. <code>Walka.exe beacon</code>, the command that checks whether the strip can be read, does the same once.
-				Once Walka has found the game, it looks nowhere else.
+				<strong>What it takes from them:</strong> the walking sessions the addon marked (when each began and ended, the
+				character's name and realm), and each character's journey: level, time played, how far it has travelled, the
+				walking you did while playing it, and its road. Not whether it is fighting, dead or resting.
 			</li>
 			<li>
-				<strong>What happens to a picture:</strong> it is searched for the strip, in the computer's memory, and then
-				dropped. No picture is saved or sent anywhere, and of what is on it nothing is kept but the strip's ten bytes.
-			</li>
-			<li>
-				<strong>What the strip says:</strong> whether a walking session is running or paused, how fast your character is
-				going and how, whether you are AFK, and the numbers of its journey. Not whether it is fighting, dead or resting.
+				<strong>The realm</strong> is used only to tell your characters apart. It is never shown, sent or logged.
 			</li>
 		</ul>
 		<p>
-			On a Mac, macOS asks before a program may look at the screen, and it asks about <strong>Walka</strong> by name
-			(about <strong>Terminal</strong>, if your Walka runs in a Terminal window). You can change it later under
-			<em>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</em>.
+			Up to version 0.10 Walka read a strip of squares that the addon drew in the corner of the game window, and on a
+			Mac it asked to record the screen for that. It no longer does either. If you allowed it then, you can switch Walka
+			off under <em>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</em>.
 		</p>
 
 		<h3 id="share-picture">The Share picture</h3>
@@ -378,29 +391,30 @@
 			</li>
 			<li>The downloaded file is named after the date, never after the character.</li>
 			<li>
-				The realm never leaves the game: the program is only sent a number that tells your characters apart. It finds a
-				character's road in the game's saved file by that number, and neither the realm nor the folder names are passed
-				on or logged.
+				The realm is in the game's file, but the program uses it only to tell your characters apart and to find a
+				character's road: neither the realm nor the folder names are shown, kept, passed on or logged.
 			</li>
 		</ul>
 
 		<h3 id="probe-report">The probe report</h3>
 		<p>
-			<code>Walka.exe probe</code> (on a Mac: <code>Walka probe</code>) listens to your treadmill and saves a small text
-			report, for <a href="{resolve('downloads/')}#probe">a treadmill that is not listed, or not behaving</a>. The saved
-			report is made to be posted in public. It lists fitness machines only - not the headphones, watches and
-			televisions that are also in Bluetooth range, yours or a neighbour's - with their addresses cut short, and without
-			the treadmill's serial number.
+			<em>Check my treadmill</em> on the dashboard (or <code>Walka.exe probe --record</code>) listens to your treadmill
+			and saves a small text report and a recording of what it sent, for
+			<a href="{resolve('downloads/')}#probe">a treadmill that is not listed, or not behaving</a>. Both are made to be
+			posted in public. The report lists fitness machines only - not the headphones, watches and televisions that are
+			also in Bluetooth range, yours or a neighbour's - with their addresses cut short, and without the treadmill's
+			serial number; the recording holds the probed device only.
 		</p>
 		<p>
-			The window the probe runs in shows everything: that is for your eyes. Post the file, not a screenshot of the
-			window.
+			Run from a command prompt, the window shows everything: that is for your eyes. Post the files, not a screenshot of
+			the window.
 		</p>
 
 		<h3 id="sending">Sending your walks to your Walka account</h3>
 		<p>
 			Since version 0.8.0 (25 November 2026), Walka can send your walks to your Walka account on walka.dev. It is
-			optional and off until you switch it on. If you never sign in, Walka sends nothing and asks nobody.
+			optional and off until you switch it on. If you never sign in, Walka's account part sends nothing and asks
+			nobody.
 		</p>
 		<ul>
 			<li>
@@ -414,14 +428,15 @@
 				<strong>What goes, of each walk - sixteen things:</strong> a random number made for the walk; that it came from
 				Walka; the walk's name on your computer, which is its local start time; when it started and when it ended; the
 				calendar day; how far your computer's clock was from world time; how long the belt moved; the distance, the steps
-				and the calories (estimates); how many of the calories were on top of sitting; whether a walking session was
-				running in the game; and how the steps, the distance and the calories were come by (for the calories: from speed
+				and the calories (estimates); how many of the calories were on top of sitting; whether the walk had been filed
+				under a walking session in the game when it went (the game says so only when it saves); and how the steps, the distance and the calories were come by (for the calories: from speed
 				or from heart rate - the word, not the heart rate).
 			</li>
 			<li>
 				<strong>What never goes:</strong> the speed and heart-rate samples, the heart rate, the top speed, the
-				treadmill's name, your character (its name, its realm and its road), and your weight, height, age and sex. A walk
-				made with the simulated treadmill is never sent.
+				treadmill's name, your character (its name, its realm and its road), and your weight, height, age and sex. A made-up
+				walk - from the demo, the simulated treadmill or a recording played back - is never sent; Walka marks it so
+				when it is recorded.
 			</li>
 			<li>
 				<strong>When.</strong> When Walka starts, and after each walk is saved, without asking again. If your page on
@@ -437,19 +452,22 @@
 				delete it there; a walk you delete in the account stays on your computer and is not sent again.
 			</li>
 			<li>
-				<strong>To stop:</strong> <em>Stop sending</em> or <em>Sign out</em>, in Walka. Either takes effect at once,
-				and neither deletes anything in your account.
+				<strong>To stop:</strong> <em>Stop sending</em> or <em>Sign out</em>, in Walka. From that moment no walk is
+				sent; a request that was already on its way is not called back, and ends by itself within 20 seconds. Neither
+				deletes anything in your account.
 			</li>
 			<li>
 				<strong>Staying signed in.</strong> A computer where Walka is signed in stays signed in until somebody signs out
 				on it, in Walka, the Walka account is deleted, or the sign-in ends. <em>Sign out</em> on this website does not
-				sign Walka out.{#if ACCOUNTS.on}
+				sign Walka out. And <em>Sign out</em> in Walka takes the sign-in off that computer at once, but tells this
+				site only when it has a sign-in in hand that has not run out (one from the last hour or so); otherwise the
+				sign-in stays valid here, unused, until it runs out.{#if ACCOUNTS.on}
 					{' '}<a href={resolve('account/')}>Your account page</a> lists every browser and every Walka signed in to your
 					account, and can sign out one of them, every other one, or all of them; a Walka signed out there stops sending
 					when it next renews its sign-in, within the hour.{/if}
 			</li>
 			<li>
-				<strong>What else a request carries.</strong> Each one names Walka and its version (<code>Walka/0.8.0</code>,
+				<strong>What else a request carries.</strong> Each one names Walka and its version (<code>Walka/0.13.0</code>,
 				say) and nothing else about your computer - but, like anything asked over the internet, it arrives with your IP
 				address. Walka's requests reach the database through Cloudflare, as a browser's do.
 			</li>
@@ -462,27 +480,55 @@
 		</ul>
 		<p>
 			Where Walka keeps the sign-in, and what <code>walka-account.json</code> holds, is above, under
-			<a href="#what-it-keeps">What it keeps</a>. Walka's own words are in its README:
+			<a href="#what-it-keeps">What it keeps</a>. Walka's own words are in its docs:
 			<a href={LINKS.walkaAccount}>Your Walka account (on walka.dev)</a>.
+		</p>
+
+		<h3 id="updates">The update check</h3>
+		<p>
+			Walka asks GitHub, at every start and then once a day while it runs, which release of Walka is the newest. The
+			request goes to GitHub's public API, names the program and its version (<code>Walka/0.13.0</code>, say) and
+			nothing about you, and carries no cookies - but, like anything asked over the internet, it arrives with your IP
+			address, under <a href={GITHUB_PRIVACY}>GitHub's privacy statement</a>.
+		</p>
+		<p>
+			When a new version is out, nothing is downloaded until you press <strong>Update now</strong>; the new version then
+			comes from the release on GitHub, and is checked against its checksums before it is put in place.
+			<em>Settings → Updates</em> switches the question off; then Walka asks nothing. Run from its source code, it is
+			off unless you switch it on.
+		</p>
+
+		<h3 id="heart-rate-network">Heart rate over the local network</h3>
+		<p>
+			Off until you switch it on in <em>Settings → Heart-rate sensor</em>. It is for a watch app that sends your heart
+			rate to a web address. Switched on, Walka listens on a port of its own (8788) that other devices on your home
+			network can reach - that is its point - and takes a heart rate there and nothing else, at an address with a
+			pairing code in it. After ten wrong codes an address is locked out for ten minutes. The heart rate is used like
+			one from a Bluetooth sensor: shown live, and kept with the walk on your computer. The dashboard itself stays
+			reachable from your computer only.
 		</p>
 
 		<h3 id="what-leaves">What leaves your computer</h3>
 		{#if ACCOUNTS.on}
 			<p>
-				Only what you send yourself: your walks, if you <a href="#sending">switch sending on</a>; a Share picture you
-				post, a walk you download as a TCX file and import somewhere by hand, a walk you add to
+				Of yours, only what you send yourself: your walks, if you <a href="#sending">switch sending on</a>; a Share
+				picture you post, a walk you download as a TCX file and import somewhere by hand, a walk you add to
 				<a href="#your-account">an account on this website</a>, a probe report or a <code>walka.log</code> you attach
 				to an issue (the log can hold your treadmill's name and Bluetooth address). From then on it is with the place
 				you gave it to, under that place's rules.
 			</p>
 		{:else}
 			<p>
-				Only what you send yourself: your walks, if you <a href="#sending">switch sending on</a>; a Share picture you
-				post, a walk you download as a TCX file and import somewhere by hand, a probe report or a <code>walka.log</code>
+				Of yours, only what you send yourself: your walks, if you <a href="#sending">switch sending on</a>; a Share
+				picture you post, a walk you download as a TCX file and import somewhere by hand, a probe report or a <code>walka.log</code>
 				you attach to an issue (the log can hold your treadmill's name and Bluetooth address). From then on it is with the
 				place you gave it to, under that place's rules.
 			</p>
 		{/if}
+		<p>
+			Besides that, Walka asks GitHub for the newest version (<a href="#updates">the update check</a>), and - if you
+			switch it on - listens for a heart rate on your home network (<a href="#heart-rate-network">above</a>).
+		</p>
 		<p>
 			If you find a way to read what Walka stores from outside the computer, to make Walka send what you did not switch
 			on, or to send anything anywhere but to the Walka account you signed in to, that is a security problem. Please <a href={LINKS.reportVulnerability}>report it in private</a>.
