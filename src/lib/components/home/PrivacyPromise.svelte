@@ -11,13 +11,13 @@
 	const FACTS = [
 		{
 			title: 'Nothing is sent unless you say so.',
-			text: 'Walka keeps your walks, your weight and height and your heart rate on your own computer. Only if you sign in to your Walka account in Walka and switch sending on do your walks go there - never the heart rate, the treadmill, your character or your body numbers.',
+			text: 'Walka keeps your walks, your weight and height and your heart rate on your own computer. Only if you sign in to your Walka account in Walka and switch sending on do your walks go there - never the heart rate, the treadmill, your character or your body numbers. A made-up walk, from the demo, is never sent.',
 			more: { label: 'What goes, and when', page: 'privacy/', hash: '#sending' }
 		},
 		{
-			title: 'It looks at one corner.',
-			text: 'Walka reads the top-left corner of the game window - and, until it has found the game for the first time, searches the screen for it. No picture is saved or sent anywhere.',
-			more: { label: 'What it looks at, exactly', page: 'how-it-works/', hash: '#what-walka-looks-at' }
+			title: 'It does not look at your screen.',
+			text: 'Walka takes no screenshots. Of the game it reads one thing: the file the game saves for the Walka addon when you log out or type /reload - your walking sessions and your characters\' journeys.',
+			more: { label: 'What it reads, exactly', page: 'how-it-works/', hash: '#what-walka-looks-at' }
 		},
 		{
 			title: 'The picture is yours.',
@@ -32,7 +32,11 @@
 			<Ornament />
 			<p class="label">Privacy</p>
 			<h2>Stays on your computer.</h2>
-			<p class="lede">Walka needs no account, and there is no tracking and no advertising. Never signed in, it asks nobody.</p>
+			<p class="lede">
+				Walka needs no account, and there is no tracking and no advertising. Never signed in, it sends nothing of yours.
+				It does ask GitHub, at every start and once a day, whether a new version is out - one switch in Settings turns
+				that off.
+			</p>
 		</header>
 
 		<ul class="facts">

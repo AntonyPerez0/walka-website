@@ -1,6 +1,7 @@
 <script lang="ts">
-	// How the signal travels, as a drawing: the flowchart of Walka's README,
-	// with its three boxes, its three arrows and their labels word for word.
+	// How the signal travels, as a drawing: the flowchart of Walka's
+	// docs/HOW-IT-WORKS.md, with its three boxes, its three arrows and their
+	// labels word for word.
 	// The arrows carry the numbers of the three steps that the page lists
 	// under the drawing.
 	//
@@ -16,7 +17,7 @@
 
 	const ALT =
 		'A drawing with three boxes and three numbered arrows. ' +
-		'1, from the Walka addon, in the game, to Walka.exe (Walka on a Mac), on your computer: draws a strip of squares; Walka reads it off the screen. ' +
+		'1, from the Walka addon, in the game, to Walka.exe (Walka on a Mac), on your computer: its saved file, written by the game at logout and /reload. ' +
 		'2, from the walking pad to Walka.exe: Bluetooth: speed, distance, steps (one way: Walka only listens). ' +
 		'3, a dotted line from Walka.exe to the addon: a file the game loads at login. ' +
 		'No arrow points at the walking pad, and no other arrow points at the game.';
@@ -83,7 +84,7 @@
 	const WIDE_ARROWS: Arrow[] = [
 		{
 			n: 1, d: 'M145 92V72l10-10h200l10 10v13', head: 'M365 92l-5-9h10z', stud: [255, 62],
-			label: { x: 255, y: 18, lines: ['draws a strip of squares;', 'Walka reads it off the screen'] }
+			label: { x: 255, y: 18, lines: ['its saved file, written by the', 'game at logout and /reload'] }
 		},
 		{
 			n: 2, d: 'M675 92V72l-10-10H465l-10 10v13', head: 'M455 92l-5-9h10z', stud: [565, 62],
@@ -116,7 +117,7 @@
 	const TALL_ARROWS: Arrow[] = [
 		{
 			n: 1, d: 'M44 77v117', head: 'M44 201l-5-9h10z', stud: [44, 139],
-			label: { x: 67, y: 118, lines: ['draws a strip of', 'squares; Walka', 'reads it off the', 'screen'] }
+			label: { x: 67, y: 118, lines: ['its saved file,', 'written by the', 'game at logout', 'and /reload'] }
 		},
 		{
 			n: 3, d: 'M214 201V84', head: 'M214 77l-5 9h10z', dotted: true, stud: [214, 139],
@@ -185,7 +186,7 @@
 			</svg>
 		{/each}
 	</div>
-	<figcaption>The numbers are the three steps below. The dotted line is the file.</figcaption>
+	<figcaption>The numbers are the three steps below. The dotted line is the file Walka writes back.</figcaption>
 </figure>
 
 <style>

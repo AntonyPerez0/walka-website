@@ -19,18 +19,21 @@
 
 			<p class="risk">
 				<strong>Walka only listens to your treadmill.</strong> It cannot start, stop or change the speed of the belt:
-				you do that at the treadmill itself.
+				you do that at the treadmill itself. (Older WalkingPads and FitShow pads report only when asked: Walka sends
+				them one fixed "report your numbers" question, and nothing else.)
 			</p>
 			<p class="risk">
-				<strong>Experimental:</strong> not yet tried on a real walking pad. Walking while you play is at your own risk -
-				read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.
+				<strong>Early version:</strong> checked on one walking pad so far - a UREVO Strol 2E with Windows 11. Every other
+				treadmill, and the Mac version, are still untried. Walking while you play is at your own risk - read the
+				<a href={LINKS.disclaimer}>disclaimer</a> before you download.
 			</p>
 
 			<ul class="more-info">
 				<li>
 					<span class="i"><Icon name="shield" size={22} /></span>
 					<p>
-						Scanned for viruses by Microsoft Defender, before every release.
+						Scanned for viruses by Microsoft Defender, before every release. After that, <em>Update now</em> on the
+						dashboard brings each new version in one click, checked against its checksum.
 						<a href="{resolve('downloads/')}#is-the-download-safe">Is the download safe?</a>
 					</p>
 				</li>

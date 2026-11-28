@@ -5,35 +5,35 @@
 
 	const STEPS = [
 		{
-			title: 'The addon draws a strip.',
-			text: 'It marks your walking sessions and knows which character they belong to. It draws its state as a thin strip of black and white squares in the top-left corner of the game window.'
-		},
-		{
-			title: 'Walka reads the strip.',
-			text: 'A small program on your computer takes a tiny screenshot of that corner and decodes it.'
+			title: 'The addon keeps a note.',
+			text: 'In the game, it marks your walking sessions and knows which character they belong to. It draws nothing on the screen: the game saves its notes to a file when you log out or type /reload.'
 		},
 		{
 			title: 'Walka listens to the treadmill.',
-			text: 'Over Bluetooth it reads the speed, distance and steps the treadmill reports, and records your walk. It sends the treadmill no commands.'
+			text: 'Over Bluetooth it reads the speed, distance and steps the treadmill reports, and records your walk - with a game or without. It sends the treadmill no commands.'
+		},
+		{
+			title: 'Walka reads the saved file.',
+			text: 'Once the game has saved, a walk that overlaps a session in that file is filed under its character. Then the game loads the measured numbers at the next login or /reload.'
 		}
 	];
-
-	// The strip, as a drawing: black and white squares. (A made-up pattern.)
-	const STRIP = '1101001011100101101000111010011011010010'.split('').map((bit) => bit === '1');
 </script>
 
 <section class="how">
 	<div class="container">
-		<SectionHead label="How it works" title="The addon draws. Walka reads. The treadmill reports.">
+		<SectionHead label="How it works" title="The addon keeps a note. The treadmill reports. Walka files the walk.">
 			<p>
-				An addon cannot use Bluetooth, files or the network. So it draws - and Walka never sends input to the game: no
-				key presses, no mouse input, no memory reading.
+				An addon cannot use Bluetooth, files or the network. What it can do is keep notes, which the game saves to a file
+				of its own. Walka reads that file - and never sends input to the game: no key presses, no mouse input, no memory
+				reading, and no looking at the screen.
 			</p>
 		</SectionHead>
 
-		<div class="strip" aria-hidden="true">
-			{#each STRIP as on, i (i)}<span class:on></span>{/each}
-		</div>
+		<p class="file">
+			<span class="file-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">The one file of the game's that Walka reads:</span>
+			<code>WTF\<wbr />Account\<wbr />...\<wbr />SavedVariables\<wbr />Walka.lua</code>
+		</p>
 
 		<ol class="stages">
 			{#each STEPS as step, i (step.title)}
@@ -56,29 +56,34 @@
 		background: var(--bg-raised);
 	}
 
-	/* The strip the addon draws, much enlarged. */
-	.strip {
+	/* The file the game saves for the addon: the one thing Walka reads of the game. */
+	.file {
 		display: flex;
-		gap: 3px;
+		align-items: center;
+		gap: 0.75rem;
 		width: fit-content;
 		max-width: 100%;
 		margin-top: clamp(2rem, 5vw, 3.25rem);
-		padding: 5px;
-		overflow: hidden;
+		padding: 0.7rem 1rem;
 		border: 1px solid var(--line-strong);
 		border-radius: 4px;
-		background: #000;
+		background: var(--surface);
 	}
 
-	.strip span {
+	.file code {
+		padding: 0;
+		background: none;
+		overflow-wrap: anywhere;
+	}
+
+	/* a sheet with its corner turned down */
+	.file-icon {
 		flex: none;
-		width: clamp(8px, 1.6vw, 14px);
-		aspect-ratio: 1;
-		background: #0b0b0b;
-	}
-
-	.strip span.on {
-		background: #f5f5f5;
+		width: 1.1rem;
+		height: 1.4rem;
+		border: 1.5px solid var(--gold);
+		clip-path: polygon(0 0, 65% 0, 100% 28%, 100% 100%, 0 100%);
+		background: linear-gradient(225deg, var(--gold) 0 22%, transparent 22%);
 	}
 
 	/* (Not called .steps: that name is the numbered list of base.css, which
@@ -93,8 +98,8 @@
 	}
 
 	/* The road between the studs, drawn as the Share picture draws a road:
-	   a full line for the stretch on the computer, dashes for the hop
-	   through the air from the treadmill. It ends at the third stud. */
+	   a full line while the walk is recorded, dashes for the wait until the
+	   game saves its file. It ends at the third stud. */
 	.stages::before {
 		content: '';
 		position: absolute;

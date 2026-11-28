@@ -37,13 +37,13 @@
 
 <Seo
 	title="Downloads for Windows and Mac"
-	description="Download Walka for Windows or Mac, and the game addon - free, experimental and at your own risk. How to open it the first time and how to check the file."
+	description="Download Walka for Windows or Mac, and the game addon - free, an early version and at your own risk. How to open it the first time and how to check the file."
 />
 
 <PageHero label="Free for Windows and Mac" title="Download Walka">
 	<p>
-		The program for your computer, and the addon for the game. Experimental, and at your own risk - it has not yet been
-		tried on a real walking pad.
+		The program for your computer, and the addon for the game. An early version, and at your own risk - checked on one
+		walking pad so far.
 	</p>
 </PageHero>
 
@@ -67,14 +67,16 @@
 				<span class="i"><Icon name="bluetooth" size={22} /></span>
 				<span>
 					<strong>Walka only listens to your treadmill.</strong> It cannot start, stop or change the speed of the belt:
-					you do that at the treadmill itself.
+					you do that at the treadmill itself. (Older WalkingPads and FitShow pads report only when asked: Walka sends
+					them one fixed "report your numbers" question, and nothing else.)
 				</span>
 			</p>
 			<p>
 				<span class="i warn"><Icon name="warning" size={22} /></span>
 				<span>
-					<strong>Experimental:</strong> not yet tried on a real walking pad. Walking while you play is at your own risk -
-					read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.
+					<strong>Early version:</strong> checked on one walking pad so far - a UREVO Strol 2E with Windows 11. Every
+					other treadmill, and the Mac version, are still untried. Walking while you play is at your own risk - read the
+					<a href={LINKS.disclaimer}>disclaimer</a> before you download.
 				</span>
 			</p>
 			<p>
@@ -90,8 +92,9 @@
 			<p>
 				<span class="i"><Icon name="check" size={22} /></span>
 				<span>
-					<strong>Always the latest release.</strong> These links always give the latest release. A published release
-					is never replaced: a fix is a new version, and older versions are not fixed.
+					<strong>Always the latest release.</strong> These links always give the latest release. Once you have Walka,
+					<em>Update now</em> on its dashboard brings each new version in one click. A published release is never
+					replaced: a fix is a new version, and older versions are not fixed.
 					<span class="release" aria-live="polite">
 						{#if release}
 							<a href={LINKS.latestRelease}>Latest release</a>: Walka {release.version}{#if published}, published {published}{/if}.
@@ -136,8 +139,8 @@
 <Article sections={SECTIONS}>
 <section id="before-you-download" class="prose">
 <h2>Before you download</h2>
-<Callout kind="warning" title="Early version - not yet tried on a real walking pad">
-<p>The pad and the game have not been tested against this code. Read <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</p>
+<Callout kind="warning" title="Early version - checked on one walking pad so far">
+<p>A UREVO Strol 2E (URTM030), with Windows 11, in November 2026. Every other treadmill has not been tried yet. Read <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</p>
 </Callout>
 <Callout kind="caution" title="Walking while you play is at your own risk">
 <p>Your eyes are on a game, not on your feet. Walka comes with no warranty, and it is not a safety device or a medical device. If you have a health condition, are pregnant or are in any doubt, ask a doctor first - and stop if you feel dizzy or unwell. The whole of it: <a href={LINKS.disclaimer}>the disclaimer</a>.</p>
@@ -147,8 +150,8 @@
 </Callout>
 <h3 id="what-walka-is">What Walka is, and is not</h3>
 <ul>
-<li><strong>A notebook, not a remote control.</strong> Walka reads what your treadmill reports over Bluetooth - speed, distance, on some pads steps - and writes your walks down. It has no way to start or stop a belt or to change its speed, and it sends the treadmill no commands (the safety page says <a href="{resolve('safety/')}#made-sure">how that is made sure of</a>). Earlier versions did drive the belt. They have been withdrawn: do not use one.</li>
-<li><strong>A free hobby project, and an early one.</strong> Its author has not yet run it against a physical treadmill.</li>
+<li><strong>A notebook, not a remote control.</strong> Walka reads what your treadmill reports over Bluetooth - speed, distance, on some pads steps - and writes your walks down. It has no way to start or stop a belt or to change its speed, and it sends the treadmill no commands (the safety page says <a href="{resolve('safety/')}#made-sure">how that is made sure of</a>). The one thing it sends some pads is a fixed &quot;report your numbers&quot; question: older WalkingPads and FitShow pads say nothing until asked. Earlier versions did drive the belt. They have been withdrawn: do not use one.</li>
+<li><strong>A free hobby project, and an early one.</strong> It has been checked on one physical treadmill so far, a UREVO Strol 2E with Windows 11.</li>
 <li><strong>Not a safety device.</strong> Walka cannot stop a belt. The treadmill&#39;s own stop button, remote and safety key are what stops it - keep them within reach.</li>
 <li><strong>Not a medical device, and not medical advice.</strong> Calories, steps, heart rate and everything worked out from them are estimates, for interest only. Do not use them to decide anything about your health, your diet, your medication or your training.</li>
 <li><strong>Not made, tested or approved by the maker of your treadmill.</strong> Walka connects to the treadmill the way a fitness app does, to read its numbers. Most treadmills accept one such connection at a time, so the maker&#39;s own app cannot be connected while Walka is.</li>
@@ -162,8 +165,8 @@
 <h2>What you need</h2>
 <ul>
 <li><strong>A computer with Bluetooth.</strong> Windows 11 (Windows 10 generally works) with Bluetooth 4.0 / &quot;LE&quot; or newer - or a Mac, with an Apple chip or an Intel processor and a recent macOS.</li>
-<li><strong>A walking pad or treadmill that shows its numbers to apps over Bluetooth:</strong> a UREVO Strol 2E, a WELLFIT TM029 Pro, or another Bluetooth FTMS treadmill - see <a href="#which-treadmills-work">which treadmills work</a>. It has to be switched on, <strong>not</strong> paired in the computer&#39;s Bluetooth settings, and with its own phone app <strong>closed</strong> (most accept one connection at a time).</li>
-<li><strong>World of Warcraft: Forever</strong>, in <em>Windowed</em> or <em>Windowed (Fullscreen)</em> mode, with the top-left corner of the game visible.</li>
+<li><strong>A walking pad or treadmill that shows its numbers to apps over Bluetooth:</strong> a UREVO Strol 2E, another Bluetooth FTMS treadmill, or one of the makers&#39; own protocols Walka reads - see <a href="#which-treadmills-work">which treadmills work</a>. It has to be switched on, <strong>not</strong> paired in the computer&#39;s Bluetooth settings, and with its own phone app <strong>closed</strong> (most accept one connection at a time).</li>
+<li><strong>World of Warcraft: Forever</strong>, with the Walka addon. Any display mode will do, fullscreen included. (Walka&#39;s floating window can only be shown on top of the game in <em>Windowed</em> or <em>Windowed (Fullscreen)</em> mode, but you do not need it.)</li>
 </ul>
 <p>Playing another game, or none? Then you need the program only, not the addon, and there is nothing to set up: Walka records a walk whenever the belt moves. Start the belt with the treadmill&#39;s remote and play anything, or nothing. Such a walk is in the dashboard&#39;s history as <em>No game session</em>, and in your totals.</p>
 </section>
@@ -173,15 +176,19 @@
 <p>Walka reads <strong>Bluetooth FTMS</strong>, the standard that fitness apps use to show a treadmill&#39;s speed and distance. If an app other than the maker&#39;s own can <em>show the speed</em> of your treadmill, Walka very likely can too. The treadmill does not have to be one that apps can control: Walka controls nothing.</p>
 <div class="table">
 <table>
-	<thead><tr><th scope="col">Treadmill</th><th scope="col">How Walka finds it</th><th scope="col">What is known</th></tr></thead>
+	<thead><tr><th scope="col">Treadmill</th><th scope="col">Bluetooth name</th><th scope="col">Read as</th><th scope="col">What is known</th></tr></thead>
 	<tbody>
-		<tr><th scope="row"><strong>UREVO Strol 2E</strong> and other UREVO pads</th><td>By name (<code>URTM...</code>), at once</td><td>Other open-source projects read it the same way.</td></tr>
-		<tr><th scope="row"><strong>WELLFIT TM029 Pro</strong> and other WELLFIT treadmills</th><td>By name (<code>WELLFIT TM Linker</code>), at once</td><td>Another open-source project works with a WELLFIT over FTMS.</td></tr>
-		<tr><th scope="row"><strong>Any other FTMS treadmill</strong></th><td>By what it advertises, after a 15-second scan - or pick it yourself: dashboard → <em>Treadmill → Scan</em></td><td>Depends on the treadmill. Check its numbers as in <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</td></tr>
+		<tr><th scope="row"><strong>UREVO Strol 2E (URTM030)</strong></th><td><code>URTM030...</code></td><td>standard Bluetooth FTMS</td><td><strong>Verified by a Walka user</strong> (Windows 11, November 2026): speed, distance and steps match the pad&#39;s own display, and walks are filed under the character in the game.</td></tr>
+		<tr><th scope="row">Other UREVO pads (URTM054, URTM059, URTM041, ...)</th><td><code>URTM...</code></td><td>standard Bluetooth FTMS</td><td>Reported by another project; untested on hardware with Walka.</td></tr>
+		<tr><th scope="row">WELLFIT TM029 Pro and other WELLFIT treadmills</th><td><code>WELLFIT TM Linker...</code></td><td>standard Bluetooth FTMS</td><td>Reported by another project; untested on hardware with Walka.</td></tr>
+		<tr><th scope="row">KingSmith WalkingPad A1, R1, C1 (older models), A1 Pro, C2, R2</th><td><code>WalkingPad...</code>, <code>KS-...</code></td><td>WalkingPad protocol (asked once a second with one fixed status query)</td><td>Reported by other projects; untested on hardware with Walka.</td></tr>
+		<tr><th scope="row">PitPat PitPat-T01 (also sold as SupeRun, DeerRun and others)</th><td><code>PitPat-T...</code></td><td>PitPat protocol</td><td>Reported by other projects; untested on hardware with Walka.</td></tr>
+		<tr><th scope="row">FitShow treadmills and pads for the FitShow app</th><td><code>FS-...</code></td><td>FitShow protocol (asked with one fixed status query)</td><td>Reported by other projects; untested on hardware with Walka. Some also speak FTMS: then that is used.</td></tr>
+		<tr><th scope="row"><strong>Any other FTMS treadmill</strong></th><td>found by the service it advertises, after a 15-second scan - or pick it: <em>Treadmill → Scan</em></td><td>standard Bluetooth FTMS</td><td>Depends on the treadmill. Check its numbers as in <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</td></tr>
 	</tbody>
 </table>
 </div>
-<p><strong>None of these has been tried by Walka&#39;s author on the real machine yet</strong> - the warning at the top of this page is for all of them. Details and sources: <a href={LINKS.hardware}>the hardware notes</a>.</p>
+<p><strong>Only the UREVO Strol 2E has been tried with Walka on the real machine</strong> - the warning at the top of this page is for every other one. Walka also reads standard <em>Running Speed and Cadence</em> sensors - foot pods and some treadmill sensors - untested on hardware so far. Details and sources: <a href={LINKS.hardware}>the hardware notes</a>, and <a href={LINKS.treadmills}>Walka&#39;s own table</a>, which is kept with the code.</p>
 <h3 id="things-to-know">Things to know</h3>
 <ul>
 <li><strong>The speed is yours.</strong> Walka sets none and limits none. How fast you walk is between you and the treadmill. That goes for the incline too, on any treadmill: Walka does not touch it.</li>
@@ -189,16 +196,17 @@
 <li><strong>Walka remembers your treadmill.</strong> After the first connection it only reconnects to that one, so that a neighbour&#39;s walk is never counted as yours. <em>Forget this treadmill</em> on the dashboard lets you move to another.</li>
 </ul>
 <h3 id="what-will-not-work">What will not work</h3>
-<p>Treadmills that only talk to their maker&#39;s app in a private language (many NordicTrack / iFIT machines, the older KingSmith WalkingPads), and bikes or rowers - Walka only reads treadmills.</p>
+<p>Treadmills that only talk to their maker&#39;s app in a private language Walka does not read (many NordicTrack / iFIT machines), and bikes or rowers - Walka only reads treadmills. (The older KingSmith WalkingPads have a private language too, but Walka reads that one: see the table above.)</p>
 <h3 id="probe">Is yours not listed, or not behaving?</h3>
-<p>Run <code>Walka.exe probe</code> (on a Mac: <code>Walka probe</code>) with the treadmill on. Like Walka itself it only listens: it sends the treadmill no commands. The one thing it writes is the switch that turns notifications on. It listens while you operate the treadmill with its remote, and saves a small text report - the window says where.</p>
-<p>On a Mac a command is typed in Terminal: drag the <code>Walka</code> application into a Terminal window (that types where it is), then - with no space in between - type <code>/Contents/MacOS/Walka probe</code> and press Return. On Windows: open the folder <code>Walka.exe</code> is in, click the address bar at the top of that window, type <code>cmd</code> and press Enter, then type the command in the prompt that opens.</p>
-<p><a href={LINKS.issues}>Open an issue</a> with that report and the treadmill&#39;s make and model, and it can be added.</p>
+<p>Press <strong>Check my treadmill</strong> on the dashboard (<em>Live → Treadmill</em>) with the treadmill on, and work it with its remote while it listens. The check sends the treadmill nothing at all: Walka lets go of the treadmill for it, listens, and connects again afterwards. It saves a small text report and a recording of what the treadmill sent, and offers both for download.</p>
+<p>From a command prompt it is <code>Walka.exe probe --record</code>. On a Mac a command is typed in Terminal: drag the <code>Walka</code> application into a Terminal window (that types where it is), then - with no space in between - type <code>/Contents/MacOS/Walka probe --record</code> and press Return. On Windows: open the folder <code>Walka.exe</code> is in, click the address bar at the top of that window, type <code>cmd</code> and press Enter, then type the command in the prompt that opens.</p>
+<p>Fill in <a href={LINKS.myTreadmill}>&quot;My treadmill&quot;</a> on GitHub with both files and the treadmill&#39;s make and model, and it can be added.</p>
+<p><strong>Not in the list when you scan?</strong> <em>Treadmill → Scan → Show all Bluetooth devices</em> lists everything in range. <em>Check</em> next to a device connects to it, looks at what it offers, and lets go: if it sends something Walka can read, Walka connects to it as your treadmill; if not, it says what the device does offer. Checking writes nothing to the device.</p>
 <p>The saved report is made to be posted in public.</p>
 <ul>
-<li><strong>What is in it:</strong> the treadmill&#39;s Bluetooth name, the services it offers, its speed range and what it says it can do, and what it sent while you used the remote.</li>
+<li><strong>What is in it:</strong> the treadmill&#39;s Bluetooth name, the services it offers, its speed range and what it says it can do, and what it sent while you used the remote. The recording holds the same notifications, with their times, for the probed device only.</li>
 <li><strong>What is left out:</strong> every Bluetooth device in range that is not a fitness machine - the headphones, watches and televisions, yours or a neighbour&#39;s - is counted, not named. Addresses are cut short, and the treadmill&#39;s serial number is not in it.</li>
-<li><strong>The window the probe runs in shows everything:</strong> that is for your eyes. Post the file, not a screenshot of the window.</li>
+<li><strong>Run from a command prompt, the window shows everything:</strong> that is for your eyes. Post the file, not a screenshot of the window.</li>
 </ul>
 <Callout kind="note" title="The maker of your treadmill has not made, tested or approved Walka">
 <p>Walka connects to the treadmill the way a fitness app does, to read its numbers. It is a fan-made tool, not affiliated with or endorsed by UREVO, WELLFIT or any other maker of treadmills.</p>
@@ -208,7 +216,7 @@
 <section id="first-time" class="prose">
 <h2>Opening it for the first time</h2>
 <p>Your computer does not recognise Walka, so the first time it may stop and warn you before it opens it. This is what you may see and what to click. What those messages mean, and do not mean, is under <a href="#the-warnings">Is the download safe?</a></p>
-<p>Walka is experimental, and you use it at your own risk. Read the <a href={LINKS.disclaimer}>disclaimer</a> first.</p>
+<p>Walka is an early version, and you use it at your own risk. Read the <a href={LINKS.disclaimer}>disclaimer</a> first.</p>
 <h3 id="first-time-windows">On Windows</h3>
 <ol>
 <li><strong>Download <code>Walka.exe</code>.</strong> It goes to your <em>Downloads</em> folder. If the browser says it &quot;isn&#39;t commonly downloaded&quot;, choose <strong>Keep</strong> (in Edge: <strong>...</strong> → <strong>Keep</strong> → <strong>Show more</strong> → <strong>Keep anyway</strong>).</li>
@@ -222,23 +230,9 @@
 <li><strong>Double-click <code>Walka</code>.</strong> The first time, macOS refuses: <em>&quot;Apple could not verify Walka is free of malware&quot;</em>. Click <strong>Done</strong>, open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <em>Security</em> and click <strong>Open Anyway</strong> next to Walka. (On macOS 14 and older: hold Control, click <code>Walka</code>, choose <strong>Open</strong>, then <strong>Open</strong>.)</li>
 <li><strong>Walka's window opens,</strong> with the dashboard in it. Leave it open while you walk (minimised is fine). Closing the window - or <em>Walka → Quit</em> - closes Walka: the walk is saved and the recording ends (the belt is not touched).</li>
 </ol>
-<p>macOS asks before a program may use Bluetooth or look at the screen, and it asks about <strong>Walka</strong> by name.</p>
-<ul>
-<li><strong>Bluetooth</strong> - to listen to the walking pad. Click <strong>Allow</strong>.</li>
-<li><strong>Screen Recording</strong> - to see the strip the addon draws in the corner of the game. The dashboard says when this is what is missing. Open <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong> (<em>Screen Recording</em> on older versions), switch on <strong>Walka</strong>, then close Walka and open it again. Recent versions of macOS ask again every few weeks whether Walka may still do this: choose <strong>Allow</strong>.</li>
-</ul>
-<p>After you replace Walka with a newer version, macOS may ask both again: Walka is not signed with an Apple developer account, and to macOS a program like that which has changed is a new program. (If the switch for Walka is on but the dashboard still says the screen may not be recorded, switch it off and on again.)</p>
-<p>Both can be changed later in the same place in System Settings. Walka reads the top-left corner of the game window - and, until it has found the game for the first time, searches the screen for it. No picture is saved or sent anywhere: no picture of your screen leaves your computer.</p>
-<p>Your settings and walks are in <code>~/Library/<wbr />Application Support/<wbr />Walka</code>. A sign-in to <a href="{resolve('how-it-works/')}#walka-account">your Walka account</a>, if you make one in Walka, is not in that folder: it is kept in your Mac&#39;s keychain. Without it Walka sends nothing.</p>
-<h3 id="before-the-window">A black window, and the dashboard in your browser?</h3>
-<p>Then you have version 0.7.0: the one before Walka had a window of its own. It works the same. What is different:</p>
-<ul>
-<li><strong>The black window is Walka.</strong> On a Mac it is a Terminal window. Leave it open while you walk - closing it ends the recording (the belt is not touched).</li>
-<li><strong>The dashboard opens in your browser.</strong> If not, go to <code>127.0.0.1:8787</code>.</li>
-<li><strong>On a Mac the zip holds one file, <code>Walka</code>,</strong> and macOS asks about <strong>Terminal</strong>, not about Walka: it is Terminal that you allow, and that you switch on for the screen.</li>
-<li><strong>A command on a Mac</strong> is typed like this: drag the <code>Walka</code> file into a Terminal window, type a space and <code>probe</code>, press Return.</li>
-</ul>
-<p>Which version the download buttons give is said under them, with its date.</p>
+<p>macOS asks before a program may use Bluetooth, and it asks about <strong>Walka</strong> by name: click <strong>Allow</strong>, so that it can listen to the walking pad. After you replace Walka with a newer version, macOS may ask again: Walka is not signed with an Apple developer account, and to macOS a program like that which has changed is a new program. It can be changed later under <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>.</p>
+<p>Walka does not need <strong>Screen Recording</strong>: it does not look at the screen, only at the file the game saves for its addon. Versions up to 0.10 did ask for it. If you allowed it then, you can switch Walka off under <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong>.</p>
+<p>Your settings and walks are in <code>~/Library/<wbr />Application Support/<wbr />Walka</code>. A sign-in to <a href="{resolve('how-it-works/')}#walka-account">your Walka account</a>, if you make one in Walka, is not in that folder: it is kept in your Mac&#39;s keychain. Without it Walka sends nothing of yours.</p>
 <h3 id="on-the-dashboard">Then, on the dashboard</h3>
 <figure class="figure shot">
 	<ThemedPicture
@@ -250,10 +244,10 @@
 	/>
 	<figcaption>The dashboard's Live view, with the demo character.</figcaption>
 </figure>
-<p><em>Getting started</em> on the dashboard takes you through the rest and ticks each step off as you do it: connect the treadmill, install the game addon, let Walka see the game, enter your weight and height.</p>
+<p>The first time Walka opens, a setup guide takes you through the rest one step at a time: units, the treadmill, your weight and height, the game addon, and - optional - a heart-rate sensor. Afterwards <em>Getting started</em> on the dashboard ticks off what is left: connect the treadmill, install the game addon, let the game save once (log out or type <code>/reload</code>), enter your weight and height.</p>
 <ul>
 <li><strong>The rest, step by step:</strong> <a href="{resolve('how-it-works/')}#get-started">Get started</a>.</li>
-<li><strong>Before your first walk:</strong> the pad and the game have not been tested against this code. Nothing in Walka can move the belt, so what there is to check is whether your walk is counted right. The checks are under <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</li>
+<li><strong>Before your first walk:</strong> Walka has been checked on one pad so far. Nothing in Walka can move the belt, so what there is to check is whether your walk is counted right. The checks are under <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</li>
 </ul>
 <p><strong>The belt is yours.</strong> Start it, stop it and change its speed at the treadmill - its remote, its buttons, its safety key. Walka has no button for any of that. Start slow, and keep the remote where your hand finds it without looking. Closing Walka ends the recording and leaves the belt as it is: when you step off, stop the belt. Nothing else will. More under <a href="{resolve('safety/')}#only-listens">Walka only listens</a>.</p>
 </section>
@@ -301,7 +295,7 @@
 <p>Walka is free, and stays free: no paid version, no advertising and no asking for money - in the game or outside it.</p>
 <p>Its code is published under the <a href={LINKS.licence}>MIT licence</a>, which says the same &quot;as is, no warranty&quot; about the code as the <a href={LINKS.disclaimer}>disclaimer</a> says about Walka. If you pass Walka on or build on it, that licence and the disclaimer go with it.</p>
 <p>The program you download is Walka&#39;s code together with Python and the libraries it runs on - on Windows in one file, on a Mac in one application - and their licences go with it: <code>Walka.exe licenses</code> prints all of them, with the exact version of each. The game addon contains no third-party code. What Walka owes to other projects is in the <a href={LINKS.thirdParty}>third-party notices</a>.</p>
-<p>All of the code is in <a href={LINKS.repo}>Walka&#39;s repository</a>. You can also run Walka from source instead of downloading the program: it needs Python 3.10 or newer, and the commands are in the README there.</p>
+<p>All of the code is in <a href={LINKS.repo}>Walka&#39;s repository</a>. You can also run Walka from source instead of downloading the program: it needs Python 3.14 or newer, and the commands are in <a href="{LINKS.install}#install-step-by-step">Installing Walka</a>.</p>
 <p>Honestly: Walka is not approved by Blizzard, and you use it at your own risk. It is a fan-made tool, not affiliated with or endorsed by Blizzard Entertainment, UREVO, WELLFIT or any other maker of treadmills. More under <a href="{resolve('faq/')}#is-this-allowed">Is this allowed by Blizzard?</a></p>
 </section>
 </Article>

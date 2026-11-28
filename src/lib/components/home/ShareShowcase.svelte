@@ -57,6 +57,10 @@
 				</div>
 			</fieldset>
 
+			<p>
+				The road is the one the addon records as your character travels, read from the game's saved file. It is
+				brightest where Walka measured the belt moving - the stretches you really walked.
+			</p>
 			<p class="private">
 				Drawn on your computer. The picture is not uploaded and nothing is posted for you. The design is Walka's own: no game
 				artwork, logos or fonts are used.

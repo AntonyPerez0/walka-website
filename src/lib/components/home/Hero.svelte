@@ -24,7 +24,7 @@
 		<h1>Walk while you play.</h1>
 		<p class="lede">
 			Walk on your walking pad while you play World&nbsp;of&nbsp;Warcraft. Walka counts your steps, miles and calories,
-			and draws your character's road on the map.
+			files each walk under the character you played, and draws your character's road on a map to share.
 		</p>
 
 		<div class="actions">
@@ -40,11 +40,13 @@
 
 		<p class="fine">
 			<strong>Walka only listens to your treadmill.</strong> It cannot start, stop or change the speed of the belt: you
-			do that at the treadmill itself.
+			do that at the treadmill itself. (Older WalkingPads and FitShow pads report only when asked: Walka sends them one
+			fixed "report your numbers" question, and nothing else.)
 		</p>
 		<p class="fine">
-			Free. For Windows and Mac. <strong>Experimental:</strong> not yet tried on a real walking pad. Walking while you
-			play is at your own risk - read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.
+			Free. For Windows and Mac. <strong>Early version:</strong> checked on one walking pad so far, a UREVO Strol 2E
+			with Windows 11. Walking while you play is at your own risk - read the <a href={LINKS.disclaimer}>disclaimer</a>
+			before you download.
 		</p>
 	</div>
 

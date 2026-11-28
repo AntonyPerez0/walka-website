@@ -13,7 +13,7 @@
 
 	type Feature = { title: string; text: string } & ({ icon: IconName } | { own: keyof typeof OWN });
 
-	// The six of Walka's README, in its words.
+	// The six of Walka's "What you get" (docs/USING.md), in its words.
 	const FEATURES: Feature[] = [
 		{
 			own: 'ear',
@@ -23,18 +23,18 @@
 		{
 			icon: 'count',
 			title: 'Counts every walk.',
-			// (one sentence more than the README has: wherever the site names calories, it says what they are)
-			text: 'Time, distance, steps and calories - live on the dashboard, and in the game while you play. Calories are an estimate, not medical advice. A walk is recorded whenever the belt moves, with a game or without.'
+			// (one sentence more than the docs have: wherever the site names calories, it says what they are)
+			text: 'Time, distance, steps and calories - live on the dashboard, and in a small floating window on top of the game while you play. Calories are an estimate, not medical advice. A walk is recorded whenever the belt moves, with a game or without.'
 		},
 		{
 			own: 'character',
 			title: 'Your walks, per character.',
-			text: 'Start a session in the game and the walk counts for the character you are playing.'
+			text: 'Play with the addon and the walk counts for the character you are playing - filed under it once the game has saved, when you log out or type /reload.'
 		},
 		{
 			icon: 'road',
 			title: 'Your road on the map.',
-			text: "The path your character has travelled, drawn on the game's world map - brightest where you really walked."
+			text: "The path your character has travelled, drawn on a map of the world on the Share picture - brightest where you really walked."
 		},
 		{
 			icon: 'picture',
@@ -44,7 +44,7 @@
 		{
 			icon: 'home',
 			title: 'Stays on your computer.',
-			text: "Nothing is uploaded unless you sign in to your Walka account (on walka.dev) and switch sending on yourself. Walka never presses keys, moves the mouse or reads the game's memory - it looks at the top-left corner of the game window."
+			text: "Nothing is uploaded unless you sign in to your Walka account (on walka.dev) and switch sending on yourself. Walka never presses keys, moves the mouse, reads the game's memory or looks at your screen - it reads only the file the game saves for its addon."
 		}
 	];
 </script>

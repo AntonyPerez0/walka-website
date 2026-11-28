@@ -17,7 +17,7 @@
 
 	// The date of the last change to the words of this page. It stands at the
 	// top and again under "Changes": change it whenever the text changes.
-	const UPDATED = { iso: '2026-11-25', text: '25 November 2026' };
+	const UPDATED = { iso: '2026-11-28', text: '28 November 2026' };
 
 	// The website's own files on GitHub.
 	const WEBSITE = {
@@ -114,7 +114,7 @@
 			<p>
 				By downloading, installing or using Walka you accept that. Walka only listens to your treadmill - it cannot
 				start, stop or change the speed of the belt - but you still walk on a treadmill while you look at a game. Walka
-				is experimental and not yet tried on a real walking pad, it comes with no warranty, and it is not a safety
+				is an early version, checked on one walking pad so far, it comes with no warranty, and it is not a safety
 				device or a medical device. Read the <a href={LINKS.disclaimer}>disclaimer</a> before you download.
 			</p>
 		</Callout>
@@ -160,7 +160,7 @@
 		</p>
 		<p>
 			Nothing on this site is a promise that Walka will work without fault or without interruption with your treadmill,
-			your computer or your Bluetooth. Walka has not yet been tried on a real walking pad: see
+			your computer or your Bluetooth. Walka has been checked on one walking pad so far: see
 			<a href="{resolve('safety/')}#not-a-guarantee">what has and has not been verified</a>.
 		</p>
 		<p>
