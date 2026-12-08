@@ -432,8 +432,8 @@ Where the pieces are:
   need none: the food diary's arithmetic, the reading of walk files, the
   USDA function (`npm run test:unit`).
 * [`.github/workflows/keep-alive.yml`](.github/workflows/keep-alive.yml) -
-  asks the database one small thing a day, so that a free project is not
-  put to sleep.
+  reads a table and writes a heartbeat every six hours, so that a free
+  project is not put to sleep (and, with a token, wakes it if it was).
 
 To try them on your own computer you need [Docker](https://www.docker.com),
 which runs a whole Supabase there:
