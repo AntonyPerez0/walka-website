@@ -379,6 +379,14 @@ Every table added later is closed until its migration opens it: it needs
 `enable row level security`, a policy and a grant of its own; every new
 function an explicit grant.
 
+One table is about nobody: `heartbeat`
+([`20261207000000_heartbeat.sql`](../supabase/migrations/20261207000000_heartbeat.sql)).
+It has one row, and the row only says when the job that keeps the
+database awake (`.github/workflows/keep-alive.yml`) last ran. The table
+is closed to everybody; `beat()`, which a visitor may call, sets that
+time and does nothing else. A free project is paused when it sees too
+little use, and a real write is the surest use there is.
+
 ## Limits
 
 One account holds at most 20,000 walks, 5,000 foods and 20,000 diary
