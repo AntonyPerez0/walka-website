@@ -48,7 +48,7 @@
 	];
 
 	const DESCRIPTION = ACCOUNTS.on
-		? 'Plain terms for using the Walka website - free to read, an account only if you want one, no warranty, no medical advice. Walka itself has its own disclaimer and licence.'
+		? 'Plain terms for the Walka website: free to read, an account only if you want one, no warranty, no medical advice. Walka has its own disclaimer and licence.'
 		: 'Plain terms for using the Walka website - free to read, no account, no warranty, no medical advice. Walka itself has its own disclaimer and licence.';
 
 	// The ways to sign in that this build has switched on (SIGN_IN).

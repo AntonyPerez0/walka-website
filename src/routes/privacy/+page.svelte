@@ -54,8 +54,8 @@
 	const otherNames = oneOf(otherSites.map((way) => WAY_NAMES[way]));
 
 	const DESCRIPTION = ACCOUNTS.on
-		? 'Walka sends nothing unless you switch sending on. An account here is opt-in, private until you say otherwise, and yours to take out or delete. What is kept, where, and who sees it.'
-		: 'Walka sends nothing unless you sign in to a Walka account and switch sending on. This website has no accounts, cookies, analytics or advertising. What is kept, where, and what is planned.';
+		? 'Walka sends nothing unless you switch sending on. An account is opt-in, private until you say so, yours to take out or delete. What is kept, where, who sees it.'
+		: 'Walka sends nothing unless you sign in and switch sending on. This site has no accounts, cookies, analytics or ads. What is kept, where, and what is planned.';
 
 	// "The short version" stands above the article, so it is not in its list.
 	const SECTIONS = [
