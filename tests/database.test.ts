@@ -241,9 +241,19 @@ test('deleting the account deletes everything, the sign-in and its log', async (
 	assert.equal(left, '0');
 });
 
-test('a visitor reaches three functions and nothing else; a table added later is closed', async () => {
+test('a visitor reaches four functions and nothing else; a table added later is closed', async () => {
 	assert.equal((await ask('POST', '/rest/v1/rpc/ping', {})).body, 'pong');
 	assert.equal((await ask('POST', '/rest/v1/rpc/schema_version', {})).body, 1);
+	// what the job that keeps the database awake does: a read that finds nobody, and a heartbeat
+	const read = await ask('POST', '/rest/v1/rpc/public_profile', { name: 'keep awake' });
+	assert.equal(read.status, 200);
+	assert.equal(read.body, null);
+	const beat = await ask('POST', '/rest/v1/rpc/beat', {});
+	assert.equal(beat.status, 200);
+	assert.ok(Math.abs(Date.parse(beat.body) - Date.now()) < 60_000, 'beat() gives back the time it wrote');
+	assert.equal(await admin(`select count(*) from public.heartbeat`), '1', 'one row, however often it beats');
+	assert.equal((await ask('GET', '/rest/v1/heartbeat', undefined)).status >= 400, true, 'the heartbeat table cannot be read');
+	assert.equal((await ask('POST', '/rest/v1/heartbeat', { id: true })).status >= 400, true, 'nor written but through beat()');
 	for (const helper of ['touch_updated_at', 'limit_rows', 'stamp_consents', 'guard_sign_in', 'show_profile'])
 		assert.equal((await ask('POST', `/rest/v1/rpc/${helper}`, {})).status, 404, `${helper} is not for calling`);
 	const open = await admin(`begin; create table public.later (x int); select has_table_privilege('anon', 'public.later', 'select') or has_table_privilege('authenticated', 'public.later', 'select'); rollback;`);

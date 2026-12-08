@@ -1,58 +1,219 @@
 name: Keep the accounts database awake
 
-# A free Supabase project is put to sleep when it sees too little use for
-# about a week. This asks the database one small thing a day, so that it
-# counts as used, and tells you when it does not answer.
+# A free Supabase project is put to sleep ("paused") when it sees too little
+# "user database activity" in a week. Supabase does not say what is enough.
+# One `ping()` a day (a function that reads no table) was NOT enough: the
+# project was paused on 5-6 December 2026 while that ping succeeded every
+# day. So four times a day this job does real work in the database:
+#
+#  1. It READS a real table: public_profile() looks a name up in `profiles`.
+#     (It asks for a name no profile can have, so it gets nothing back.)
+#  2. It WRITES: beat() sets the time in the one row of `heartbeat`
+#     (supabase/migrations/20261207000000_heartbeat.sql).
+#
+# When the job passes, and when it fails:
+#  - The read must answer (HTTP 200, `null`), in one of three tries a minute
+#    apart. Otherwise the job FAILS: the database did not answer.
+#  - The write must answer too, with the same three tries. Otherwise the job
+#    FAILS - with ONE exception: if Supabase says that beat() does not exist
+#    (HTTP 404 with PGRST202, PGRST205, 42883 or 42P01), the migration has
+#    not been run on the project yet. Then the job says so in a notice and
+#    PASSES on the read alone. Run the migration (docs/accounts-setup.md,
+#    step 2) and the notice goes away.
+#
+# When the read fails, and only then, the job can wake the project itself:
+#  - Only with the repository SECRET `SUPABASE_ACCESS_TOKEN`: a Supabase
+#    personal access token scoped to this one project, with the permission
+#    "Project settings: Read and write" (made at
+#    https://supabase.com/dashboard/account/tokens). Without it, a notice
+#    says so and nothing more is tried.
+#  - It asks Supabase's Management API for the project's state. Only if the
+#    project is paused ("INACTIVE") does it ask for a restore; it then waits
+#    up to about 15 minutes for the project to be up and reads again.
+#  - The job FAILS all the same, whatever came of it, so that GitHub sends
+#    you a mail: a pause means this job did not keep the project awake, and
+#    that is worth knowing even when the project was woken again. The last
+#    line says which it was: that the project was paused and is up again
+#    ("... now it is up, and the database answers again"), or what is wrong.
+#  - The token is only ever in this step's environment: never in a command
+#    line or the log (curl reads the header from its input).
 #
 # It does nothing until the repository has the variables that say where the
 # accounts are kept (Settings > Secrets and variables > Actions > Variables:
 # SUPABASE_URL and SUPABASE_KEY - the same two the site is built with; the
 # key is the project's PUBLIC key, so these are variables, not secrets).
 #
-# Two things to know:
-#  - If the job fails, the database did not answer: GitHub sends you a mail.
-#    Open the Supabase dashboard; a sleeping project is woken there with one
-#    click ("Restore").
-#  - GitHub itself switches scheduled jobs off in a repository that has had
-#    no activity for 60 days, and sends a mail before it does. A push, or
-#    the button "Enable workflow" on this workflow's page, keeps it going.
+# GitHub itself switches scheduled jobs off in a repository that has had no
+# activity for 60 days, and sends a mail before it does. A push, or the
+# button "Enable workflow" on this workflow's page, keeps it going.
 #
 # Nothing is checked out and no action is used: there is nothing to pin.
 
 on:
   schedule:
-    - cron: "17 5 * * *" # every day at 05:17 UTC
+    - cron: "17 5,11,17,23 * * *" # every six hours, at 05:17, 11:17, 17:17 and 23:17 UTC
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
   ask:
-    name: Ask the database one small thing
+    name: Read from the database, and leave a mark
     if: vars.SUPABASE_URL != '' && vars.SUPABASE_KEY != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - name: Ask
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          # ping() is a function in the database that answers "pong"
-          # (supabase/migrations). Three tries, a minute apart: a project
-          # that is waking up needs a moment.
-          for try in 1 2 3; do
-            code=$(curl --silent --show-error --max-time 30 --output answer.txt --write-out '%{http_code}' \
-              --request POST "${SUPABASE_URL%/}/rest/v1/rpc/ping" \
+          base="${SUPABASE_URL%/}"
+          api=https://api.supabase.com # Supabase's Management API, fixed here on purpose
+
+          # quote <file> <bytes>: the start of an answer, on one line (so that
+          # nothing in it can pass for a command to GitHub).
+          quote() { head -c "$2" "$1" 2>/dev/null | tr -d '\r\n' || true; }
+
+          # post <path> <file> <json>: a call with the public key. Prints the
+          # HTTP code, "000" when nothing answered.
+          post() {
+            curl --silent --show-error --max-time 30 --output "$2" --write-out '%{http_code}' \
+              --request POST "$base/rest/v1/$1" \
               --header "apikey: $SUPABASE_KEY" \
               --header 'content-type: application/json' \
-              --data '{}' || true)
-            if [ "$code" = "200" ] && grep -q pong answer.txt; then
-              echo "The database answered."
-              exit 0
+              --data "$3" || true
+          }
+
+          # 1. The read. No profile is named "keep awake" (a name has no
+          # spaces), so the answer is `null` - after a real look in the table.
+          read_profiles() {
+            code=$(post rpc/public_profile read.txt '{"name":"keep awake"}')
+            [ "$code" = 200 ] && [ "$(tr -d '[:space:]' < read.txt)" = null ]
+          }
+
+          # 2. The write. Succeeds also when beat() is not there yet (the
+          # migration has not been run): then `missing` is set.
+          missing=
+          write_heartbeat() {
+            code=$(post rpc/beat beat.txt '{}')
+            [ "$code" = 200 ] && return 0
+            if [ "$code" = 404 ] && grep -Eq '"(PGRST202|PGRST205|42883|42P01)"' beat.txt; then
+              missing=yes
+              return 0
             fi
-            echo "Try $try: no good answer (HTTP ${code:-none})."
-            [ "$try" = 3 ] || sleep 60
+            return 1
+          }
+
+          # again <try>: after a try that failed, a minute's wait before the
+          # next - a project that is waking up needs a moment. Fails after
+          # the third.
+          again() {
+            echo "Try $1: no good answer (HTTP ${code:-none})."
+            [ "$1" != 3 ] || return 1
+            sleep 60
+          }
+
+          # read, then write, three tries each; says how it went. Fails as
+          # described at the top.
+          read_and_write() {
+            for try in 1 2 3; do
+              read_profiles && break
+              again "$try" || return 1
+            done
+            echo "The database answered: it read the profiles table."
+            for try in 1 2 3; do
+              write_heartbeat && break
+              if ! again "$try"; then
+                echo "::error::The database answered the read, but the heartbeat could not be written (HTTP ${code:-none}): $(quote beat.txt 300)"
+                exit 1
+              fi
+            done
+            if [ -n "$missing" ]; then
+              echo "::notice::No heartbeat written: beat() is not in the database yet. Run supabase/migrations/20261207000000_heartbeat.sql on the project (docs/accounts-setup.md, step 2). The read alone passes for now."
+            else
+              echo "The heartbeat was written: $(quote beat.txt 100)"
+            fi
+          }
+
+          if read_and_write; then
+            exit 0
+          fi
+          echo "::error::The accounts database did not answer (HTTP ${code:-none}). If the project is paused, restore it in the Supabase dashboard."
+
+          # --- Only after a failed read: look at the project, and wake it ---
+
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::notice::The secret SUPABASE_ACCESS_TOKEN is not set, so the project was not looked at or restored from here."
+            exit 1
+          fi
+
+          # The project ref is the first part of https://<ref>.supabase.co.
+          host="${base#*://}"
+          host="${host%%/*}"
+          host="${host%%:*}"
+          ref="${host%%.*}"
+          if ! [[ "$ref" =~ ^[a-z]{20}$ && "$host" = "$ref.supabase.co" ]]; then
+            echo "::error::SUPABASE_URL is not of the form https://<project ref>.supabase.co, so the project cannot be named to Supabase's Management API."
+            exit 1
+          fi
+
+          # manage <method> <file> [/restore]: a call to the Management API.
+          # The token goes to curl on its input, not on its command line.
+          manage() {
+            printf 'Authorization: Bearer %s\n' "$SUPABASE_ACCESS_TOKEN" |
+              curl --silent --show-error --max-time 30 --output "$2" --write-out '%{http_code}' \
+                --request "$1" --header @- "$api/v1/projects/$ref${3:-}" || true
+          }
+          state() {
+            code=$(manage GET project.json)
+            status=$([ "$code" = 200 ] && jq -r '.status // "UNKNOWN"' project.json 2>/dev/null | tr -dc 'A-Z_' || echo "none")
+          }
+
+          state
+          if [ "$code" != 200 ]; then
+            echo "::error::Supabase's Management API would not say how the project is (HTTP ${code:-none}). Is the token expired, or not allowed \"Project settings\" for this project?"
+            exit 1
+          fi
+          echo "Supabase says the project is: $status"
+          was="was \"$status\""
+          case "$status" in
+            INACTIVE)
+              code=$(manage POST restore.txt /restore)
+              case "$code" in
+                2??)
+                  echo "Asked Supabase to restore the project."
+                  was="was paused, and a restore was asked for"
+                  ;;
+                *)
+                  echo "::error::The project is paused, and Supabase would not restore it (HTTP $code): $(quote restore.txt 300). Restore it in the dashboard."
+                  exit 1
+                  ;;
+              esac
+              ;;
+            COMING_UP | RESTORING | RESTARTING) echo "It is already on its way up." ;;
+            *)
+              echo "::error::The project is not paused (\"$status\") and does not answer all the same. Look at it in the Supabase dashboard; nothing was restored."
+              exit 1
+              ;;
+          esac
+
+          # Up to about 15 minutes for the project to be up again.
+          deadline=$((SECONDS + 900))
+          for _ in $(seq 1 30); do
+            [ "$SECONDS" -lt "$deadline" ] || break
+            sleep 30
+            state
+            [ "$status" = ACTIVE_HEALTHY ] && break
           done
-          echo "::error::The accounts database did not answer. If the project is paused, restore it in the Supabase dashboard."
+          if [ "$status" != ACTIVE_HEALTHY ]; then
+            echo "::error::The project $was, but after 15 minutes it is \"$status\". Look at it in the Supabase dashboard."
+            exit 1
+          fi
+          if read_and_write; then
+            echo "::error::The project $was; now it is up, and the database answers again. If it was paused, this job did not keep it awake - see the comments at the top of .github/workflows/keep-alive.yml."
+          else
+            echo "::error::The project $was; Supabase says it is up now, but the database does not answer yet (HTTP ${code:-none}). Look at it in the Supabase dashboard."
+          fi
           exit 1

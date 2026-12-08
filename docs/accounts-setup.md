@@ -78,11 +78,15 @@ for about a week is paused; the job in step 6 keeps it awake.
 The tables and all their rules are one file:
 [`supabase/migrations/20261120000000_accounts.sql`](../supabase/migrations/20261120000000_accounts.sql).
 Run it once, in one of two ways. Then run every later file in that
-folder, oldest first, the same way: today there is one more,
-[`20261125000000_sign_ins.sql`](../supabase/migrations/20261125000000_sign_ins.sql),
-which lets the account page list where a person is signed in. Until it
+folder, oldest first, the same way: today there are two more.
+[`20261125000000_sign_ins.sql`](../supabase/migrations/20261125000000_sign_ins.sql)
+lets the account page list where a person is signed in. Until it
 has run, that page says it cannot list them, and its buttons for
 signing out everywhere work all the same.
+[`20261207000000_heartbeat.sql`](../supabase/migrations/20261207000000_heartbeat.sql)
+gives the job that keeps the database awake (step 6) something to write.
+Until it has run, that job says so in a notice, and passes on its read
+alone.
 
 **In the dashboard.** *SQL Editor* → a new query → paste the whole file →
 **Run**. It should end with "Success. No rows returned".
@@ -351,15 +355,29 @@ On the live site, yourself, before you tell anybody:
    Users* no longer has you, and *Table Editor → walks* is empty.
 
 And the job that keeps the database awake: **Actions → Keep the accounts
-database awake → Run workflow.** It should say "The database answered."
-From now on it runs by itself once a day.
+database awake → Run workflow.** It should say "The database answered"
+and "The heartbeat was written". From now on it runs by itself every six
+hours. Each time it reads a table and writes one time into the
+`heartbeat` table: one request a day, that read no table, did not keep
+the project from being paused in December 2026.
 
-Two things about that job:
+Three things about that job:
 
-* If it fails, GitHub sends you a mail: the database did not answer. Open
-  the Supabase dashboard. A paused project has a button to wake it
-  (**Resume project**, or **Restore**), and it can be woken for up to a
-  year after it was paused.
+* If it fails, GitHub sends you a mail: the database did not answer, or
+  the heartbeat could not be written. Open the Supabase dashboard. A
+  paused project has a button to wake it (**Resume project**, or
+  **Restore**), and it can be woken for up to a year after it was paused.
+* It can wake a paused project itself, if you give it a token (it still
+  fails, so that you hear of it: a pause means it did not keep the
+  project awake). At <https://supabase.com/dashboard/account/tokens>,
+  **Generate new token**, a *scoped* one (not *Legacy*): the `walka`
+  project alone, the one permission **Project settings: Read and write**,
+  and an expiry (at most a year; note the date). Copy it, and put it in
+  the repository as a **secret** (not a variable) named
+  `SUPABASE_ACCESS_TOKEN`: *Settings → Secrets and variables → Actions →
+  New repository secret*. When it has run out, the job says so the next
+  time the database does not answer. Without it, the job only says that
+  it did not try.
 * GitHub switches scheduled jobs off in a repository that has seen no
   activity for 60 days, and sends a mail before it does. A push, or
   **Enable workflow** on the job's page, keeps it going.
