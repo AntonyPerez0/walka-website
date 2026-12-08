@@ -6,6 +6,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import StructuredData from '#lib/components/StructuredData.svelte';
 	import ThemedPicture from '#lib/components/ThemedPicture.svelte';
 	import { isDate, latestRelease, type Release } from '#lib/release.ts';
 	import { DOWNLOADS, LINKS } from '#lib/site.ts';
@@ -39,6 +40,7 @@
 	title="Downloads for Windows and Mac"
 	description="Download Walka for Windows or Mac, and the game addon - free, an early version and at your own risk. How to open it the first time and how to check the file."
 />
+<StructuredData parts={['software']} />
 
 <PageHero label="Free for Windows and Mac" title="Download Walka">
 	<p>

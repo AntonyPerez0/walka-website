@@ -72,12 +72,14 @@ export default defineConfig({
 					'default-src': ['self'],
 					// WebAssembly, for the food diary's readers (barcodes, labels, dishes), which run on
 					// the phone. It lets a page compile WebAssembly from its own files, nothing more.
-					'script-src': ['self', 'wasm-unsafe-eval'],
+					// And Cloudflare Web Analytics' beacon script, which Cloudflare puts into each page.
+					'script-src': ['self', 'wasm-unsafe-eval', 'https://static.cloudflareinsights.com'],
 					'style-src': ['self', 'unsafe-inline'],
 					'img-src': ['self', 'data:'],
 					'font-src': ['self'],
-					// The downloads page asks GitHub which version is the latest.
-					'connect-src': ['self', 'https://api.github.com', ...ACCOUNT_HOSTS],
+					// The downloads page asks GitHub which version is the latest; the
+					// Cloudflare Web Analytics beacon reports a page view.
+					'connect-src': ['self', 'https://api.github.com', 'https://cloudflareinsights.com', ...ACCOUNT_HOSTS],
 					'manifest-src': ['self'],
 					'object-src': ['none'],
 					'base-uri': ['self'],
