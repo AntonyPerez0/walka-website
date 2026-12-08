@@ -49,7 +49,8 @@ const root = fileURLToPath(new URL('../build', import.meta.url));
 // A new one here is a decision: it means visitors' browsers will talk to
 // that host. It has to be added in vite.config.ts as well.
 const MAY_TALK_TO = new Set([
-	'https://api.github.com' // the downloads page asks which version is the latest
+	'https://api.github.com', // the downloads page asks which version is the latest
+	'https://cloudflareinsights.com' // the Cloudflare Web Analytics beacon reports a page view
 ]);
 // With accounts (the build is told where they are kept: src/env.ts), the
 // account pages talk to that database, and to Open Food Facts about foods.
@@ -79,8 +80,9 @@ const ACCOUNT_PART = /\sid="your-account"/;
 const POLICY = {
 	'default-src': [],
 	// plus the hashes of SvelteKit's own start-up script; and WebAssembly from the site's own files,
-	// for the food diary's readers (src/lib/food/readers.ts)
-	'script-src': ["'wasm-unsafe-eval'"],
+	// for the food diary's readers (src/lib/food/readers.ts); and the Cloudflare Web Analytics
+	// beacon, which Cloudflare puts into each page
+	'script-src': ["'wasm-unsafe-eval'", 'https://static.cloudflareinsights.com'],
 	'style-src': ["'unsafe-inline'"],
 	'img-src': ['data:'],
 	'font-src': [],
