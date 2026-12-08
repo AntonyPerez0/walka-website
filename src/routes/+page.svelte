@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
+	import StructuredData from '#lib/components/StructuredData.svelte';
 	import Features from '#lib/components/home/Features.svelte';
 	import GetWalka from '#lib/components/home/GetWalka.svelte';
 	import Hero from '#lib/components/home/Hero.svelte';
@@ -14,6 +15,7 @@
 	title="Walka - walk on your walking pad while you play"
 	description="Walk on your walking pad while you play World of Warcraft. Walka counts your steps, miles and calories. Free. An early version, and at your own risk."
 />
+<StructuredData parts={['website', 'organization', 'software']} />
 
 <Hero />
 <Features />
