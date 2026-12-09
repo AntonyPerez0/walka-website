@@ -59,6 +59,16 @@ export default defineConfig({
 			// static/404.html is written by hand and knows no address.
 			adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
 
+			// Small stylesheets (the styles of one component or one small page)
+			// are written into the page's <head> instead of being fetched one by
+			// one: each would otherwise hold the first paint up for a round trip
+			// of its own. The big ones - the site's own styles and a long page's -
+			// stay files, which the browser keeps between pages. The policy below
+			// allows a <style> already ('unsafe-inline'). They come before the
+			// <link>s, which is a different order than before: the look was
+			// compared, every element of every page, and nothing changed.
+			inlineStyleThreshold: 4096,
+
 			// No `paths.base`: links and files are written relative to the page
 			// they are on (SvelteKit's default), so the same build works at
 			// https://<user>.github.io/walka-website/ and at the root of a domain.

@@ -527,8 +527,7 @@ has the steps and what to keep as it is at Cloudflare). For the accounts:
   screen afterwards.
   Having proved the domain has one more effect: Search Console shows the
   owner of a name how often its pages were shown and clicked in Google's
-  search. The privacy page says so ("The one count the site's maker can
-  see"). The property and its `TXT` record have to stay for the
+  search. The privacy page says so ("Google's count"). The property and its `TXT` record have to stay for the
   verification to hold.
 * **Supabase is reached through Cloudflare.** Not the site's doing, and
   nothing to do with the domain being kept at Cloudflare: Supabase's own
@@ -536,8 +535,9 @@ has the steps and what to keep as it is at Cloudflare). For the accounts:
   sub-processors). So every request of the account pages passes through
   Cloudflare, and on the way to another site's sign-in Cloudflare offers
   the browser a short-lived cookie of its own on Supabase's address. The
-  privacy page says both, in part three. The site's own pages do not
-  pass through Cloudflare, as long as the proxy stays off.
+  privacy page says both, in part three. The site's own pages pass
+  through Cloudflare too, since the proxy was switched on for Web
+  Analytics (the README, "Keep at Cloudflare as it is").
 * **What the old address leaves behind** in the browsers of people who
   signed in before the move, and what to do about it: the README, "What
   to do by hand", step 2.7. Here it concerned one account, the owner's

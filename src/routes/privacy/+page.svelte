@@ -19,12 +19,12 @@
 	import Callout from '#lib/components/Callout.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { NAME_KEPT_AT, OWN_NAME } from '#lib/own-name.ts';
+	import { CLOUDFLARE_PRIVACY, COUNTED, NAME_KEPT_AT, OWN_NAME } from '#lib/own-name.ts';
 	import { LINKS } from '#lib/site.ts';
 
 	// The date of the last change to the words of this page. It stands at the
 	// top and again under "Changes": change it whenever the text changes.
-	const UPDATED = { iso: '2026-11-28', text: '28 November 2026' };
+	const UPDATED = { iso: '2026-12-08', text: '8 December 2026' };
 
 	const GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 
@@ -55,7 +55,9 @@
 
 	const DESCRIPTION = ACCOUNTS.on
 		? 'Walka sends nothing unless you switch sending on. An account is opt-in, private until you say so, yours to take out or delete. What is kept, where, who sees it.'
-		: 'Walka sends nothing unless you sign in and switch sending on. This site has no accounts, cookies, analytics or ads. What is kept, where, and what is planned.';
+		: COUNTED
+			? 'Walka sends nothing unless you sign in and switch sending on. No accounts, cookies or ads here; page views are counted. What is kept, where, what is planned.'
+			: 'Walka sends nothing unless you sign in and switch sending on. This site has no accounts, cookies, analytics or ads. What is kept, where, and what is planned.';
 
 	// "The short version" stands above the article, so it is not in its list.
 	const SECTIONS = [
@@ -83,6 +85,7 @@
 
 	const IN_WEBSITE = [
 		{ id: 'host', label: 'Who hosts it, and what a host sees' },
+		...(COUNTED ? [{ id: 'page-views', label: 'Counting page views' }] : []),
 		{ id: 'in-your-browser', label: 'What is kept in your browser' },
 		{ id: 'downloads-page', label: 'The downloads page' },
 		{ id: 'links', label: 'Links to other sites' }
@@ -110,13 +113,14 @@
 	{#if ACCOUNTS.on}
 		<p>
 			Walka runs on your computer, and sends nothing unless you sign in to your Walka account in Walka and switch
-			sending on yourself. This website has no cookies and no analytics, and an account on it only if you make one - the
-			rest is below, in plain words.
+			sending on yourself. This website sets no cookies{#if COUNTED}, counts page views without them,{:else} and has no
+				analytics,{/if} and has an account on it only if you make one - the rest is below, in plain words.
 		</p>
 	{:else}
 		<p>
 			Walka runs on your computer, and sends nothing unless you sign in to a Walka account in Walka and switch sending on
-			yourself. This website has no accounts, no cookies and no analytics - the rest is below, in plain words.
+			yourself. This website has no accounts and no cookies, and {#if COUNTED}counts page views without them{:else}no
+				analytics{/if} - the rest is below, in plain words.
 		</p>
 	{/if}
 	<p class="updated">Last updated: <time datetime={UPDATED.iso}>{UPDATED.text}</time></p>
@@ -150,11 +154,22 @@
 						<strong>Yours to take and to delete.</strong> You can save everything as a file, and delete the account with
 						everything in it, at any time.
 					</li>
-					<li><strong>No cookies, no analytics, no advertising, and no selling of data.</strong></li>
-					<li>
-						<strong>GitHub hosts the site and the downloads; Supabase keeps the accounts.</strong> A page that is not an
-						account page asks no other company for anything.
-					</li>
+					{#if COUNTED}
+						<li>
+							<strong>No cookies, no advertising, and no selling of data.</strong> Page views are counted, by Cloudflare
+							Web Analytics, without cookies: the site's maker sees how many, not who.
+						</li>
+						<li>
+							<strong>GitHub hosts the site and the downloads, Cloudflare passes the pages on and counts them, and Supabase
+								keeps the accounts.</strong> A page that is not an account page asks no other company for anything.
+						</li>
+					{:else}
+						<li><strong>No cookies, no analytics, no advertising, and no selling of data.</strong></li>
+						<li>
+							<strong>GitHub hosts the site and the downloads; Supabase keeps the accounts.</strong> A page that is not an
+							account page asks no other company for anything.
+						</li>
+					{/if}
 				</ul>
 			{:else}
 				<ul class="points">
@@ -163,11 +178,23 @@
 						you sign in to a Walka account (on walka.dev) in Walka and switch sending on yourself. Apart from that, Walka
 						only asks GitHub whether a new version is out, and that can be switched off.
 					</li>
-					<li><strong>This website has no accounts, no cookies, no analytics and no advertising.</strong></li>
-					<li>
-						<strong>GitHub hosts the site and the downloads.</strong> Opening a page asks no other company for anything.
-					</li>
-					<li><strong>The site's maker gets no visitor statistics</strong> and holds no data about you.</li>
+					{#if COUNTED}
+						<li><strong>This website has no accounts, no cookies and no advertising.</strong></li>
+						<li>
+							<strong>GitHub hosts the site and the downloads, and Cloudflare passes the pages on.</strong> Opening a page
+							asks no other company for anything.
+						</li>
+						<li>
+							<strong>Page views are counted</strong>, by Cloudflare Web Analytics, without cookies: the site's maker sees
+							how many, not who, and holds no data about you.
+						</li>
+					{:else}
+						<li><strong>This website has no accounts, no cookies, no analytics and no advertising.</strong></li>
+						<li>
+							<strong>GitHub hosts the site and the downloads.</strong> Opening a page asks no other company for anything.
+						</li>
+						<li><strong>The site's maker gets no visitor statistics</strong> and holds no data about you.</li>
+					{/if}
 					<li>
 						<strong>Accounts are planned, and are not open yet.</strong> If they come, they will be opt-in, private
 						by default, and yours to export and delete.
@@ -539,14 +566,37 @@
 		<p class="label part">Part two</p>
 		<h2>This website</h2>
 		{#if ACCOUNTS.on}
+			{#if COUNTED}
+				<p class="lead">
+					This site is plain files. It has no comments, no cookies, no advertising and no social-media widgets. It does
+					count page views, with Cloudflare Web Analytics (<a href="#page-views">below</a>). Its account pages are the
+					only ones with forms, and the only ones that talk to a database: they are the subject of
+					<a href="#your-account">part three</a>.
+				</p>
+				<p>
+					Everything a page needs - fonts, scripts, pictures - is served by the site itself. The one thing from
+					elsewhere is Cloudflare's counting script; apart from it, opening a page that is not an account page asks no
+					other company for anything.
+				</p>
+			{:else}
+				<p class="lead">
+					This site is plain files. It has no comments, no cookies, no analytics, no advertising, no trackers and no
+					social-media widgets. Its account pages are the only ones with forms, and the only ones that talk to a
+					database: they are the subject of <a href="#your-account">part three</a>.
+				</p>
+				<p>
+					Everything a page needs - fonts, scripts, pictures - is served by the site itself. Opening a page that is not
+					an account page asks no other company for anything.
+				</p>
+			{/if}
+		{:else if COUNTED}
 			<p class="lead">
-				This site is plain files. It has no comments, no cookies, no analytics, no advertising, no trackers and no
-				social-media widgets. Its account pages are the only ones with forms, and the only ones that talk to a
-				database: they are the subject of <a href="#your-account">part three</a>.
+				This site is plain files. It has no accounts, no forms, no comments, no cookies, no advertising and no
+				social-media widgets. It does count page views, with Cloudflare Web Analytics (<a href="#page-views">below</a>).
 			</p>
 			<p>
-				Everything a page needs - fonts, scripts, pictures - is served by the site itself. Opening a page that is not
-				an account page asks no other company for anything.
+				Everything a page needs - fonts, scripts, pictures - is served by the site itself. The one thing from elsewhere
+				is Cloudflare's counting script; apart from it, opening a page asks no other company for anything.
 			</p>
 		{:else}
 			<p class="lead">
@@ -574,13 +624,16 @@
 		{#if OWN_NAME}
 			<p>
 				The site's name, <code>{OWN_NAME}</code>, is registered at {NAME_KEPT_AT}, whose name servers tell the internet
-				where the site is. No page of this site is fetched through {NAME_KEPT_AT}: your browser gets every page from
-				GitHub directly.{#if ACCOUNTS.on}
+				where the site is. Every page of this site also passes through {NAME_KEPT_AT}'s network: your browser asks
+				{NAME_KEPT_AT} for it, and {NAME_KEPT_AT} fetches it from GitHub and passes it on. So {NAME_KEPT_AT} too
+				receives your IP address and your browser's details with each page, as a host does. What it does with them is
+				in <a href={CLOUDFLARE_PRIVACY}>Cloudflare's privacy policy</a>.{#if ACCOUNTS.on}
 					{' '}(The database behind the account pages is another matter: <a href="#other-services">part three</a> says
 					who carries what is sent to it.){/if}
 			</p>
 			<p>
-				<strong>The one count the site's maker can see</strong> is Google's, and it came with the name. To whoever has
+				<strong>Google's count</strong> came with the name, and is the other one the site's maker can see, besides the
+				count of page views (<a href="#page-views">below</a>). To whoever has
 				proved that a name is theirs, Google shows how often that name's pages were shown, and how often clicked, in
 				Google's own search results. The maker of this site has proved it{#if otherSites.includes('google')}
 					{' '}(Google asks for that before its sign-in screen may say "Walka"){/if}. Those are Google's counts of what
@@ -589,18 +642,48 @@
 			</p>
 		{/if}
 
+		{#if COUNTED}
+			<h3 id="page-views">Counting page views</h3>
+			<p>
+				The site counts how often its pages are viewed, with <strong>Cloudflare Web Analytics</strong>. Cloudflare
+				puts a small script of its own into every page on the way to you; your browser fetches it from
+				<code>static.cloudflareinsights.com</code>, and it sends one report of the view to
+				<code>cloudflareinsights.com</code>. The report holds the page's address and the address of the page you came
+				from - each without the part after a <code>?</code> or a <code>#</code>, so the name in a walker's page address
+				is not sent - your browser's details, and how long the page took to load. Like anything sent over the internet,
+				it arrives with your IP address.
+			</p>
+			<p>
+				<strong>No cookies.</strong> The script sets no cookie and keeps nothing in your browser. Cloudflare says that
+				Web Analytics "does not use any client-side state, such as cookies or localStorage, to collect usage metrics",
+				that it does not "fingerprint" anyone by IP address or browser, and that it does not follow anybody from one
+				site to another.
+			</p>
+			<p>
+				<strong>What the site's maker sees</strong> is totals, in Cloudflare's dashboard: how many page views and
+				visits, by page, by the site people came from, and by country, browser, operating system and kind of device,
+				and how fast the pages load. Not a list of visitors, and nothing that says who you are.
+			</p>
+			<p>
+				What Cloudflare does with the reports is in <a href={CLOUDFLARE_PRIVACY}>its privacy policy</a>. A content
+				blocker that stops <code>static.cloudflareinsights.com</code> stops the count, and every page works the same
+				without it.
+			</p>
+		{/if}
+
 		<h3 id="in-your-browser">What is kept in your browser</h3>
 		{#if ACCOUNTS.on}
 			<p>
 				The site sets no cookies. On every page, one thing about you is kept in your own browser: your choice of light
 				or dark, if you use the switch. It is in the browser's local storage under the name <code>walka-theme</code>,
-				and it is never sent anywhere.
+				and it is never sent anywhere.{#if COUNTED}{' '}The script that counts page views keeps nothing in your
+					browser.{/if}
 			</p>
 		{:else}
 			<p>
 				The site sets no cookies. One thing about you is kept in your own browser: your choice of light or dark, if you
 				use the switch. It is in the browser's local storage under the name <code>walka-theme</code>, and it is never sent
-				anywhere.
+				anywhere.{#if COUNTED}{' '}The script that counts page views keeps nothing in your browser.{/if}
 			</p>
 		{/if}
 		<p>
@@ -954,8 +1037,8 @@
 
 		<h3 id="other-services">Other services your browser talks to</h3>
 		<p>
-			A page that is not an account page asks no other company for anything: <a href="#this-website">part two</a>
-			holds for it as before. The account pages - your account, your walks, the food diary, and a walker's public page
+			A page that is not an account page asks no other company for anything{#if COUNTED}{' '}but Cloudflare, for the
+				count of page views{/if}: <a href="#this-website">part two</a> holds for it as before. The account pages - your account, your walks, the food diary, and a walker's public page
 			- talk to these, each only when there is a reason:
 		</p>
 		<dl class="kept">
@@ -1047,12 +1130,35 @@
 				</dt>
 				<dd><p>Serves these pages as it serves the rest of the site: see <a href="#host">part two</a>.</p></dd>
 			</div>
+			{#if COUNTED}
+				<div>
+					<dt>
+						<strong>Cloudflare</strong>
+						<span>on the way, and for the count</span>
+					</dt>
+					<dd>
+						<p>
+							Passes these pages on from GitHub, and counts their views, as for the rest of the site: see
+							<a href="#page-views">part two</a>. The count is of pages, not of accounts: nothing about your
+							account goes into it, and the name in a walker's page address is left out.
+						</p>
+					</dd>
+				</div>
+			{/if}
 		</dl>
 		<p>
-			Once a day a small job on GitHub asks the database one question, so that the database is not put to sleep for
-			lack of use. It carries nothing about anyone.
+			Four times a day a small job on GitHub reads from the database and writes the time into a table of its own, so
+			that the database is not put to sleep for lack of use. It carries nothing about anyone, and the one row it
+			writes says only when it last ran.
 		</p>
-		<p>No advertising network, no analytics and no tracker is among them, on these pages as on the others.</p>
+		{#if COUNTED}
+			<p>
+				No advertising network and no tracker is among them. The one count is Cloudflare's count of page views, the
+				same on these pages as on the others.
+			</p>
+		{:else}
+			<p>No advertising network, no analytics and no tracker is among them, on these pages as on the others.</p>
+		{/if}
 
 		<h3 id="take-out-delete">Taking it out, and deleting it</h3>
 		<p>

@@ -18,7 +18,7 @@
 	import Picture from '#lib/components/Picture.svelte';
 	import Question from '#lib/components/Question.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { OWN_NAME } from '#lib/own-name.ts';
+	import { COUNTED } from '#lib/own-name.ts';
 	import { DOWNLOADS, LINKS } from '#lib/site.ts';
 
 	// The groups of questions. The list down the left of the page jumps to them.
@@ -293,12 +293,22 @@
 					<p>No. The dashboard is only reachable from the computer Walka runs on, at <code>127.0.0.1:8787</code>. It shows your walks, weight and height and has no password, so it is not offered to other devices on your network. (Heart rate over the local network, if you switch it on, is a listener of its own, on another port, that takes a heart rate behind a pairing code and nothing else.) A way round that would be a security problem: see <a href={LINKS.security}>Reporting a security or safety problem</a>.</p>
 				</Question>
 				<Question id="website" q="Does this website track me?">
-					{#if ACCOUNTS.on}
-						<p>No. This website has no cookies, no analytics, no advertising and no trackers, and everything a page needs is served by the site itself. It keeps data about you only if you make <a href="#your-account">an account</a>, and then only what you put into it.</p>
+					{#if COUNTED}
+						<p>Not you as a person, but it counts page views. Cloudflare Web Analytics puts a small script into every page, and it reports each view - the page, the page you came from, your browser&#39;s details and how fast the page loaded - with your IP address, as anything sent over the internet has. It uses no cookies and keeps nothing in your browser, and Cloudflare says it does not fingerprint visitors or follow them from site to site. The site&#39;s maker sees totals (views by page, country, browser, device), not who you are.</p>
+						{#if ACCOUNTS.on}
+							<p>Apart from that, this website has no cookies, no advertising and no trackers, and everything a page needs is served by the site itself. It keeps data about you only if you make <a href="#your-account">an account</a>, and then only what you put into it.</p>
+						{:else}
+							<p>Apart from that, this website has no accounts, no forms, no cookies, no advertising and no trackers, and everything a page needs is served by the site itself.</p>
+						{/if}
+						<p>GitHub hosts it, and every page passes through Cloudflare on its way to you; like any web host, both receive your IP address and browser details when a page is fetched, and may keep logs. Besides the count of page views, the maker sees Google&#39;s own count of how often the site is shown and clicked in Google&#39;s search results. The downloads page also asks GitHub which Walka version is the latest. Your choice of light or dark, if you use the switch, is kept in your own browser, and it is never sent anywhere.</p>
 					{:else}
-						<p>No. This website has no accounts, no forms, no cookies, no analytics, no advertising and no trackers, and everything a page needs is served by the site itself.</p>
+						{#if ACCOUNTS.on}
+							<p>No. This website has no cookies, no analytics, no advertising and no trackers, and everything a page needs is served by the site itself. It keeps data about you only if you make <a href="#your-account">an account</a>, and then only what you put into it.</p>
+						{:else}
+							<p>No. This website has no accounts, no forms, no cookies, no analytics, no advertising and no trackers, and everything a page needs is served by the site itself.</p>
+						{/if}
+						<p>GitHub hosts it and, like any web host, receives your IP address and browser details when a page is fetched, and may keep logs; the site&#39;s maker cannot see those logs and gets no visitor statistics. The downloads page also asks GitHub which Walka version is the latest. Your choice of light or dark, if you use the switch, is kept in your own browser, and it is never sent anywhere.</p>
 					{/if}
-					<p>GitHub hosts it and, like any web host, receives your IP address and browser details when a page is fetched, and may keep logs; the site&#39;s maker cannot see those logs and gets no visitor statistics{#if OWN_NAME}{' '}from GitHub (the one count the maker can see is Google&#39;s own, of how often the site is shown and clicked in Google&#39;s search results){/if}. The downloads page also asks GitHub which Walka version is the latest. Your choice of light or dark, if you use the switch, is kept in your own browser, and it is never sent anywhere.</p>
 					<p class="further">The whole of it: <a href="{resolve('privacy/')}#this-website">Privacy</a>.</p>
 				</Question>
 				{#if !ACCOUNTS.on}

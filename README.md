@@ -8,9 +8,18 @@ addon and the companion program - lives in
 [walka-addon](https://github.com/AntonyPerez0/walka-addon).
 
 The site is plain files, made at build time and served by GitHub Pages. It
-has no server of its own, no cookies, no analytics, and it loads nothing
-from anyone else: fonts, scripts and pictures all come from the site
-itself.
+has no server of its own and no cookies, and fonts, scripts and pictures
+all come from the site itself. At `walka.dev` the pages pass through
+Cloudflare, and **Cloudflare Web Analytics** counts page views: Cloudflare
+puts its beacon script (from `static.cloudflareinsights.com`) into every
+page, and the beacon reports each view to `cloudflareinsights.com`. It
+uses no cookies and keeps nothing in the browser - Cloudflare documents
+that Web Analytics "does not use any client-side state, such as cookies or
+localStorage" ([cloudflare.com/web-analytics](https://www.cloudflare.com/web-analytics/)).
+The beacon is the one thing a page loads from anyone else. A copy of the
+site under GitHub's own address is not passed through Cloudflare and is
+not counted; the privacy page and the FAQ say which is which
+([`src/lib/own-name.ts`](src/lib/own-name.ts), `COUNTED`).
 
 It also has accounts and a food diary, since 20 November 2026. They are
 switched on by settings of the build: a copy of the site that is built
@@ -194,13 +203,19 @@ dashboard.
         for the day a site with other people's accounts moves.)
 
    **Keep at Cloudflare as it is:**
-   * **The proxy stays off,** on every record, for good. With it on, every
-     page would pass through Cloudflare, and the privacy page - which says
-     that no page does - would no longer be true. For the same reason: no
-     Web Analytics, no Workers, no Page Rules there. (That sentence of the
-     privacy page names Cloudflare; if the domain's DNS ever moves to
+   * **The proxy is on** (the orange cloud; switched on in December 2026,
+     after step 3 above had it off), and **Web Analytics** with it, for
+     the site: Cloudflare passes every page on from GitHub and puts the
+     Web Analytics beacon into each. The privacy page ("Counting page
+     views") and the FAQ ("Does this website track me?") say so, and the
+     page policy in [`vite.config.ts`](vite.config.ts) lets the beacon in
+     (`static.cloudflareinsights.com` for the script,
+     `cloudflareinsights.com` for the report). If the proxy or Web
+     Analytics is ever switched off, or anything else is switched on there
+     that touches the pages - Workers, Page Rules, other scripts, a
+     cookie - change those texts first. If the domain's DNS moves to
      another company, change the name in
-     [`src/lib/own-name.ts`](src/lib/own-name.ts).)
+     [`src/lib/own-name.ts`](src/lib/own-name.ts) and `COUNTED` with it.
    * **DNSSEC is on.** Before the DNS is ever moved to another company,
      switch DNSSEC off at Cloudflare first and wait a day (or carry the
      keys over): otherwise the name stops resolving for everybody whose
@@ -208,12 +223,12 @@ dashboard.
    * **The `TXT` record for Google stays,** and so does the domain's
      property in Google Search Console. Google's verification of the
      sign-in screen ("... to continue to Walka") rests on it. It is also
-     why the privacy page names one count that the site's maker can see:
+     why the privacy page names Google's count, besides Cloudflare's:
      Search Console shows the owner of a name how often its pages were
      shown and clicked in Google's search. If the property is ever
      removed, take that paragraph out
      ([`src/routes/privacy/+page.svelte`](src/routes/privacy/+page.svelte),
-     "The one count the site's maker can see") and the half-sentence in
+     "Google's count") and the sentence about it in
      the FAQ.
    * **Auto-renew stays on.** The domain is paid by the year (it is the
      one thing here that costs money). If it lapsed, whoever registered
