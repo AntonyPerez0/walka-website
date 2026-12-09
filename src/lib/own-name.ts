@@ -9,13 +9,17 @@
 // What the build cannot know is said here by hand, and has to be changed by
 // hand if it stops being true:
 //
-//  - WHO keeps the name. If the name moves away from Cloudflare, or its
-//    "proxy" is ever switched on there (pages would then pass through
-//    Cloudflare), the privacy page's paragraph about it is no longer true.
+//  - WHO keeps the name, and what it does with the pages. The name is kept
+//    at Cloudflare, with its "proxy" ON (since December 2026): every page
+//    passes through Cloudflare on its way from GitHub, and Cloudflare puts
+//    the script of Cloudflare Web Analytics into each, which counts page
+//    views (COUNTED below). If the name moves away from Cloudflare, or the
+//    proxy or Web Analytics is switched off there, the privacy page's and
+//    the FAQ's paragraphs about it are no longer true.
 //  - That the name was PROVED to Google (Search Console), which Google asks
 //    for before its sign-in screen may say "Walka". Whoever has proved a
-//    name is shown Google's counts of its own search results for it: the
-//    one count the site's maker can see. If that property is ever removed
+//    name is shown Google's counts of its own search results for it (how
+//    often its pages were shown and clicked there). If that property is ever removed
 //    at Google, the sentences about it go too.
 // The README says all this too.
 
@@ -33,3 +37,13 @@ export const OWN_NAME: string = (() => {
 
 /** The company the name is registered at, whose name servers answer for it. */
 export const NAME_KEPT_AT = 'Cloudflare';
+
+/**
+ * Whether page views are counted, by Cloudflare Web Analytics. Only on the
+ * site's own name, which is passed through Cloudflare: a copy under GitHub's
+ * own address, or a local build, never is, and has no such script.
+ */
+export const COUNTED: boolean = OWN_NAME !== '';
+
+/** Where Cloudflare says what it does with what it receives. */
+export const CLOUDFLARE_PRIVACY = 'https://www.cloudflare.com/privacypolicy/';
