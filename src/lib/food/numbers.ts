@@ -2,6 +2,9 @@
 // it is tried line by line in tests/food.test.ts.
 
 import type { Body, Food, FoodEntry, FoundFood, Meal } from '#lib/account/types.ts';
+import { clean } from './clean.ts';
+
+export { clean };
 
 /** What the database takes (supabase/migrations). The page says which number is out of range before it sends one. */
 export const LIMITS = {
@@ -18,21 +21,6 @@ export const LIMITS = {
 } as const;
 
 export const round1 = (n: number) => Math.round(n * 10) / 10;
-
-/** Plain text for a name: no control characters, one space between words, not longer than the database takes. */
-export function clean(text: unknown, max: number): string {
-	const plain = String(text ?? '')
-		// eslint-disable-next-line no-control-regex
-		.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
-		// marks that turn the direction of the text, and letters nobody can see:
-		// a food list anybody can edit must not be able to make a line read wrong
-		.replace(/[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '')
-		.replace(/\s+/g, ' ')
-		.trim();
-	// (cut by characters, as the database counts them - never through the middle of one)
-	const letters = Array.from(plain);
-	return letters.length > max ? letters.slice(0, max).join('').trim() : plain;
-}
 
 const shouts = (text: string) => text === text.toUpperCase() && text !== text.toLowerCase();
 

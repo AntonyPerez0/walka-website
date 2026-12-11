@@ -10,6 +10,11 @@
 //
 // Of a food it passes on its name, its maker, its calories and one serving -
 // the site's FoundFood (src/lib/account/types.ts). No other nutrient.
+//
+// A name is cleaned by the diary's own function. This file used to keep a
+// copy, and the copy lost the pass that drops marks that turn a line backwards.
+
+import { clean } from '../../../src/lib/food/clean.ts';
 
 export type Env = { USDA_API_KEY?: string };
 
@@ -55,17 +60,6 @@ function signedIn(request: Request): boolean {
 }
 
 // ---- from USDA's food to ours -----------------------------------------------------
-
-/** Plain text: no control characters, one space between words, not longer than the database takes. */
-function clean(text: unknown, max: number): string {
-	const plain = String(text ?? '')
-		// eslint-disable-next-line no-control-regex
-		.replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
-		.replace(/\s+/g, ' ')
-		.trim();
-	const letters = Array.from(plain);
-	return letters.length > max ? letters.slice(0, max).join('').trim() : plain;
-}
 
 const shouts = (text: string) => text === text.toUpperCase() && text !== text.toLowerCase();
 const capital = (text: string) => text.toLowerCase().replace(/\p{L}/u, (first) => first.toUpperCase());

@@ -156,6 +156,10 @@ test('which energy: 1008, else 2047, else 2048 - in kcal, and nothing else', () 
 	assert.equal(long.name.length, 120);
 	assert.equal(long.brand!.length, 60);
 	assert.equal(fromUsda({ fdcId: 6, description: 'Tab\there\u0000', foodNutrients: [kcal(1008, 1)] })?.name, 'Tab here');
+	// marks that turn a line backwards, the same ones the diary drops (src/lib/food/clean.ts)
+	const turned = fromUsda({ fdcId: 7, description: 'ROLLED\u202e OATS', brandOwner: 'MILL\u202e BARN', foodNutrients: [kcal(1008, 370)] });
+	assert.equal(turned?.name, 'Rolled oats');
+	assert.equal(turned?.brand, 'Mill Barn');
 });
 
 test('when USDA says "too many", so does the function - without USDA\'s own words', async () => {
@@ -194,7 +198,14 @@ test('the function file that Deno runs only hands the request over', () => {
 	assert.match(index, /Deno\.serve\(/);
 	assert.match(index, /Deno\.env\.get\('USDA_API_KEY'\)/);
 	assert.doesNotMatch(index, /console\./, 'nothing is written to a log');
-	assert.doesNotMatch(readFileSync(new URL('../supabase/functions/usda/handle.ts', import.meta.url), 'utf8'), /console\.|Deno\.\w/, 'no log, and nothing that only Deno has');
+	const source = readFileSync(new URL('../supabase/functions/usda/handle.ts', import.meta.url), 'utf8');
+	assert.doesNotMatch(source, /console\.|Deno\.\w/, 'no log, and nothing that only Deno has');
+	assert.match(source, /import \{ clean \} from '\.\.\/\.\.\/\.\.\/src\/lib\/food\/clean\.ts'/);
+	assert.doesNotMatch(
+		source,
+		/function clean\s*\(/,
+		'handle.ts had its own clean(), which drifted and stopped stripping bidi marks (7736b59). Import clean from src/lib/food/clean.ts'
+	);
 });
 
 test('a barcode: the branded food whose barcode it is, tried as twelve and thirteen digits', async () => {
