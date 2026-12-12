@@ -35,6 +35,9 @@
 //     in by e-mail - who sends that mail (CONTACT, ACCOUNTS_REGION,
 //     MAIL_SENDER: src/env.ts), and the privacy page must really name them.
 //     So this script is given the same settings as the build.
+//  9. The workflow that builds the site also runs the unit tests
+//     (`npm run test:unit`). They pass on a laptop either way; without the
+//     step they never run here. scripts/ci-runs-unit-tests.mjs is that check.
 //
 // It reads files only: no browser, nothing to install.
 
@@ -42,6 +45,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, extname, join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unitTestStepProblem } from './ci-runs-unit-tests.mjs';
 
 const root = fileURLToPath(new URL('../build', import.meta.url));
 
@@ -379,6 +383,15 @@ async function checkAccounts(files) {
 }
 
 async function main() {
+	// Before the build folder: a missing step is this repository's problem,
+	// and it is the same check as `node scripts/ci-runs-unit-tests.mjs`.
+	const workflow = await readFile(new URL('../.github/workflows/site.yml', import.meta.url), 'utf8');
+	const step = unitTestStepProblem(workflow);
+	if (step) {
+		console.error(step);
+		process.exit(1);
+	}
+
 	if (!existsSync(root)) {
 		console.error('verify: there is no build folder. Run `npm run build` first.');
 		process.exit(1);
