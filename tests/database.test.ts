@@ -124,6 +124,29 @@ test('"I am 18" comes first, carries the database\'s clock, and is not taken bac
 	assert.equal((await ask('POST', '/rest/v1/walks', walk(daysAgo(1)), a.token)).status, 201);
 });
 
+test('the terms agreed to are kept by version, with the database\'s clock, and not taken back', async () => {
+	const a = await signIn('terms');
+	await open(a);
+	const set = async (row: Record<string, unknown>) => ask('PATCH', `/rest/v1/profiles?user_id=eq.${a.id}`, row, a.token);
+	const mine = async () => (await ask('GET', '/rest/v1/profiles?select=terms_version,terms_agreed_at', undefined, a.token)).body[0];
+	assert.deepEqual(await mine(), { terms_version: null, terms_agreed_at: null }, 'an account from before has agreed to none');
+	await set({ terms_agreed_at: '1970-01-01T00:00:00Z' });
+	assert.deepEqual(await mine(), { terms_version: null, terms_agreed_at: null }, 'a moment without a version is nothing');
+	assert.equal((await ask('POST', '/rest/v1/walks', walk(daysAgo(1)), a.token)).status, 201, 'walks are taken all the same');
+
+	assert.equal((await set({ terms_version: '2999-01-01' })).status, 400, 'nobody agrees to terms that are not written yet');
+	assert.equal((await set({ terms_version: '2020-01-01' })).status, 400, 'nor to a version there never was');
+	assert.equal((await set({ terms_version: '2026-12-28', terms_agreed_at: '1970-01-01T00:00:00Z' })).status, 200);
+	const agreed = await mine();
+	assert.equal(agreed.terms_version, '2026-12-28');
+	assert.ok(agreed.terms_agreed_at > '2026', 'the moment is the database\'s');
+
+	for (const row of [{ terms_version: null }, { terms_version: '2026-12-28' }, { terms_agreed_at: null }, { units: 'km' }]) {
+		assert.equal((await set(row)).status, 200);
+		assert.deepEqual(await mine(), agreed, `still the same after ${JSON.stringify(row)}`);
+	}
+});
+
 test('body numbers and food are kept only with consent, and go when it is taken back', async () => {
 	const a = await signIn('consent');
 	await open(a);

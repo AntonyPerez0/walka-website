@@ -17,6 +17,10 @@ export type Profile = {
 	units: Units;
 	/** "I am 18 or older": when. Stamped by the database, not taken back. */
 	adult_confirmed_at: string | null;
+	/** The version of the terms of use agreed to: its date. Null = not agreed to any. (Missing: the database has no such column yet.) */
+	terms_version?: string | null;
+	/** When. Stamped by the database, not taken back. */
+	terms_agreed_at?: string | null;
 	/** "Keep my body numbers and my food diary": when. Null = not agreed; set to null to take it back (that deletes them). */
 	body_food_consent_at: string | null;
 	created_at: string;

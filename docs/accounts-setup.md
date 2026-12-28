@@ -84,7 +84,7 @@ for about a week is paused; the job in step 6 keeps it awake.
 The tables and all their rules are one file:
 [`supabase/migrations/20261120000000_accounts.sql`](../supabase/migrations/20261120000000_accounts.sql).
 Run it once, in one of two ways. Then run every later file in that
-folder, oldest first, the same way: today there are two more.
+folder, oldest first, the same way: today there are three more.
 [`20261125000000_sign_ins.sql`](../supabase/migrations/20261125000000_sign_ins.sql)
 lets the account page list where a person is signed in. Until it
 has run, that page says it cannot list them, and its buttons for
@@ -93,6 +93,9 @@ signing out everywhere work all the same.
 gives the job that keeps the database awake (step 6) something to write.
 Until it has run, that job says so in a notice, and passes on its read
 alone.
+[`20261228000000_terms.sql`](../supabase/migrations/20261228000000_terms.sql)
+keeps which version of the terms of use a person agreed to, and when.
+Until it has run, nobody who has an account already is asked to agree.
 
 **In the dashboard.** *SQL Editor* → a new query → paste the whole file →
 **Run**. It should end with "Success. No rows returned".

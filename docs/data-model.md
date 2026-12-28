@@ -9,7 +9,7 @@ files are the truth: this page explains them. `npm run test:database`
 tries every promise on this page against a real database
 ([`tests/database.test.ts`](../tests/database.test.ts)).
 
-## The six rules
+## The seven rules
 
 1. **A row belongs to one person.** Only that person can read it, add it
    or change it. Row-level security says so on every table, and a visitor
@@ -36,12 +36,23 @@ tries every promise on this page against a real database
    where Walka is signed in - and `end_sign_in(id)` ends one of their own
    ([`20261125000000_sign_ins.sql`](../supabase/migrations/20261125000000_sign_ins.sql)).
    Nothing new is kept for it.
+7. **The terms are agreed to, by version.** `profiles.terms_version` is
+   the date of the terms a person agreed to, and `terms_agreed_at` is when,
+   by the database's clock
+   ([`20261228000000_terms.sql`](../supabase/migrations/20261228000000_terms.sql)).
+   The website asks anybody whose version is older than the one in
+   [`src/lib/terms.ts`](../src/lib/terms.ts), or missing, before it opens
+   their account (a food diary that a device already holds still opens
+   there without a connection); the account page's ways out - save, hide, take back,
+   sign out, delete - open all the same. The database does not refuse
+   anything for want of it: a program that sends walks sees no difference,
+   and does not agree in a person's name.
 
 ## The tables
 
 | Table | One row is | Who sees it |
 |---|---|---|
-| `profiles` | an account: the name in the address, the name shown, whether the page is public and what it shows, miles or kilometres, when "I am 18" was ticked, when body and food data were agreed to | its owner; the public parts, through `public_profile()`, if the owner made the page public |
+| `profiles` | an account: the name in the address, the name shown, whether the page is public and what it shows, miles or kilometres, when "I am 18" was ticked, which version of the terms of use was agreed to and when, when body and food data were agreed to | its owner; the public parts, through `public_profile()`, if the owner made the page public |
 | `body` | weight, height, year of birth, sex - what the estimates are made from | its owner |
 | `walks` | one walk | its owner; totals (and more, switch by switch) through `public_profile()` |
 | `foods` | a food the person picked or made, kept to be picked again | its owner |
@@ -142,7 +153,8 @@ answers 401 without it. Test against both.)
 website:** "I am 18 or older, I agree to the terms of use, and I have read
 the privacy page". (Accounts opened before that wording was published, at
 the end of December 2026, ticked "I am 18 or older, and I have read the
-terms and the privacy page"; `adult_confirmed_at` says when.) Until then - and for an account that has been deleted - a walk
+terms and the privacy page"; `adult_confirmed_at` says when, and
+`terms_version` is empty until they have agreed to the terms.) Until then - and for an account that has been deleted - a walk
 that is sent answers 400 with code `23514` and the message "Walka is for
 adults." The database would let a program take that step; a program does
 not. It sends the person to their account page.

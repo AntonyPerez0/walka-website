@@ -251,8 +251,9 @@
 			Nobody is signed up to anything by having read this page. An account, and these rules for it, begin when you
 			sign in and tick <em>I am 18 or older, I agree to the terms of use, and I have read the privacy page</em>.
 			From then on these terms are an agreement between you and the site's owner, who is named on the
-			<a href="{resolve('privacy/')}#your-rights">privacy page</a>. (Accounts opened before these words were put
-			here ticked <em>I am 18 or older, and I have read the terms and the privacy page</em>.)
+			<a href="{resolve('privacy/')}#your-rights">privacy page</a>. Accounts opened before these words were put
+			here ticked <em>I am 18 or older, and I have read the terms and the privacy page</em>: they are asked for their
+			agreement the next time their account is opened on this site.
 		</p>
 
 		<h3 id="who-may-have-one">Who may have one</h3>
@@ -418,7 +419,13 @@
 			<a href={LINKS.websiteRepo}>website's repository</a> on GitHub.
 		</p>
 		{#if ACCOUNTS.on}
-			<p>A change to the rules for accounts is on this page before it applies.</p>
+			<p>
+				A change to the rules for accounts is on this page before it applies. Where it needs your agreement, you are
+				asked for it the next time you open your account on this site. Until you give it, only your account page opens:
+				there you can save your data, make your page private, take back your agreement on your numbers, sign out, and
+				delete your account. (A food diary that a device already holds also opens there while there is no connection.)
+				Walka goes on sending your walks meanwhile, if you switched that on.
+			</p>
 		{/if}
 		<p class="stamp">
 			<strong>Last updated: <time datetime={UPDATED.iso}>{UPDATED.text}</time>.</strong>

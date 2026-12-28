@@ -16,6 +16,7 @@
 	//   4. The diary.
 	import { untrack } from 'svelte';
 	import { dev } from '$app/env';
+	import { page } from '$app/state';
 	import Gate from '#lib/components/account/Gate.svelte';
 	import Tabs from '#lib/components/account/Tabs.svelte';
 	import Consent from '#lib/components/food/Consent.svelte';
@@ -29,6 +30,9 @@
 	let mode = $state<'wait' | 'device' | 'gate'>('wait');
 
 	const agreed = $derived(Boolean(account.profile?.body_food_consent_at));
+	// Terms of use that are not agreed to yet are the gate's to ask about - but not in the middle of
+	// writing something down, which would be lost: only once the diary is back at its day.
+	const askTerms = $derived(account.mustAgree && ((page.state as { food?: string }).food ?? 'day') === 'day');
 
 	$effect(() => {
 		if (mode !== 'wait') return;
@@ -111,7 +115,7 @@
 
 <Seo title="Food diary" description="Your food diary, next to your walks. Estimates, not advice." />
 
-{#if mode === 'device' && diary.ready}
+{#if mode === 'device' && diary.ready && !askTerms}
 	<Diary />
 {:else}
 	<Gate>
