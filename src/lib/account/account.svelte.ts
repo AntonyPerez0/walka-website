@@ -11,6 +11,7 @@
 
 import type { Session } from '@supabase/supabase-js';
 import { forgetDiary } from '#lib/food/local.ts';
+import { mustAgree, TERMS_VERSION } from '#lib/terms.ts';
 import { database, KEPT_AS, within } from './client.ts';
 import { ACCOUNTS, type Way } from './config.ts';
 import type { Profile } from './types.ts';
@@ -93,6 +94,14 @@ class Account {
 	returned = $state('');
 	/** If the site's owner has taken this person's public page down: why. */
 	held = $state<string | null>(null);
+	/** "Not now" was the answer to the terms of use: the account page opens all the same, and no other. */
+	notNow = $state(false);
+	/** ... and then they were asked for after all, with a press on that page. */
+	readNow = false;
+	/** The terms of use have changed, and this person has not agreed to them yet. */
+	get mustAgree(): boolean {
+		return mustAgree(this.profile);
+	}
 
 	#started = false;
 
@@ -138,7 +147,7 @@ class Account {
 		if (!session) {
 			await forgetHere();
 			this.userId = this.email = this.profile = this.held = null;
-			this.asked = false;
+			this.asked = this.notNow = false;
 			this.where = 'out';
 			return;
 		}
@@ -243,13 +252,23 @@ class Account {
 	/** The first step in: "I am 18 or older, I agree to the terms of use ..." Makes the profile row. */
 	async begin(): Promise<void> {
 		const db = await database();
-		const { data, error } = await db
-			.from('profiles')
-			.upsert({ user_id: this.userId, adult_confirmed_at: new Date().toISOString() }, { onConflict: 'user_id' })
-			.select()
-			.single();
+		const row = { user_id: this.userId, adult_confirmed_at: new Date().toISOString() };
+		const add = (more: { terms_version?: string }) => db.from('profiles').upsert({ ...row, ...more }, { onConflict: 'user_id' }).select().single();
+		let { data, error } = await add({ terms_version: TERMS_VERSION });
+		// The database has no such column yet (supabase/migrations/20261228000000_terms.sql
+		// was not applied): the account opens, and is asked again once it has.
+		if (error?.code === 'PGRST204') ({ data, error } = await add({}));
 		if (error) throw error;
 		this.profile = data as Profile;
+	}
+
+	/** "I agree to the terms of use", from an account that is there already. The database notes when. */
+	async agreeToTerms(): Promise<void> {
+		const db = await database();
+		const { data, error } = await db.from('profiles').update({ terms_version: TERMS_VERSION }).eq('user_id', this.userId).select().single();
+		if (error) throw error;
+		this.profile = data as Profile;
+		this.notNow = false;
 	}
 
 	async saveProfile(change: Partial<Pick<Profile, 'handle' | 'display_name' | 'is_public' | 'show_days' | 'show_steps' | 'show_walks' | 'units'>>): Promise<void> {

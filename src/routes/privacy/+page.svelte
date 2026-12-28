@@ -772,8 +772,8 @@
 						and which of its switches are on. Whether you want miles or kilometres.
 					</p>
 					<p>
-						When you ticked <em>I am 18 or older</em>, and when you agreed to your body numbers and your food diary being
-						kept, if you did.
+						When you ticked <em>I am 18 or older</em>, which version of the <a href={resolve('terms/')}>terms of use</a>
+						you agreed to and when, and when you agreed to your body numbers and your food diary being kept, if you did.
 					</p>
 				</dd>
 			</div>

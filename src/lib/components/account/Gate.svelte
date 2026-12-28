@@ -1,17 +1,31 @@
 <script lang="ts">
 	// What an account page shows before its own content: that the site has
 	// no accounts yet, that the database does not answer, the way to sign
-	// in, or the first step of a new account. Only then the page itself.
+	// in, the first step of a new account, or the terms of use where they have
+	// changed since. Only then the page itself.
 	//
 	//   <Gate>...the page, for a signed-in person...</Gate>
 	//   <Gate open>...a page anyone may see (a public profile)...</Gate>
+	//   <Gate waysOut>...the account page: it also opens for somebody who does
+	//     not agree to the terms now, because the ways out are on it...</Gate>
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { account } from '#lib/account/account.svelte.ts';
+	import AgreeAgain from './AgreeAgain.svelte';
 	import SignIn from './SignIn.svelte';
 	import Welcome from './Welcome.svelte';
 
-	let { children, open = false }: { children: Snippet; /** No need to be signed in. */ open?: boolean } = $props();
+	let {
+		children,
+		open = false,
+		waysOut = false
+	}: {
+		children: Snippet;
+		/** No need to be signed in. */
+		open?: boolean;
+		/** The ways to save, to hide and to delete are on this page. */
+		waysOut?: boolean;
+	} = $props();
 
 	let trying = $state(false);
 	async function retry() {
@@ -78,6 +92,24 @@
 	</section>
 {:else if !account.profile?.adult_confirmed_at}
 	<Welcome />
+{:else if account.mustAgree && !(waysOut && account.notNow)}
+	<AgreeAgain />
 {:else}
+	{#if account.mustAgree}
+		<div class="container not-agreed">
+			<p class="notice" role="status">
+				You have not agreed to the terms of use as they are now. Your other account pages stay closed until you do. Here
+				you can save your data, make your page private, take back your agreement on your numbers, sign out, or delete
+				your account.
+				<button class="link-button" type="button" onclick={() => ((account.readNow = true), (account.notNow = false))}>Read what is new, and agree</button>
+			</p>
+		</div>
+	{/if}
 	{@render children()}
 {/if}
+
+<style>
+	.not-agreed {
+		padding-top: 1.5rem;
+	}
+</style>

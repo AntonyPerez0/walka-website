@@ -305,7 +305,7 @@
 
 <Seo title="Your account" description="Your Walka account: your public page and what it shows, the numbers the estimates are made from, and how to take everything out or delete it." />
 
-<Gate>
+<Gate waysOut>
 	<section class="app">
 		<div class="container">
 			<header class="app-head">
