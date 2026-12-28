@@ -54,9 +54,9 @@ Three decisions. Each ends up as a setting in step 5.
    names the company that carries the mail to it, from the list in
    [`src/lib/contact-mail.ts`](../src/lib/contact-mail.ts), and promises
    that the mail is deleted within 12 months after the matter is settled.
-   For an address at `walka.dev`, first switch on *Email Routing* for the
-   domain at Cloudflare and send a mail to try it: without it, mail to
-   `walka.dev` goes nowhere.
+   Mail to `privacy@walka.dev` is passed on by *Email Routing* at
+   Cloudflare (since 28 December 2026). An address on another domain needs
+   a mail service of its own: send a mail to try it before you put it here.
 
 If you chose a code by e-mail, there is a fourth: the name of the mail
 service, as the privacy page should name it (`MAIL_SENDER`, for example
@@ -133,6 +133,14 @@ cannot set them. Each has its reason next to it.
 
 - [ ] **Confirm email: on.** *Sign In / Providers → Email.* With it off,
       a sign-up for somebody else's address counts as confirmed at once.
+      It matters for the other sites' sign-ins too, so leave it on
+      whatever else you choose.
+- [ ] **The Email provider: off, if `SIGN_IN` has no `email` in it.** Same
+      place. It is on in a new project, and the public key is enough to ask
+      it for a sign-up with a password or for a code, though no page of the
+      site does. Look first, under *Authentication → Users*, that nobody
+      signs in that way. Leave *Allow new users to sign up* on: it is for
+      every way of signing in.
 - [ ] **The code: 6 digits, good for 15 minutes.** Same place: *Email OTP
       Length* 6, *Email OTP Expiration* 900 seconds. The sign-in page and
       the mail both tell people that the code works for 15 minutes

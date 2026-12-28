@@ -15,10 +15,9 @@ Either way it goes to the maintainer, and is not public:
 * **By e-mail,** to the address on the
   [privacy page](https://walka.dev/privacy/#your-rights), under *Your
   rights, and who to ask*.
-* **On GitHub,** with Walka's
-  [private vulnerability report](https://github.com/AntonyPerez0/walka-addon/security/advisories/new).
-  It is the form of Walka's repository, and takes reports about the website
-  too: say that yours is about the website.
+* **On GitHub:** open this repository's **Security** tab and choose
+  **Report a vulnerability**
+  ([direct link](https://github.com/AntonyPerez0/walka-website/security/advisories/new)).
 
 Please do not open a public issue for it, and do not post the details
 anywhere else until there is a fix.
