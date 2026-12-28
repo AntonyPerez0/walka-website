@@ -10,10 +10,10 @@
 //
 //  - simplelogin.com and its sister domains belong to SimpleLogin, a service
 //    of Proton AG in Switzerland (https://simplelogin.io/privacy/).
-//  - walka.dev is this site's own name, kept at Cloudflare. Mail to it
-//    arrives only once Cloudflare's Email Routing is switched on for it (on 28
-//    December 2026 it was not: the name had no MX record). Switch that on, and
-//    send a mail to try it, BEFORE an address there becomes CONTACT.
+//  - walka.dev is this site's own name, kept at Cloudflare, whose Email
+//    Routing passes on the mail to privacy@walka.dev (since 28 December
+//    2026). If the mail for walka.dev ever goes another way, change this
+//    first: the build cannot see it.
 
 export type MailService = { name: string; privacy: string };
 

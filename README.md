@@ -221,6 +221,11 @@ dashboard.
      switch DNSSEC off at Cloudflare first and wait a day (or carry the
      keys over): otherwise the name stops resolving for everybody whose
      resolver checks.
+   * **Email Routing is on** (since 28 December 2026), with one rule: mail
+     to `privacy@walka.dev`, the site's contact address, is passed on to the
+     owner's own mailbox. Its three `MX` records and its two `TXT` records
+     (SPF and DKIM) stay: without them the address on the privacy page is
+     dead.
    * **The `TXT` record for Google stays,** and so does the domain's
      property in Google Search Console. Google's verification of the
      sign-in screen ("... to continue to Walka") rests on it. It is also
