@@ -297,11 +297,12 @@
 				</p>
 			</li>
 			<li>
-				<h3>Follow the setup guide</h3>
+				<h3>Read the safety notice, and follow the setup guide</h3>
 				<p>
-					The first time Walka opens, it takes you through setting up one step at a time: units, the treadmill, your
-					weight and height, the game addon, and - optional - a heart-rate sensor. You can skip it, and bring it back
-					from <em>Settings</em>. Afterwards <em>Getting started</em> on the dashboard ticks off what is left:
+					The first time Walka opens, it shows a short form of the <a href={LINKS.disclaimer}>disclaimer</a> and asks you
+					to confirm it, once. Then a guide takes you through setting up one step at a time: units, the treadmill, your
+					weight and height, the game addon, and - optional - a heart-rate sensor. You can skip the guide, and bring it
+					back from <em>Settings</em>. Afterwards <em>Getting started</em> on the dashboard ticks off what is left:
 				</p>
 				<ul>
 					<li>

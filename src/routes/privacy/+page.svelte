@@ -291,6 +291,10 @@
 						what became of each walk (so that signing in again sends none of them twice): the e-mail address, how you
 						signed in and what you chose are taken out.
 					</p>
+					<p>
+						<strong>That you confirmed the safety notice</strong> (since version 0.14): which version of it, and when.
+						The notice asks you to say that you are 18 or older. It is never sent anywhere.
+					</p>
 					<p>And a few small working files.</p>
 				</dd>
 			</div>
