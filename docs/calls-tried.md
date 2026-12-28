@@ -93,7 +93,7 @@ which is not kept here (6,000 lines). Tokens are written as
 13. The database lets the person's own program take the first step: a row in `profiles` with
     `adult_confirmed_at` not empty (2.14; the database writes its own time). A profile row without it does
     not open anything (2.12, 2.13). Whether a program SHOULD is the owner's decision: the website does it
-    only after the person ticks "I am 18 or older, and I have read the terms and the privacy page".
+    only after the person ticks "I am 18 or older, I agree to the terms of use, and I have read the privacy page".
 
 ### Walks
 

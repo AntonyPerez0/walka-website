@@ -34,7 +34,8 @@
 //     contact address, the place the data is kept in and - if people sign
 //     in by e-mail - who sends that mail (CONTACT, ACCOUNTS_REGION,
 //     MAIL_SENDER: src/env.ts), and the privacy page must really name them.
-//     So this script is given the same settings as the build.
+//     So this script is given the same settings as the build. The page must
+//     also name who carries the mail to that address (src/lib/contact-mail.ts).
 //  9. The workflow that builds the site also runs the unit tests
 //     (`npm run test:unit`). They pass on a laptop either way; without the
 //     step they never run here. scripts/ci-runs-unit-tests.mjs is that check.
@@ -378,6 +379,7 @@ async function checkAccounts(files) {
 	// than this check was given would promise something else.
 	const said = decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 	if (CONTACT && !decode(html).includes(`href="mailto:${CONTACT}"`)) problem(PRIVACY_PAGE, `does not give the contact address ${CONTACT}. Was the site built with another CONTACT?`);
+	if (CONTACT && !/\sid="mail-service"/.test(html)) problem(PRIVACY_PAGE, `does not say who carries the mail to ${CONTACT}. Add the part after the "@" to src/lib/contact-mail.ts.`);
 	if (ACCOUNTS_REGION && !said.includes(ACCOUNTS_REGION)) problem(PRIVACY_PAGE, `does not say that the accounts are kept in ${ACCOUNTS_REGION}. Was the site built with another ACCOUNTS_REGION?`);
 	if (BY_EMAIL && MAIL_SENDER && !said.includes(MAIL_SENDER)) problem(PRIVACY_PAGE, `does not name ${MAIL_SENDER}, which sends the sign-in mail. Was the site built with another MAIL_SENDER or SIGN_IN?`);
 }

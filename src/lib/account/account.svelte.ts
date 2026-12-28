@@ -240,7 +240,7 @@ class Account {
 		if (error) throw error;
 	}
 
-	/** The first step in: "I am 18 or older, and I have read the terms." Makes the profile row. */
+	/** The first step in: "I am 18 or older, I agree to the terms of use ..." Makes the profile row. */
 	async begin(): Promise<void> {
 		const db = await database();
 		const { data, error } = await db

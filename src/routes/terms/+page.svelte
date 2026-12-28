@@ -17,7 +17,7 @@
 
 	// The date of the last change to the words of this page. It stands at the
 	// top and again under "Changes": change it whenever the text changes.
-	const UPDATED = { iso: '2026-11-28', text: '28 November 2026' };
+	const UPDATED = { iso: '2026-12-28', text: '28 December 2026' };
 
 	// The website's own files on GitHub.
 	const WEBSITE = {
@@ -44,6 +44,7 @@
 		{ id: 'licence', label: 'Licence' },
 		{ id: 'links', label: 'Links to other sites' },
 		{ id: 'accounts', label: ACCOUNTS.on ? 'Accounts' : 'Accounts, later' },
+		{ id: 'law', label: 'Which law applies' },
 		{ id: 'changes', label: 'Changes' }
 	];
 
@@ -248,7 +249,10 @@
 		</p>
 		<p>
 			Nobody is signed up to anything by having read this page. An account, and these rules for it, begin when you
-			sign in and tick <em>I am 18 or older, and I have read the terms and the privacy page</em>.
+			sign in and tick <em>I am 18 or older, I agree to the terms of use, and I have read the privacy page</em>.
+			From then on these terms are an agreement between you and the site's owner, who is named on the
+			<a href="{resolve('privacy/')}#your-rights">privacy page</a>. (Accounts opened before these words were put
+			here ticked <em>I am 18 or older, and I have read the terms and the privacy page</em>.)
 		</p>
 
 		<h3 id="who-may-have-one">Who may have one</h3>
@@ -396,10 +400,20 @@
 	</section>
 	{/if}
 
+	<section id="law" class="prose">
+		<h2>Which law applies</h2>
+		<p>
+			The law of the State of California, United States, applies to these terms, without its rules about which other
+			law might apply instead. If the law of the place where you live protects you as a consumer in a way that no
+			agreement can take away, you keep that protection.
+		</p>
+	</section>
+
 	<section id="changes" class="prose">
 		<h2>Changes</h2>
 		<p>
-			These terms may change. The date below is that of the last change, and
+			These terms may change. A change never applies to anything from before the day it was put on this
+			page. The date below is that of the last change, and
 			<a href={WEBSITE.history}>the history</a> is public in the
 			<a href={LINKS.websiteRepo}>website's repository</a> on GitHub.
 		</p>

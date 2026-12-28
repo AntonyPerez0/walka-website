@@ -6,6 +6,7 @@
 	import { resolve } from '$app/paths';
 	import { ACCOUNTS } from '#lib/account/config.ts';
 	import Ornament from '#lib/components/Ornament.svelte';
+	import { COUNTED } from '#lib/own-name.ts';
 	import { reveal } from '#lib/reveal.ts';
 
 	const FACTS = [
@@ -33,9 +34,10 @@
 			<p class="label">Privacy</p>
 			<h2>Stays on your computer.</h2>
 			<p class="lede">
-				Walka needs no account, and there is no tracking and no advertising. Never signed in, it sends nothing of yours.
+				Walka needs no account, and has no tracking and no advertising. Never signed in, it sends nothing of yours.
 				It does ask GitHub, at every start and once a day, whether a new version is out - one switch in Settings turns
-				that off.
+				that off. {#if COUNTED}This website sets no cookies, and counts page views: how many, not who.{:else}This website
+					sets no cookies and counts nothing.{/if}
 			</p>
 		</header>
 

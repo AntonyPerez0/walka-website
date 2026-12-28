@@ -80,9 +80,10 @@ npm run preview   # ... and one folder down, as GitHub serves a copy
   nothing that looks like a secret key is in it, and no media query in the
   styles is in the form `(width <= 40rem)`, which the oldest browsers the
   site is built for cannot read (the list is in `vite.config.ts`). A site
-  built with accounts must also name who to write to, where the accounts
-  are kept and who sends its sign-in mail. The rules, and the short list
-  of outside addresses the site's code may talk to, are at the top of
+  built with accounts must also name who to write to, who carries that
+  mail, where the accounts are kept and who sends its sign-in mail. The
+  rules, and the short list of outside addresses the site's code may talk
+  to, are at the top of
   [`scripts/verify.mjs`](scripts/verify.mjs).
 
 ## How it is published
