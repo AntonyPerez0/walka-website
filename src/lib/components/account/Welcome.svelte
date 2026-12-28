@@ -47,7 +47,7 @@
 			</ul>
 			<label class="tick">
 				<input type="checkbox" bind:checked={adult} required />
-				<span>I am 18 or older, and I have read the <a href={resolve('terms/')}>terms</a> and the <a href={resolve('privacy/')}>privacy page</a>.</span>
+				<span>I am 18 or older, I agree to the <a href={resolve('terms/')}>terms of use</a>, and I have read the <a href={resolve('privacy/')}>privacy page</a>.</span>
 			</label>
 			{#if problem}<p class="notice notice--bad" role="alert">{problem}</p>{/if}
 			<div class="panel-foot">

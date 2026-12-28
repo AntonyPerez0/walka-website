@@ -50,7 +50,13 @@ Three decisions. Each ends up as a setting in step 5.
 3. **The contact address:** an e-mail address at which people can reach
    you in private about their account or about privacy (`CONTACT`). It is
    printed on the privacy page and in the terms, so it is public: use an
-   address made for this, and one you really read.
+   address made for this, and one you really read. The privacy page also
+   names the company that carries the mail to it, from the list in
+   [`src/lib/contact-mail.ts`](../src/lib/contact-mail.ts), and promises
+   that the mail is deleted within 12 months after the matter is settled.
+   For an address at `walka.dev`, first switch on *Email Routing* for the
+   domain at Cloudflare and send a mail to try it: without it, mail to
+   `walka.dev` goes nowhere.
 
 If you chose a code by e-mail, there is a fourth: the name of the mail
 service, as the privacy page should name it (`MAIL_SENDER`, for example
@@ -313,7 +319,7 @@ people sign in by e-mail):
 
 ```sh
 export SUPABASE_URL=https://abcdefghijklmnop.supabase.co SUPABASE_KEY=sb_publishable_...
-export SIGN_IN=discord,google CONTACT=privacy@example.org ACCOUNTS_REGION='Frankfurt, Germany'
+export SIGN_IN=discord,google CONTACT=privacy@walka.dev ACCOUNTS_REGION='Frankfurt, Germany'
 export SITE_URL=https://walka.dev
 npm ci
 npm run build && npm run verify && npm run preview
@@ -332,7 +338,7 @@ from there: step 3 lets it come back to the live site only.)
 Then **Actions → Site → Run workflow**. The run stops at "Check the built
 site", and says why in one sentence, if accounts are on and `CONTACT` or
 `ACCOUNTS_REGION` is missing, or `MAIL_SENDER` while people sign in by
-e-mail. When it is green, the site has accounts: an *Account* link is in
+e-mail, or if it is not known who carries the mail to `CONTACT`. When it is green, the site has accounts: an *Account* link is in
 the bar along the top.
 
 ## 6. Check it

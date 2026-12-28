@@ -139,8 +139,10 @@ on your own computer does not look at `apikey` at all. The hosted one
 answers 401 without it. Test against both.)
 
 **Before anything is kept, the person takes the first step on the
-website:** "I am 18 or older, and I have read the terms and the privacy
-page". Until then - and for an account that has been deleted - a walk
+website:** "I am 18 or older, I agree to the terms of use, and I have read
+the privacy page". (Accounts opened before that wording was published, at
+the end of December 2026, ticked "I am 18 or older, and I have read the
+terms and the privacy page"; `adult_confirmed_at` says when.) Until then - and for an account that has been deleted - a walk
 that is sent answers 400 with code `23514` and the message "Walka is for
 adults." The database would let a program take that step; a program does
 not. It sends the person to their account page.

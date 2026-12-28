@@ -19,12 +19,13 @@
 	import Callout from '#lib/components/Callout.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { mailServiceOf } from '#lib/contact-mail.ts';
 	import { CLOUDFLARE_PRIVACY, COUNTED, NAME_KEPT_AT, OWN_NAME } from '#lib/own-name.ts';
 	import { LINKS } from '#lib/site.ts';
 
 	// The date of the last change to the words of this page. It stands at the
 	// top and again under "Changes": change it whenever the text changes.
-	const UPDATED = { iso: '2026-12-08', text: '8 December 2026' };
+	const UPDATED = { iso: '2026-12-28', text: '28 December 2026' };
 
 	const GITHUB_PRIVACY = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 
@@ -37,6 +38,11 @@
 		processing: 'https://supabase.com/legal/customer-resources/data-processing-addendum',
 		others: 'https://supabase.com/legal/customer-resources/subprocessor-list'
 	};
+	// Who runs the site and answers for its accounts: what the law calls the controller.
+	const OWNER = 'Antony Perez';
+	// The company that carries mail to CONTACT.
+	const mailService = mailServiceOf(CONTACT);
+
 	const OPEN_FOOD_FACTS_PRIVACY = 'https://world.openfoodfacts.org/privacy';
 
 	// The ways to sign in that this build has switched on (SIGN_IN), and
@@ -98,6 +104,7 @@
 		{ id: 'public-page', label: 'Your public page' },
 		{ id: 'health', label: 'Body numbers and the food diary' },
 		{ id: 'where-it-is-kept', label: 'Where it is kept' },
+		{ id: 'legal-basis', label: 'On what legal basis' },
 		{ id: 'signing-in', label: 'Signing in' },
 			{ id: 'camera', label: 'The camera, and photos of food' },
 			{ id: 'other-services', label: 'Other services your browser talks to' },
@@ -742,9 +749,10 @@
 			switch, Walka sends nothing.
 		</p>
 		<p>
-			The accounts are run by the site's owner: the one maintainer who makes Walka and this website. There is no
+			The accounts are run by the site's owner, {OWNER}: the one maintainer who makes Walka and this website. There is no
 			company behind them. Only what the two features need is kept, there is no advertising, and no data is sold. This
-			part names every company that has a hand in it.
+			part names every company that keeps or carries what is in an account; who carries the mail you write to the owner
+			is under <a href="#who-to-ask">Who to ask</a>.
 		</p>
 
 		{@render inPart('Your account, if you make one', IN_ACCOUNT)}
@@ -950,8 +958,48 @@
 			are in its <a href={SUPABASE.others}>list of sub-processors</a>.
 		</p>
 		<p>
+			<strong>If you live in the EU, the EEA or the UK:</strong> this site is run from the United States, and what
+			you put into your account goes from your own device to that database, by way of Cloudflare's network (see
+			<a href="#other-services">below</a>). The database and its
+			backups stay in the place chosen for them{#if ACCOUNTS_REGION}{' '}({ACCOUNTS_REGION}){/if}; what Supabase needs
+			to run its service, such as logs and support records, it may also handle in other countries. The owner's contract
+			is with Supabase Pte. Ltd. in Singapore. Where the data protection law of the EU or the UK applies to handing
+			your data to Supabase, the data processing addendum linked above, which is part of that contract, brings in the
+			European Commission's standard contractual clauses, and the UK's addendum to them.
+		</p>
+		<p>
 			An account is kept until you delete it, or until accounts end in the way the
 			<a href="{resolve('terms/')}#accounts">terms</a> describe. Nothing deletes one for not being used.
+		</p>
+
+		<h3 id="legal-basis">On what legal basis</h3>
+		<p>
+			The data protection law of the EU, the EEA and the UK (the GDPR) wants a legal basis named for each use of data
+			about you. Where that law applies, these are:
+		</p>
+		<ul>
+			<li>
+				<strong>The agreement between you and the site's owner,</strong> which is the
+				<a href="{resolve('terms/')}#accounts">terms</a>: your sign-in, your profile and your walks. They are used to
+				give you the account you asked for - the sign-in also before you have agreed to the terms, so that you can open
+				one.
+			</li>
+			<li>
+				<strong>Your consent:</strong> your body numbers, your foods, your food diary and your goal, which are information
+				about your health and are kept only if you <a href="#health">expressly agree</a>; and what <a href="#public-page">your public page</a> shows, which is what
+				you switch on. You can take either back at any time, on your account page. What was done with it before then
+				stays lawful.
+			</li>
+			<li>
+				<strong>A legitimate interest of the site's owner:</strong> keeping the site and its accounts safe and finding
+				faults (the logs, where you are signed in, reports about public pages, and keeping a given-up name free for a
+				time){#if COUNTED}; knowing how much the site is used (<a href="#page-views">the count of page views</a>){/if};
+				and answering the mail people write. You can <a href="#object">object</a> to these.
+			</li>
+		</ul>
+		<p>
+			You do not have to make an account, or to put anything into one. Without a sign-in there is no account, and without your agreement there is no
+			food diary; everything else works the same.
 		</p>
 
 		<h3 id="signing-in">Signing in</h3>
@@ -1204,6 +1252,10 @@
 				<strong>What Supabase itself keeps for a time</strong> - its log of requests, and any copies it makes of the
 				database for safekeeping - is not the site's to delete. It runs out by itself.
 			</li>
+			<li>
+				<strong>Mail you wrote to the site's owner</strong> is not in the account. How long it is kept is under
+				<a href="#who-to-ask">Who to ask</a>.
+			</li>
 		</ul>
 
 		<h3 id="adults">For adults only</h3>
@@ -1296,12 +1348,13 @@
 		{#if ACCOUNTS.on}
 			<p>
 				Depending on where you live, the law may give you rights over data that is held about you: to see it, to have
-				it corrected, to have it deleted, to take it with you, to take back an agreement you gave.
+				it corrected, to have it deleted, to have its use restricted, to take it with you, to object to its use, to
+				take back an agreement you gave.
 			</p>
 			<p>
 				Without an account, the site's owner holds no data about you to show, correct or delete. Walka's files are on
 				your own computer, and the pages of this website collect nothing. Walka puts walks into an account only if you
-				switched sending on.
+				switched sending on. (If you wrote to the owner, there is that mail: see <a href="#who-to-ask">below</a>.)
 			</p>
 			<p>
 				With an account, you do most of it yourself, on <a href={resolve('account/')}>your account page</a>, at any time
@@ -1320,11 +1373,16 @@
 				How each of them works, and what is left afterwards, is under
 				<a href="#take-out-delete">Taking it out, and deleting it</a>.
 			</p>
-			<p>
-				Where the law gives you these rights, it also lets you complain to the data-protection authority of the place
-				where you live. You do not have to write to the site first.
+			<p id="object">
+				<strong>You can object.</strong> Where the site's owner uses data about you for a
+				<a href="#legal-basis">legitimate interest</a>, you can object to that at any time, for reasons that have to do
+				with your own situation{#if CONTACT}: write to <a href="mailto:{CONTACT}">{CONTACT}</a>{/if}.
 			</p>
-			<p>Who to ask:</p>
+			<p>
+				Where the law gives you these rights, it also lets you complain: to the site's owner, at the address below, and
+				to the data-protection authority of the place where you live. You do not have to write to the site first.
+			</p>
+			<p id="who-to-ask">Who to ask:</p>
 		{:else}
 			<p>
 				Depending on where you live, the law may give you rights over data that is held about you: to see it, to have it
@@ -1338,6 +1396,12 @@
 					<strong>About your account, or about privacy, in private:</strong>
 					{#if CONTACT}write to <a href="mailto:{CONTACT}">{CONTACT}</a>.{:else}no address is set in this build.{/if}
 					The site's owner reads it. Use it for anything your account page does not do.
+					{#if mailService}
+						<span id="mail-service">Mail to that address passes through <a href={mailService.privacy}>{mailService.name}</a>,
+							on its way to the owner's own mailbox at a mail provider.</span>
+					{/if}
+					It is used to answer you and to deal with what you wrote about, and is deleted within 12 months after that is
+					settled, unless the law or a dispute that is still open requires keeping it longer.
 				</li>
 			{/if}
 			<li>
@@ -1356,8 +1420,9 @@
 		</ul>
 		{#if ACCOUNTS.on}
 			<p>
-				Walka is a hobby project with one maintainer, who is also the owner of this site and answers for its accounts.
-				There is no company behind it. An issue or a report is written with a GitHub account and kept by GitHub.
+				Walka is a hobby project with one maintainer, {OWNER}, in California, United States, who is also the owner of
+				this site and answers for its accounts: in the words of the law, the controller of the data in them. There is
+				no company behind it. An issue or a report is written with a GitHub account and kept by GitHub.
 			</p>
 			<p>
 				Walka sends nothing about you to its maker, except your walks to your own account if you switch sending on.
