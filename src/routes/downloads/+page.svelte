@@ -246,7 +246,7 @@
 	/>
 	<figcaption>The dashboard's Live view, with the demo character.</figcaption>
 </figure>
-<p>The first time Walka opens, a setup guide takes you through the rest one step at a time: units, the treadmill, your weight and height, the game addon, and - optional - a heart-rate sensor. Afterwards <em>Getting started</em> on the dashboard ticks off what is left: connect the treadmill, install the game addon, let the game save once (log out or type <code>/reload</code>), enter your weight and height.</p>
+<p>The first time Walka opens, it shows a short form of the <a href={LINKS.disclaimer}>disclaimer</a> and asks you to confirm it, once. Then a setup guide takes you through the rest one step at a time: units, the treadmill, your weight and height, the game addon, and - optional - a heart-rate sensor. Afterwards <em>Getting started</em> on the dashboard ticks off what is left: connect the treadmill, install the game addon, let the game save once (log out or type <code>/reload</code>), enter your weight and height.</p>
 <ul>
 <li><strong>The rest, step by step:</strong> <a href="{resolve('how-it-works/')}#get-started">Get started</a>.</li>
 <li><strong>Before your first walk:</strong> Walka has been checked on one pad so far. Nothing in Walka can move the belt, so what there is to check is whether your walk is counted right. The checks are under <a href="{resolve('safety/')}#before-your-first-walk">Before your first walk</a>.</li>
